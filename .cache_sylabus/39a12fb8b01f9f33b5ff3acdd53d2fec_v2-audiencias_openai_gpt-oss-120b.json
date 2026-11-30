@@ -1,0 +1,117 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Equipos que Entregan: Gestión de Proyectos para Organizaciones",
+    "descripcionCorta": "Equipos que entregan resultados medibles con método común y enfoque de valor",
+    "edad_dirigida": "18 a 65 años",
+    "nivel": "Intermedio",
+    "duracion": "6 sesiones (24 horas)",
+    "modalidad": [
+      "Presencial",
+      "Online",
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🚀",
+    "color": "#1E90FF",
+    "techs": [
+      "PMBOK",
+      "Agile",
+      "Design Thinking",
+      "Lean",
+      "IA"
+    ],
+    "targetAudience": [
+      "company",
+      "adults"
+    ],
+    "audiencia_principal": "company",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Trabajo en equipo",
+        "desc": "Fomenta colaboración y seguridad psicológica entre los miembros",
+        "icon": "🤝"
+      },
+      {
+        "title": "Liderazgo organizacional",
+        "desc": "Desarrolla capacidad de patrocinio y toma de decisiones estratégicas",
+        "icon": "🧭"
+      },
+      {
+        "title": "Gestión del cambio",
+        "desc": "Facilita la adaptación a nuevos procesos y mejora continua",
+        "icon": "🔄"
+      },
+      {
+        "title": "Comunicación efectiva",
+        "desc": "Mejora la claridad y la velocidad de la información a interesados",
+        "icon": "📣"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Alineación, Valor y Enfoque",
+        "lecciones": 1,
+        "temas": [
+          "Mapa de valor",
+          "Canvas del proyecto",
+          "Gobernanza de IA"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Alcance, Interesados y Priorización",
+        "lecciones": 1,
+        "temas": [
+          "Acta de proyecto",
+          "Backlog priorizado",
+          "Gestión de interesados"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Planificación, Estimación y OKR",
+        "lecciones": 1,
+        "temas": [
+          "Estimación de esfuerzo",
+          "Hoja de ruta y OKR",
+          "Mapa de flujo de valor"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Ejecución, Flujo y Equipos",
+        "lecciones": 1,
+        "temas": [
+          "Scrum y Kanban",
+          "Tablero operativo",
+          "Acuerdos de equipo"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Riesgos, Calidad y Control",
+        "lecciones": 1,
+        "temas": [
+          "Pre‑mortem",
+          "Indicadores de flujo y valor ganado",
+          "Gestión de calidad"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Cierre, Resultados y Comité de Dirección",
+        "lecciones": 1,
+        "temas": [
+          "Informe de cierre",
+          "Retrospectiva y lecciones aprendidas",
+          "Presentación a directivo"
+        ]
+      }
+    ],
+    "resumen_rag": "El programa enseña a equipos corporativos a gestionar proyectos reales con metodologías híbridas y gobernanza de IA. Está dirigido a equipos de proyecto, líderes y patrocinadores de organizaciones que buscan alineación, velocidad y resultados medibles. Desarrolla habilidades de trabajo en equipo, liderazgo y gestión del cambio, generando cultura de mejora continua."
+  }
+}

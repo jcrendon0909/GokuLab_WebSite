@@ -1,0 +1,110 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Next Gen Creators — Creación de Videos y Contenido",
+    "descripcionCorta": "Aprende a crear videos virales y gestionar tu propio canal",
+    "edad_dirigida": "9 a 15 años",
+    "nivel": "Intermedio",
+    "duracion": "5 módulos (40-64 horas)",
+    "modalidad": [
+      "Presencial"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🎬",
+    "color": "#FF6F61",
+    "techs": [
+      "Grabación móvil",
+      "Edición video",
+      "Storytelling",
+      "Gestión de canales",
+      "Diseño gráfico"
+    ],
+    "targetAudience": [
+      "kids",
+      "teens"
+    ],
+    "audiencia_principal": "kids",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Creatividad",
+        "desc": "Fomenta la imaginación y generación de ideas originales",
+        "icon": "🎨"
+      },
+      {
+        "title": "Confianza",
+        "desc": "Desarrolla seguridad al hablar frente a cámara",
+        "icon": "💪"
+      },
+      {
+        "title": "Trabajo en equipo",
+        "desc": "Mejora la colaboración y el feedback constructivo",
+        "icon": "🤝"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Grabación Móvil",
+        "lecciones": 5,
+        "temas": [
+          "Composición",
+          "Iluminación",
+          "Técnicas de habla",
+          "Uso de luz de anillo",
+          "Grabación con smartphone"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Fundamentos de Edición",
+        "lecciones": 5,
+        "temas": [
+          "InShot",
+          "OpenShot",
+          "Transiciones",
+          "Corrección de color",
+          "Efectos de sonido"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Storytelling y Guiones",
+        "lecciones": 5,
+        "temas": [
+          "Creación de guiones",
+          "Storyboards",
+          "Narrativa visual",
+          "Géneros de contenido",
+          "Estructura de videos"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Promoción y Monetización",
+        "lecciones": 5,
+        "temas": [
+          "Estrategias de crecimiento",
+          "SEO para videos",
+          "Gestión de canales",
+          "Introducción a la monetización",
+          "Análisis de métricas"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Canal Profesional y Seguridad Digital",
+        "lecciones": 5,
+        "temas": [
+          "Plataforma Algorithmics",
+          "Branding personal",
+          "Seguridad en línea",
+          "Derechos de autor",
+          "Publicación y gestión de comunidad"
+        ]
+      }
+    ],
+    "resumen_rag": "Curso práctico que enseña a niños y adolescentes a crear y publicar videos virales. Dirigido a jóvenes de 9 a 15 años que quieren pasar de consumidores a creadores de contenido. Desarrolla creatividad, confianza en cámara y habilidades de trabajo colaborativo."
+  }
+}

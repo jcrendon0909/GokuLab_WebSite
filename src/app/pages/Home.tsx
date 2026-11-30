@@ -129,7 +129,6 @@ export function Home() {
           </AnimatedSection>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            // Reemplaza el arreglo actual por este:
             {[
               { title: "Niños", age: "5-11 años", desc: "Lógica y creación por bloques.", href: "/cursos/ninos", img: HOME_IMAGES.ninos, color: "#FF6B35" },
               { title: "Adolescentes", age: "12-17 años", desc: "Videojuegos, código y preparación.", href: "/cursos/adolescentes", img: HOME_IMAGES.adultos, color: "#7C3AED" },

@@ -1,0 +1,94 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Taller de Stop Motion y Creatividad",
+    "descripcionCorta": "Crea, anima y estrena tu propio cortometraje en 12 sesiones divertidas",
+    "edad_dirigida": "6 a 12 años",
+    "nivel": "Básico",
+    "duracion": "12 lecciones (24h)",
+    "modalidad": [
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🎬",
+    "color": "#FF6F61",
+    "techs": [
+      "Stop Motion",
+      "Animación",
+      "Design Thinking",
+      "Edición Video",
+      "Sonido"
+    ],
+    "targetAudience": [
+      "kids"
+    ],
+    "audiencia_principal": "kids",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Creatividad",
+        "desc": "Desarrolla la imaginación y generación de ideas",
+        "icon": "💡"
+      },
+      {
+        "title": "Trabajo en equipo",
+        "desc": "Fomenta la colaboración y comunicación",
+        "icon": "🤝"
+      },
+      {
+        "title": "Resiliencia",
+        "desc": "Aprende a iterar y superar errores",
+        "icon": "🔄"
+      },
+      {
+        "title": "Pensamiento crítico",
+        "desc": "Analiza y mejora sus proyectos continuamente",
+        "icon": "🧠"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Detectives del movimiento",
+        "lecciones": 3,
+        "temas": [
+          "Observación",
+          "Ideación",
+          "Prototipo rápido"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Fábrica de personajes y mundos",
+        "lecciones": 3,
+        "temas": [
+          "Modelado",
+          "Escenografía",
+          "Timing"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Día de rodaje",
+        "lecciones": 3,
+        "temas": [
+          "Filmación",
+          "Efectos especiales",
+          "Iteración"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Sonido y estreno",
+        "lecciones": 3,
+        "temas": [
+          "Foley",
+          "Montaje",
+          "Estreno"
+        ]
+      }
+    ],
+    "resumen_rag": "El taller enseña a niños de 6 a 12 años a crear, animar y estrenar su propio cortometraje usando stop‑motion. Desarrolla habilidades de creatividad, trabajo en equipo, resiliencia y pensamiento crítico. Ideal para pequeños directores que quieren experimentar el proceso completo de producción cinematográfica."
+  }
+}

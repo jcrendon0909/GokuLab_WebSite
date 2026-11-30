@@ -1,0 +1,98 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Gobernanza y Ciberseguridad de IA para empresas",
+    "descripcionCorta": "Domina la gestión segura de IA en tu empresa y protege datos críticos",
+    "edad_dirigida": "18 a 65 años",
+    "nivel": "Avanzado",
+    "duracion": "12 semanas (18 horas)",
+    "modalidad": [
+      "Online"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🛡️",
+    "color": "#1E3A8A",
+    "techs": [
+      "IA",
+      "Ciberseguridad",
+      "Gobernanza",
+      "Automatización",
+      "Gestión de riesgos"
+    ],
+    "targetAudience": [
+      "adults",
+      "company"
+    ],
+    "audiencia_principal": "company",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Toma de decisiones informada",
+        "desc": "Los directivos podrán evaluar iniciativas de IA con confianza",
+        "icon": "🧭"
+      },
+      {
+        "title": "Reducción de riesgos",
+        "desc": "Protege datos sensibles y evita brechas de seguridad",
+        "icon": "🔐"
+      },
+      {
+        "title": "Liderazgo en innovación",
+        "desc": "Fomenta una cultura de IA segura y competitiva",
+        "icon": "🚀"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Contexto y superficie de riesgo",
+        "lecciones": 2,
+        "temas": [
+          "IA generativa en empresas",
+          "Automatización y riesgos emergentes"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Riesgos clave para TI y Ciberseguridad",
+        "lecciones": 3,
+        "temas": [
+          "Fugas de datos internas",
+          "Proveedores de IA externos",
+          "Amenazas técnicas a sistemas críticos"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Framework práctico de gobernanza",
+        "lecciones": 4,
+        "temas": [
+          "Inventario y clasificación de IA",
+          "Políticas y límites de uso",
+          "Controles para datos y terceros",
+          "Monitoreo y capacitación"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Patrones seguros y buenas prácticas",
+        "lecciones": 2,
+        "temas": [
+          "Diseño seguro de automatizaciones",
+          "Evaluación de iniciativas de IA"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Implementación y roadmap",
+        "lecciones": 1,
+        "temas": [
+          "Roadmap de 90 días",
+          "Presentación de proyecto final"
+        ]
+      }
+    ],
+    "resumen_rag": "Este curso enseña a líderes y equipos de TI a gobernar la IA de forma segura, creando políticas, inventarios y controles que protegen datos críticos. Está dirigido a gerentes, directores de TI, CISO y responsables de desarrollo en empresas que buscan innovar sin riesgos. Desarrolla habilidades de gestión de riesgos, toma de decisiones estratégicas y liderazgo en ciberseguridad."
+  }
+}

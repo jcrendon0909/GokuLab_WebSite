@@ -1,0 +1,99 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Mini Innovators — Design Thinking para Niños",
+    "descripcionCorta": "Inventa el mundo que imaginas con Design Thinking y diversión",
+    "edad_dirigida": "6 a 11 años",
+    "nivel": "Básico",
+    "duracion": "20 sesiones (30 horas)",
+    "modalidad": [
+      "Presencial"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🧩",
+    "color": "#FF6F61",
+    "techs": [
+      "Design Thinking",
+      "Creatividad",
+      "Prototipado",
+      "Empatía",
+      "Comunicación"
+    ],
+    "targetAudience": [
+      "kids"
+    ],
+    "audiencia_principal": "kids",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Creatividad",
+        "desc": "Desarrolla la imaginación y la capacidad de crear soluciones originales",
+        "icon": "🎨"
+      },
+      {
+        "title": "Empatía",
+        "desc": "Mejora la habilidad de ponerse en el lugar de otros y escuchar",
+        "icon": "🤝"
+      },
+      {
+        "title": "Comunicación",
+        "desc": "Aumenta la confianza al hablar en público y presentar ideas",
+        "icon": "🗣️"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Detectives de Problemas",
+        "lecciones": 4,
+        "temas": [
+          "Empatizar",
+          "Observación",
+          "Entrevistas"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: La Gran Pregunta",
+        "lecciones": 3,
+        "temas": [
+          "Definir",
+          "Formular retos",
+          "Claridad"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Tormenta de Ideas Locas",
+        "lecciones": 5,
+        "temas": [
+          "Idear",
+          "Creatividad",
+          "Selección de ideas"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Taller de Inventores",
+        "lecciones": 5,
+        "temas": [
+          "Prototipar",
+          "Construcción manual",
+          "Storyboard"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Feria de Inventos",
+        "lecciones": 3,
+        "temas": [
+          "Testear",
+          "Presentación",
+          "Feedback"
+        ]
+      }
+    ],
+    "resumen_rag": "Mini Innovators es un curso de Design Thinking que lleva a los niños a inventar soluciones reales mediante juego y creación manual. Está dirigido a niños de 6 a 11 años que quieren explorar su creatividad y trabajar en equipo. Desarrolla creatividad, empatía, comunicación y confianza al presentar ideas."
+  }
+}

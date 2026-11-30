@@ -11,7 +11,6 @@ type NavLink = {
   dropdown?: { label: string; href: string }[];
 };
 
-// Reemplaza SOLO la constante navLinks por esta:
 const navLinks: NavLink[] = [
   { labelKey: "nav.home", href: "/", label: "Inicio" },
   { labelKey: "nav.about", href: "/nosotros", label: "Nosotros" },
@@ -22,7 +21,7 @@ const navLinks: NavLink[] = [
     dropdown: [
       { label: "🧒 Niñas, niños y adolescentes", href: "/cursos/ninos" },
       { label: "👨‍💼 Para adultos", href: "/cursos/adultos" },
-      { label: "🏢 Empresas y gobierno", href: "https://behaviorlab.gokulab.mx?utm_source=gokulab_nav&utm_campaign=derivacion_b2b" }, // 👈 CAMBIO AQUÍ
+      { label: "🏢 Empresas y gobierno", href: "/cursos/empresas" }, // 🔥 FIX: Ahora apunta a GōkuLab
     ],
   },
   { labelKey: "nav.methodology", href: "/metodologia", label: "Metodología" },
@@ -56,7 +55,8 @@ export function Header() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-40 transition-colors duration-300"
+      /* 🔥 FIX: z-[100] para que el menú quede por encima de las pestañas de audiencia */
+      className="fixed top-0 left-0 right-0 z-[100] transition-colors duration-300"
       style={{
         background: scrolled
           ? "rgba(255, 255, 255, 0.96)"
@@ -70,7 +70,6 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
 
-          {/* Logo */}
           <Link to="/" className="flex items-center group">
             <img
               src={logoGoku}
@@ -80,7 +79,6 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-3">
             <div className="flex items-center gap-1">
               {navLinks.map((link) => (
@@ -113,7 +111,6 @@ export function Header() {
                     )}
                   </Link>
 
-                  {/* Dropdown */}
                   {link.dropdown && dropdown === link.labelKey && (
                     <div
                       className="absolute top-full left-0 pt-2 w-64"
@@ -150,7 +147,6 @@ export function Header() {
             </div>
           </nav>
 
-          {/* CTA + Controls */}
           <div className="hidden lg:flex items-center gap-3">
             <Link
               to="/test"
@@ -178,7 +174,6 @@ export function Header() {
               Agendar masterclass gratuita
             </Link>
 
-            {/* Search Icon */}
             <button
               onClick={() => setSearchOpen(true)}
               className="p-2 rounded-lg text-gray-700 hover:text-gray-900 hover:bg-gray-100"
@@ -189,7 +184,6 @@ export function Header() {
             </button>
           </div>
 
-          {/* Mobile controls */}
           <div className="lg:hidden flex items-center gap-2">
             <button
               className="text-gray-900 p-2"
@@ -201,7 +195,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div
           className="lg:hidden"

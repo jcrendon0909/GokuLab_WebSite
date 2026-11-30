@@ -1,0 +1,106 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Innovation Sprint — Design Thinking para Empresas",
+    "descripcionCorta": "Transforma ideas en prototipos validados en semanas",
+    "edad_dirigida": "18 a 65 años",
+    "nivel": "Intermedio",
+    "duracion": "6-20 sesiones (18-60 horas)",
+    "modalidad": [
+      "Presencial",
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🚀",
+    "color": "#FF6F61",
+    "techs": [
+      "Design Thinking",
+      "Prototipado",
+      "Investigación de usuarios",
+      "Herramientas no‑code",
+      "IA responsable"
+    ],
+    "targetAudience": [
+      "adults",
+      "company"
+    ],
+    "audiencia_principal": "company",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Colaboración",
+        "desc": "Equipos multidisciplinarios trabajan con confianza y sin silos",
+        "icon": "🤝"
+      },
+      {
+        "title": "Toma de decisiones basada en evidencia",
+        "desc": "Decisiones respaldadas por datos reales de clientes",
+        "icon": "📊"
+      },
+      {
+        "title": "Velocidad de innovación",
+        "desc": "Prototipos validados en semanas, no en trimestres",
+        "icon": "⚡"
+      },
+      {
+        "title": "Cultura de aprendizaje",
+        "desc": "Fomenta la experimentación y el aprendizaje continuo",
+        "icon": "🌱"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Escucha al cliente (Empatizar)",
+        "lecciones": 5,
+        "temas": [
+          "Entrevistas",
+          "Mapa de experiencia",
+          "Observación de usuarios"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Enfoca la oportunidad (Definir)",
+        "lecciones": 3,
+        "temas": [
+          "Insights",
+          "POV",
+          "Formulación de retos"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Genera soluciones (Idear)",
+        "lecciones": 4,
+        "temas": [
+          "Tormenta de ideas",
+          "Matriz impacto/esfuerzo",
+          "Priorización"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Prototipa el futuro (Prototipar)",
+        "lecciones": 5,
+        "temas": [
+          "Storyboard",
+          "Prototipos tangibles",
+          "Hipótesis y experimentos"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Valida e implementa (Testear)",
+        "lecciones": 3,
+        "temas": [
+          "Pruebas con usuarios",
+          "Iteración",
+          "Demo ante directivos"
+        ]
+      }
+    ],
+    "resumen_rag": "El Innovation Sprint es un programa de Design Thinking que lleva a equipos empresariales de la idea al prototipo validado en semanas. Está dirigido a equipos y líderes de empresas que buscan resolver retos estratégicos reales. Desarrolla habilidades de colaboración, toma de decisiones basada en evidencia y una cultura de aprendizaje rápido."
+  }
+}

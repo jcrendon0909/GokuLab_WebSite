@@ -1,0 +1,110 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Líderes de Proyecto Teens: Crea, Organiza y Lanza tu Idea",
+    "descripcionCorta": "Conviértete en líder y lanza tu proyecto real en 12 misiones",
+    "edad_dirigida": "13 a 17 años",
+    "nivel": "Intermedio",
+    "duracion": "12 sesiones (24 horas)",
+    "modalidad": [
+      "Presencial",
+      "Online"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🚀",
+    "color": "#1E90FF",
+    "techs": [
+      "Scrum",
+      "Kanban",
+      "Design Thinking",
+      "Lean",
+      "Gestión de Proyectos"
+    ],
+    "targetAudience": [
+      "teens",
+      "adults"
+    ],
+    "audiencia_principal": "teens",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Trabajo en equipo",
+        "desc": "Fomenta la colaboración y responsabilidad grupal",
+        "icon": "🤝"
+      },
+      {
+        "title": "Pensamiento crítico",
+        "desc": "Potencia la capacidad de análisis y toma de decisiones",
+        "icon": "🧠"
+      },
+      {
+        "title": "Gestión del tiempo",
+        "desc": "Ayuda a organizar tareas y cumplir plazos escolares",
+        "icon": "⏰"
+      },
+      {
+        "title": "Comunicación efectiva",
+        "desc": "Mejora la expresión oral y escrita ante audiencias",
+        "icon": "🗣️"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Misión Descubrimiento",
+        "lecciones": 2,
+        "temas": [
+          "Definir proyecto",
+          "Empatía y Design Thinking"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Misión Alcance",
+        "lecciones": 2,
+        "temas": [
+          "Objetivo SMART y alcance",
+          "Producto mínimo viable y backlog"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Misión Plan",
+        "lecciones": 2,
+        "temas": [
+          "Estimación de tiempo y recursos",
+          "Presupuesto y roles"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Misión Acción",
+        "lecciones": 2,
+        "temas": [
+          "Kanban y sprints",
+          "Comunicación y retroalimentación"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Misión Riesgos y Calidad",
+        "lecciones": 2,
+        "temas": [
+          "Gestión de riesgos y pre‑mortem",
+          "Prototipado y pruebas"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Misión Lanzamiento",
+        "lecciones": 2,
+        "temas": [
+          "Demo Day y presentación",
+          "Lecciones aprendidas"
+        ]
+      }
+    ],
+    "resumen_rag": "El curso “Líderes de Proyecto Teens: Crea, Organiza y Lanza tu Idea” enseña a los adolescentes a planificar, ejecutar y cerrar proyectos reales mediante metodologías ágiles. Está dirigido a jóvenes de 13 a 17 años que desean liderar equipos y transformar ideas en resultados tangibles. Desarrolla habilidades como trabajo en equipo, pensamiento crítico, gestión del tiempo y comunicación efectiva."
+  }
+}

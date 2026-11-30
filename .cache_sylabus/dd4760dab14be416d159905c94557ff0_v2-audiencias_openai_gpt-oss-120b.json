@@ -1,0 +1,111 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Gestor de Proyectos Actual: Método, Agilidad y Resultados",
+    "descripcionCorta": "Domina proyectos con método ágil, valor y liderazgo, usando IA y herramientas reales",
+    "edad_dirigida": "18+ años",
+    "nivel": "Intermedio",
+    "duracion": "6 sesiones (24 horas)",
+    "modalidad": [
+      "Presencial",
+      "Online"
+    ],
+    "precio_desde": 1600,
+    "emoji": "📈",
+    "color": "#1E90FF",
+    "techs": [
+      "Gestión de Proyectos",
+      "Ágil",
+      "Lean",
+      "Design Thinking",
+      "IA"
+    ],
+    "targetAudience": [
+      "adults",
+      "company"
+    ],
+    "audiencia_principal": "adults",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Liderazgo",
+        "desc": "Mejora la capacidad de guiar equipos y tomar decisiones críticas",
+        "icon": "🦸"
+      },
+      {
+        "title": "Pensamiento Estratégico",
+        "desc": "Desarrolla visión de negocio y alineación con objetivos",
+        "icon": "🧭"
+      },
+      {
+        "title": "Eficiencia Operativa",
+        "desc": "Reduce tiempos y elimina actividades sin valor usando metodologías Lean",
+        "icon": "⚡"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Fundamentos y Enfoque Actual",
+        "lecciones": 1,
+        "temas": [
+          "Principios PMBOK 7",
+          "Selección de enfoque ágil/predictivo/híbrido",
+          "Design Thinking"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Inicio, Valor y Alcance",
+        "lecciones": 1,
+        "temas": [
+          "Caso de negocio",
+          "Acta de proyecto",
+          "EDT y backlog"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Planificación, Estimación y Objetivos",
+        "lecciones": 1,
+        "temas": [
+          "Estimación ágil y tradicional",
+          "Cronograma y ruta crítica",
+          "OKR y Lean"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Ejecución, Equipos y Comunicación",
+        "lecciones": 1,
+        "temas": [
+          "Scrum y Kanban",
+          "Liderazgo de servicio",
+          "Plan de comunicación"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Riesgos, Calidad y Control",
+        "lecciones": 1,
+        "temas": [
+          "Gestión de riesgos",
+          "Métricas de calidad y valor ganado",
+          "Control de cambios"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Cierre, Valor y Mejora Continua",
+        "lecciones": 1,
+        "temas": [
+          "Entrega de valor final",
+          "Lecciones aprendidas",
+          "Plan de mejora"
+        ]
+      }
+    ],
+    "resumen_rag": "El curso Gestor de Proyectos Actual forma profesionales para dirigir proyectos de inicio a cierre con metodologías ágiles, Lean y Design Thinking. Está dirigido a coordinadores, gerentes, emprendedores y cualquier adulto que gestione proyectos en su trabajo. Desarrolla liderazgo, pensamiento estratégico y eficiencia operativa, integrando el uso crítico de IA."
+  }
+}

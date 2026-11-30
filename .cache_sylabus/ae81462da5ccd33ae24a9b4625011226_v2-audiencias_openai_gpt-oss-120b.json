@@ -1,0 +1,103 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Design Thinking Experience (Teen Innovators Lab)",
+    "descripcionCorta": "Adolescentes diseñan soluciones reales, desarrollan creatividad, liderazgo y portafolio innovador",
+    "edad_dirigida": "12 a 17 años",
+    "nivel": "Intermedio",
+    "duracion": "12-20 sesiones (18-30 h)",
+    "modalidad": [
+      "Presencial"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🚀",
+    "color": "#FF6F61",
+    "techs": [
+      "Design Thinking",
+      "Prototipado",
+      "Figma",
+      "IA",
+      "Comunicación"
+    ],
+    "targetAudience": [
+      "teens"
+    ],
+    "audiencia_principal": "teens",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Pensamiento crítico",
+        "desc": "Tu hijo aprende a investigar, cuestionar y tomar decisiones basadas en evidencia",
+        "icon": "🧠"
+      },
+      {
+        "title": "Liderazgo y trabajo en equipo",
+        "desc": "Desarrolla habilidades para guiar y colaborar en equipos diversos",
+        "icon": "🤝"
+      },
+      {
+        "title": "Comunicación y pitch",
+        "desc": "Mejora la capacidad de presentar ideas con seguridad ante público real",
+        "icon": "🎤"
+      },
+      {
+        "title": "Creatividad e innovación",
+        "desc": "Fomenta la generación de ideas audaces y prototipos rápidos",
+        "icon": "💡"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Escucha el mundo (Empatizar)",
+        "lecciones": 3,
+        "temas": [
+          "Mapa de empatía",
+          "Entrevistas a usuarios reales",
+          "Observación de campo"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Encuentra el problema (Definir)",
+        "lecciones": 2,
+        "temas": [
+          "Insights y POV",
+          "Formulación de reto accionable"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Idea sin límites (Idear)",
+        "lecciones": 3,
+        "temas": [
+          "Brainstorming",
+          "Matriz impacto/esfuerzo",
+          "Selección de ideas"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Construye rápido (Prototipar)",
+        "lecciones": 3,
+        "temas": [
+          "Storyboard",
+          "Prototipo físico o digital",
+          "Uso ético de IA"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Pruébalo y preséntalo (Testear)",
+        "lecciones": 1,
+        "temas": [
+          "Pruebas con usuarios",
+          "Iteración",
+          "Pitch y Demo Day"
+        ]
+      }
+    ],
+    "resumen_rag": "El Design Thinking Experience es un laboratorio de innovación para adolescentes donde aplican el proceso completo de diseño para crear soluciones reales. Está dirigido a jóvenes de 12 a 17 años que desean explorar roles creativos, de liderazgo y vocacionales. Desarrolla pensamiento crítico, trabajo en equipo, creatividad y habilidades de comunicación y presentación."
+  }
+}
