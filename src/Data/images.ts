@@ -89,6 +89,7 @@ export const HOME_IMAGES = {
   hero:        R2("Galery", "Hero.jpg"),
   ninos:       R2("Galery", "clases-peques1.jpg"),
   adultos:     R2("Galery", "clases-adultos1.jpg"),
+  adolecentes:     R2("Galery", "clases-adolecentes2.jpg"),
   corporativo: R2("Galery", "empresas-gobierno1.jpg"),
 };
 
