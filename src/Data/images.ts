@@ -86,7 +86,7 @@ export const ALGORITHMICS_LOGO = R2("Galery", "algorithmics-logo.png");
 // HOME - HERO Y SEGMENTOS (para Home.tsx)
 // ============================================================
 export const HOME_IMAGES = {
-  hero:        R2("Galery", "pagina-principal1.jpg"),
+  hero:        R2("Galery", "Hero.jpg"),
   ninos:       R2("Galery", "clases-peques1.jpg"),
   adultos:     R2("Galery", "clases-adultos1.jpg"),
   corporativo: R2("Galery", "empresas-gobierno1.jpg"),
