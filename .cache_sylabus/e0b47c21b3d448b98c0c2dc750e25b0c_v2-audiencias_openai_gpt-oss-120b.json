@@ -1,0 +1,119 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Ciberseguridad en Acción",
+    "descripcionCorta": "Transforma a tu equipo en la primera línea de defensa digital",
+    "edad_dirigida": "18+ años",
+    "nivel": "Básico",
+    "duracion": "3 horas (180 minutos)",
+    "modalidad": [
+      "Presencial",
+      "Online"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🛡️",
+    "color": "#1E90FF",
+    "techs": [
+      "Ciberseguridad",
+      "Phishing",
+      "Ingeniería Social",
+      "Malware",
+      "Respuesta a Incidentes"
+    ],
+    "targetAudience": [
+      "adults",
+      "company"
+    ],
+    "audiencia_principal": "company",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Conciencia de Riesgo",
+        "desc": "Reduce errores humanos y protege la reputación de la empresa",
+        "icon": "🔐"
+      },
+      {
+        "title": "Comunicación Efectiva",
+        "desc": "Fomenta reporte rápido y coordinación ante incidentes",
+        "icon": "📣"
+      },
+      {
+        "title": "Responsabilidad Personal",
+        "desc": "Empodera a cada colaborador como guardián de datos",
+        "icon": "🛡️"
+      },
+      {
+        "title": "Pensamiento Crítico",
+        "desc": "Mejora la detección de engaños y la toma de decisiones seguras",
+        "icon": "🧠"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Riesgo y Responsabilidad",
+        "lecciones": 1,
+        "temas": [
+          "Conceptos de riesgo",
+          "Responsabilidad individual"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Phishing y Fraude Dirigido",
+        "lecciones": 1,
+        "temas": [
+          "Identificación de phishing",
+          "Técnicas de fraude"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Ingeniería Social y Seguridad Física",
+        "lecciones": 1,
+        "temas": [
+          "Ingeniería social",
+          "Seguridad física"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Malware y Ransomware",
+        "lecciones": 1,
+        "temas": [
+          "Tipos de malware",
+          "Prevención de ransomware"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Controles Cotidianos",
+        "lecciones": 1,
+        "temas": [
+          "Gestión de contraseñas",
+          "Uso de VPN y backups"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Reporte y Respuesta",
+        "lecciones": 1,
+        "temas": [
+          "Procedimientos de reporte",
+          "Respuesta a incidentes"
+        ]
+      },
+      {
+        "id": "m7",
+        "titulo": "Módulo 7: Evaluación y Cierre",
+        "lecciones": 1,
+        "temas": [
+          "Evaluación de conocimientos",
+          "Plan de mejora"
+        ]
+      }
+    ],
+    "resumen_rag": "Ciberseguridad en Acción es un programa de concientización de 3 horas que enseña a reconocer, proteger y reportar amenazas digitales en el entorno empresarial. Está dirigido a empleados de todos los niveles y a empresas que buscan fortalecer su cultura de seguridad. Desarrolla habilidades de conciencia de riesgo, comunicación efectiva y responsabilidad personal para reducir incidentes de seguridad."
+  }
+}

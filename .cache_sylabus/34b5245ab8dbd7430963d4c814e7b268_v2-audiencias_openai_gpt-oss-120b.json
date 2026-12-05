@@ -1,0 +1,88 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Pequeños Guardianes Digitales",
+    "descripcionCorta": "Aprende a navegar internet seguro y conviértete en Guardián Digital",
+    "edad_dirigida": "5 a 13 años",
+    "nivel": "Básico",
+    "duracion": "4 módulos (3 horas)",
+    "modalidad": [
+      "Presencial",
+      "Online"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🛡️",
+    "color": "#4A90E2",
+    "techs": [
+      "Ciberseguridad",
+      "Seguridad Digital",
+      "Pensamiento Crítico",
+      "Protección de Datos",
+      "Hábitos Saludables"
+    ],
+    "targetAudience": [
+      "kids",
+      "adults"
+    ],
+    "audiencia_principal": "kids",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Pensamiento crítico",
+        "desc": "Ayuda a tu hijo a evaluar información y tomar decisiones seguras",
+        "icon": "🧠"
+      },
+      {
+        "title": "Comunicación",
+        "desc": "Fomenta que pida ayuda a adultos sin miedo",
+        "icon": "🤝"
+      },
+      {
+        "title": "Responsabilidad digital",
+        "desc": "Desarrolla hábitos seguros que perdurarán toda la vida",
+        "icon": "🔐"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Mi Mundo Digital",
+        "lecciones": 1,
+        "temas": [
+          "Internet vs. mundo físico",
+          "Información privada"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Engaños en Línea",
+        "lecciones": 1,
+        "temas": [
+          "Mensajes-trampa",
+          "Premios falsos"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Juegos, Descargas y Desconocidos",
+        "lecciones": 1,
+        "temas": [
+          "Descargas seguras",
+          "Programas dañinos"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Mi Escudo Digital",
+        "lecciones": 1,
+        "temas": [
+          "Regla de oro",
+          "Semáforo digital",
+          "Acciones ante incidentes"
+        ]
+      }
+    ],
+    "resumen_rag": "Pequeños Guardianes Digitales es un programa lúdico de ciberseguridad que enseña a niños a protegerse en internet. Está dirigido a niños de 5 a 13 años y a sus familias, con sesiones presenciales o en línea de 45 minutos. Desarrolla pensamiento crítico, comunicación segura y hábitos digitales responsables."
+  }
+}

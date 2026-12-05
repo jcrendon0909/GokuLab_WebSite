@@ -1,0 +1,100 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Conectados con Criterio – Ciberseguridad para Adolescentes",
+    "descripcionCorta": "Empodera a tu teen para proteger su identidad digital y navegar seguro",
+    "edad_dirigida": "14 a 18 años",
+    "nivel": "Intermedio",
+    "duracion": "4 módulos (4 horas)",
+    "modalidad": [
+      "Presencial",
+      "Online",
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🛡️",
+    "color": "#1E90FF",
+    "techs": [
+      "Ciberseguridad",
+      "Privacidad Digital",
+      "Phishing",
+      "Identidad Digital",
+      "Seguridad en Redes"
+    ],
+    "targetAudience": [
+      "teens"
+    ],
+    "audiencia_principal": "teens",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Pensamiento crítico",
+        "desc": "Tu hijo aprenderá a evaluar información online antes de actuar",
+        "icon": "🧠"
+      },
+      {
+        "title": "Autonomía digital",
+        "desc": "Desarrollará confianza para gestionar su privacidad sin depender",
+        "icon": "🔐"
+      },
+      {
+        "title": "Responsabilidad social",
+        "desc": "Fomentará conductas respetuosas y seguras en la comunidad digital",
+        "icon": "🤝"
+      },
+      {
+        "title": "Comunicación asertiva",
+        "desc": "Mejorará su capacidad de expresar límites en entornos virtuales",
+        "icon": "💬"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Identidad y Huella Digital",
+        "lecciones": 1,
+        "temas": [
+          "Privacidad",
+          "Reputación",
+          "Datos expuestos",
+          "Permisos"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Phishing e Ingeniería Social",
+        "lecciones": 1,
+        "temas": [
+          "Phishing",
+          "Spear phishing",
+          "Smishing",
+          "Ingeniería social"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Dispositivos, Apps y Cuentas",
+        "lecciones": 1,
+        "temas": [
+          "Gestión de contraseñas",
+          "MFA",
+          "Configuración de privacidad",
+          "Auditoría de apps"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Relaciones en Línea y Respuesta",
+        "lecciones": 1,
+        "temas": [
+          "Ciberacoso",
+          "Reportar incidentes",
+          "Comunicación segura",
+          "Plan de respuesta"
+        ]
+      }
+    ],
+    "resumen_rag": "Conectados con Criterio es un programa de ciberseguridad de 4 módulos para adolescentes de 14 a 18 años. Desarrolla pensamiento crítico, autonomía digital y habilidades de comunicación responsable en entornos online. Los padres verán a sus hijos más seguros, conscientes de su privacidad y capaces de proteger su identidad digital."
+  }
+}
