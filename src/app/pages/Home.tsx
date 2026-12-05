@@ -150,7 +150,7 @@ export function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { title: "Niños", age: "5-11 años", desc: "Lógica y creación por bloques.", href: "/cursos/ninos", img: HOME_IMAGES.ninos, color: "#FF6B35" },
-              { title: "Adolescentes", age: "12-17 años", desc: "Videojuegos, código y preparación.", href: "/cursos/adolescentes", img: HOME_IMAGES.adultos, color: "#7C3AED" },
+              { title: "Adolescentes", age: "12-17 años", desc: "Videojuegos, código y preparación.", href: "/cursos/adolescentes", img: HOME_IMAGES.adolecentes, color: "#7C3AED" },
               { title: "Adultos", age: "18+ años", desc: "Reconversión y habilidades IA.", href: "/cursos/adultos", img: HOME_IMAGES.adultos, color: "#00C9FF" },
               { title: "Empresas", age: "Corporativo", desc: "Capacitación y transformación.", href: "/cursos/empresas", img: HOME_IMAGES.corporativo, color: "#10B981" },
             ].map((item, i) => (
