@@ -1,0 +1,118 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "GōkuLab ReStart — Ruta Prepa Abierta SEP",
+    "descripcionCorta": "Acompaña a tu hijo a retomar la prepa con hábitos y proyecto futuro",
+    "edad_dirigida": "15 a 17 años",
+    "nivel": "Intermedio",
+    "duracion": "12 semanas (24 sesiones)",
+    "modalidad": [
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🎓",
+    "color": "#4A90E2",
+    "techs": [
+      "IA Responsable",
+      "Herramientas Digitales",
+      "Organización",
+      "Pensamiento Crítico",
+      "Emprendimiento"
+    ],
+    "targetAudience": [
+      "teens",
+      "adults"
+    ],
+    "audiencia_principal": "teens",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Autonomía",
+        "desc": "Tu hijo aprenderá a organizar su tiempo y estudiar sin supervisión constante",
+        "icon": "🗓️"
+      },
+      {
+        "title": "Confianza",
+        "desc": "Recuperará la seguridad en sus capacidades académicas",
+        "icon": "💪"
+      },
+      {
+        "title": "Orientación profesional",
+        "desc": "Desarrollará un proyecto de futuro alineado a sus intereses",
+        "icon": "🚀"
+      },
+      {
+        "title": "Comunicación familiar",
+        "desc": "Mejorará la interacción y el seguimiento con la familia",
+        "icon": "👪"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Reconexión y Diagnóstico",
+        "lecciones": 4,
+        "temas": [
+          "Historia educativa",
+          "Inteligencias múltiples",
+          "Liderazgo",
+          "Mapa de riesgos"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Hábitos y Autonomía",
+        "lecciones": 4,
+        "temas": [
+          "Organización del tiempo",
+          "Metas semanales",
+          "Técnicas de estudio",
+          "Herramientas digitales"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Aprender a Aprender",
+        "lecciones": 4,
+        "temas": [
+          "Comprensión lectora",
+          "Razonamiento matemático",
+          "Toma de apuntes",
+          "Aprendizaje basado en problemas"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Tecnología, IA y Creación",
+        "lecciones": 4,
+        "temas": [
+          "Uso responsable de IA",
+          "Herramientas de creación digital",
+          "Mini proyecto digital"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Proyecto de Futuro y Emprendimiento",
+        "lecciones": 4,
+        "temas": [
+          "Diseño de proyecto personal",
+          "Emprendimiento",
+          "Conexión con intereses"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Ruta Educativa y Continuidad",
+        "lecciones": 4,
+        "temas": [
+          "Plan de 90/180 días",
+          "Portafolio de evidencias",
+          "Orientación a trámites SEP"
+        ]
+      }
+    ],
+    "resumen_rag": "GōkuLab ReStart es un programa de acompañamiento y coaching para adolescentes que abandonaron la preparatoria. Está dirigido a jóvenes de 15 a 17 años que necesitan recuperar hábitos, autonomía y una ruta clara hacia la Prepa Abierta. Desarrolla autoconfianza, disciplina, pensamiento crítico y habilidades de proyecto para su futuro."
+  }
+}

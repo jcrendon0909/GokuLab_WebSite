@@ -128,12 +128,20 @@ export function Home() {
           </div>
         </section>
 
-        {/* 2. TECH SCROLL (INTACTO) */}
-        <section className="py-10 border-y border-white/5 bg-[#0A0F1E]">
-          <div className="max-w-7xl mx-auto text-center px-4">
-            <p className="text-xs font-bold text-gray-500 uppercase tracking-[0.3em] mb-6">Tecnologías que dominarán el futuro</p>
-            <TechScroll />
+        {/* 2. TECH SCROLL */}
+        <section className="py-24 border-y border-white/5 bg-[#0A0F1E] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto text-center px-4 mb-16 relative z-10">
+            <h2 className="text-3xl md:text-5xl font-black mb-6 tracking-tight text-white leading-tight">
+              La tecnología evoluciona. <br className="hidden md:block" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C9FF] to-[#7C3AED]">
+                Las personas crean el futuro.
+              </span>
+            </h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
+              Aprendemos a pensar, imaginar, experimentar y resolver problemas. Utilizamos la tecnología como herramienta para convertir ideas en proyectos y posibilidades en realidades.
+            </p>
           </div>
+          <TechScroll />
         </section>
 
         {/* 3. AUDIENCIAS (INTACTO) */}

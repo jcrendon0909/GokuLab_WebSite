@@ -1,0 +1,110 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "Gōkulab ReStart",
+    "descripcionCorta": "Reincorpora a tu hijo a la secundaria con coaching y habilidades digitales",
+    "edad_dirigida": "13 a 18 años",
+    "nivel": "Intermedio",
+    "duracion": "12 semanas (90 días)",
+    "modalidad": [
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🎓",
+    "color": "#4A90E2",
+    "techs": [
+      "Competencias Digitales",
+      "IA",
+      "Coaching",
+      "Gestión de Proyectos",
+      "Hábitos de Estudio"
+    ],
+    "targetAudience": [
+      "teens",
+      "adults"
+    ],
+    "audiencia_principal": "teens",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Autonomía",
+        "desc": "El estudiante aprende a organizar su estudio sin depender de terceros",
+        "icon": "🗂️"
+      },
+      {
+        "title": "Resiliencia",
+        "desc": "Fortalece la capacidad de superar obstáculos y retomar el camino educativo",
+        "icon": "💪"
+      },
+      {
+        "title": "Planificación",
+        "desc": "Desarrolla habilidades para fijar metas y seguir un plan de acción",
+        "icon": "📅"
+      },
+      {
+        "title": "Emprendimiento",
+        "desc": "Inspira proyectos de futuro alineados a intereses personales",
+        "icon": "🚀"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Reconexión y Diagnóstico",
+        "lecciones": 4,
+        "temas": [
+          "Diagnóstico integral",
+          "Identificación de brechas"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Hábitos y Autonomía",
+        "lecciones": 4,
+        "temas": [
+          "Rutinas de estudio",
+          "Gestión del tiempo"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Aprender a Aprender",
+        "lecciones": 4,
+        "temas": [
+          "Metacognición",
+          "Estrategias de aprendizaje"
+        ]
+      },
+      {
+        "id": "m4",
+        "titulo": "Módulo 4: Tecnología, IA y Creación",
+        "lecciones": 4,
+        "temas": [
+          "Herramientas digitales",
+          "Introducción a IA",
+          "Creación de contenidos"
+        ]
+      },
+      {
+        "id": "m5",
+        "titulo": "Módulo 5: Proyecto de Futuro y Emprendimiento",
+        "lecciones": 4,
+        "temas": [
+          "Diseño de proyecto",
+          "Modelo de negocio básico"
+        ]
+      },
+      {
+        "id": "m6",
+        "titulo": "Módulo 6: Ruta Educativa y Continuidad",
+        "lecciones": 4,
+        "temas": [
+          "Plan de continuidad INEA",
+          "Seguimiento post‑piloto"
+        ]
+      }
+    ],
+    "resumen_rag": "Gōkulab ReStart es un programa de 12 semanas que reincorpora a adolescentes que abandonaron la secundaria, ofreciéndoles diagnóstico, coaching y competencias digitales. Está dirigido a jóvenes de 13 a 18 años que necesitan retomar sus estudios y construir un proyecto de futuro. Desarrolla autonomía, resiliencia, planificación y habilidades emprendedoras."
+  }
+}

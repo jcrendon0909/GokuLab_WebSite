@@ -1,0 +1,81 @@
+{
+  "prompt_version": "v2-audiencias",
+  "model": "openai/gpt-oss-120b",
+  "data": {
+    "nombreCurso": "MathXplorer Kids",
+    "descripcionCorta": "Matemáticas divertidas que impulsan lógica, confianza y creatividad",
+    "edad_dirigida": "5 a 13 años",
+    "nivel": "Básico",
+    "duracion": "12 meses (1 año)",
+    "modalidad": [
+      "Presencial",
+      "Online",
+      "Híbrido"
+    ],
+    "precio_desde": 1600,
+    "emoji": "🧮",
+    "color": "#FFB74D",
+    "techs": [
+      "Método Singapur",
+      "Gamificación",
+      "Neuroeducación",
+      "Aprendizaje Basado en Juegos"
+    ],
+    "targetAudience": [
+      "kids",
+      "teens"
+    ],
+    "audiencia_principal": "kids",
+    "publicable": true,
+    "valueProps": [
+      {
+        "title": "Pensamiento lógico",
+        "desc": "Desarrolla capacidad de razonamiento y solución de problemas",
+        "icon": "🧠"
+      },
+      {
+        "title": "Autonomía y confianza",
+        "desc": "Fomenta seguridad en sus habilidades matemáticas",
+        "icon": "💪"
+      },
+      {
+        "title": "Gestión emocional",
+        "desc": "Reduce ansiedad y mejora la resiliencia ante errores",
+        "icon": "😊"
+      }
+    ],
+    "modulos": [
+      {
+        "id": "m1",
+        "titulo": "Módulo 1: Exploradores Numéricos (5‑7 años)",
+        "lecciones": 10,
+        "temas": [
+          "Valor posicional",
+          "Operaciones básicas",
+          "Juegos de composición"
+        ]
+      },
+      {
+        "id": "m2",
+        "titulo": "Módulo 2: Guardianes Matemáticos (8‑10 años)",
+        "lecciones": 12,
+        "temas": [
+          "Fracciones",
+          "Multiplicación",
+          "Resolución de problemas"
+        ]
+      },
+      {
+        "id": "m3",
+        "titulo": "Módulo 3: Matemáticos del Futuro (11‑13 años)",
+        "lecciones": 14,
+        "temas": [
+          "Álgebra inicial",
+          "Datos y estadísticas",
+          "Proyectos integradores"
+        ]
+      }
+    ],
+    "resumen_rag": "MathXplorer Kids es un programa de regularización matemática que combina juego y retos. Está dirigido a niños de 5 a 13 años que necesitan reforzar conceptos y ganar confianza. Desarrolla pensamiento lógico, autonomía y gestión emocional."
+  }
+}
