@@ -4,7 +4,7 @@ import { Brain, Sparkles, FlaskConical, Puzzle, Rocket } from "lucide-react";
 const technologies = [
   { name: "Scratch", image: "https://cdn.simpleicons.org/scratch/4D97FF", color: "#FF8C00" },
   { name: "Python", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776AB" },
-  { name: "Roblox", image: "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/robloxstudio.svg", color: "#000000" },
+  { name: "Roblox", image: "https://cdn.simpleicons.org/roblox/111111", color: "#000000" },
   { name: "Unity", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg", color: "#424242" },
   { name: "HTML / CSS", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", color: "#E34F26" },
   { name: "JavaScript", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", color: "#F7DF1E" },
@@ -26,7 +26,7 @@ const capabilities = [
 function hexToRgb(hex: string): string {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   return result
-    ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` // 🔥 FIX: Uso correcto de grupos de captura
+    ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
     : "0,0,0";
 }
 
@@ -81,12 +81,11 @@ export function TechScroll() {
             return (
               <div
                 key={`orig-${tech.name}-${i}`}
-                className={`flex flex-col items-center justify-center gap-2 px-5 py-4 w-28 h-28 rounded-2xl cursor-pointer shrink-0 transition-all duration-300 
+                className={`flex flex-col items-center justify-center gap-2 px-5 py-4 w-28 h-28 rounded-2xl shrink-0 transition-all duration-300 motion-reduce:transition-none 
                   ${!isHovered && "bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 border"}`}
                 style={{
                   background: isHovered ? `rgba(${hexToRgb(tech.color)}, 0.15)` : "var(--tw-bg-opacity, transparent)",
                   border: `1px solid ${isHovered ? tech.color + "55" : "transparent"}`,
-                  transform: isHovered ? "translateY(-4px)" : "none",
                 }}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
@@ -94,8 +93,7 @@ export function TechScroll() {
                 <img 
                   src={tech.image} 
                   alt={`${tech.name} logo`} 
-                  className="w-10 h-10 object-contain drop-shadow-sm transition-transform duration-300"
-                  style={{ transform: isHovered ? "scale(1.1)" : "scale(1)" }}
+                  className="w-10 h-10 object-contain drop-shadow-sm"
                 />
                 <span
                   className="text-xs whitespace-nowrap transition-colors duration-300"
@@ -118,21 +116,19 @@ export function TechScroll() {
               return (
                 <div
                   key={`dup-${tech.name}-${i}`}
-                  className={`flex flex-col items-center justify-center gap-2 px-5 py-4 w-28 h-28 rounded-2xl cursor-pointer shrink-0 transition-all duration-300 
+                  className={`flex flex-col items-center justify-center gap-2 px-5 py-4 w-28 h-28 rounded-2xl shrink-0 transition-all duration-300 motion-reduce:transition-none 
                     ${!isHovered && "bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 border"}`}
                   style={{
                     background: isHovered ? `rgba(${hexToRgb(tech.color)}, 0.15)` : "var(--tw-bg-opacity, transparent)",
                     border: `1px solid ${isHovered ? tech.color + "55" : "transparent"}`,
-                    transform: isHovered ? "translateY(-4px)" : "none",
                   }}
                   onMouseEnter={() => setHoveredIndex(i + technologies.length)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
                   <img 
                     src={tech.image} 
-                    alt="" // 🔥 Alt vacío porque el logo ya se describe en la primera iteración
-                    className="w-10 h-10 object-contain drop-shadow-sm transition-transform duration-300"
-                    style={{ transform: isHovered ? "scale(1.1)" : "scale(1)" }}
+                    alt=""
+                    className="w-10 h-10 object-contain drop-shadow-sm"
                   />
                   <span
                     className="text-xs whitespace-nowrap transition-colors duration-300"
