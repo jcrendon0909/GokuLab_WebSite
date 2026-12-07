@@ -5,7 +5,7 @@ import { Brain, Sparkles, FlaskConical, Puzzle, Rocket } from "lucide-react";
 const technologies = [
   { name: "Scratch", image: "https://cdn.simpleicons.org/scratch/4D97FF", color: "#FF8C00" },
   { name: "Python", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", color: "#3776AB" },
-  { name: "Roblox", image: "https://cdn.simpleicons.org/roblox/111111", color: "#000000" },
+  { name: "Roblox", image: "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/robloxstudio.svg", color: "#000000" },
   { name: "Unity", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unity/unity-original.svg", color: "#424242" },
   { name: "HTML / CSS", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg", color: "#E34F26" },
   { name: "JavaScript", image: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", color: "#F7DF1E" },
