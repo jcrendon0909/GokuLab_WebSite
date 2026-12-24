@@ -10,6 +10,7 @@ export function DebugCursos() {
   const [errorImages, setErrorImages] = useState<Record<string, boolean>>({});
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editData, setEditData] = useState<any>({});
+  const [dirtyFields, setDirtyFields] = useState<string[]>([]);
   const [adminToken, setAdminToken] = useState("");
   const [search, setSearch] = useState("");
   const [saveStatus, setSaveStatus] = useState<Record<string, "saving" | "ok" | "error">>({});
@@ -36,11 +37,12 @@ export function DebugCursos() {
 
   const startEdit = (curso: CourseData) => {
     setEditingId(curso.id);
+    setDirtyFields([]);
     const cleanImgKey = curso.imgKey.split('?')[0];
     
     setEditData({
       targetAudience: curso.targetAudience || [],
-      audiencia_principal: (curso as any).audiencia_principal || "kids",
+      audiencia_principal: (curso as any).audiencia_principal || "",
       orden_kids: (curso as any).orden_kids || "",
       orden_teens: (curso as any).orden_teens || "",
       orden_adults: (curso as any).orden_adults || "",
@@ -50,18 +52,19 @@ export function DebugCursos() {
       imgKey: cleanImgKey,
       imgVersion: (curso as any).imgVersion || 1,
       nombreCurso: curso.title || "",
-      descripcionCorta: curso.subtitle || "",
-      publicable: true
+      descripcionCorta: curso.subtitle || ""
     });
   };
 
   const cancelEdit = () => {
     setEditingId(null);
     setEditData({});
+    setDirtyFields([]);
   };
 
   const handleFieldChange = (field: string, value: any) => {
     setEditData((prev: any) => ({ ...prev, [field]: value }));
+    setDirtyFields((prev) => prev.includes(field) ? prev : [...prev, field]);
   };
 
   const toggleAudience = (aud: string) => {
@@ -80,10 +83,17 @@ export function DebugCursos() {
 
     setSaveStatus(prev => ({ ...prev, [slug]: "saving" }));
 
-    const payload: any = { ...editData };
+    // Enviar exclusivamente los campos que el usuario modificó.
+    // Así, editar el precio no reescribe audiencias, publicación ni datos de R2.
+    const payload: any = Object.fromEntries(dirtyFields.map(field => [field, editData[field]]));
     Object.keys(payload).forEach(k => {
-      if (payload[k] === "" || payload[k] === null) delete payload[k];
+      if (payload[k] === "" || payload[k] === null || (typeof payload[k] === "number" && Number.isNaN(payload[k]))) delete payload[k];
     });
+    if (Object.keys(payload).length === 0) {
+      setEditingId(null);
+      setDirtyFields([]);
+      return;
+    }
 
     try {
       const response = await fetch(`${API_URL}/api/cursos/${slug}`, {
@@ -100,6 +110,7 @@ export function DebugCursos() {
       setSaveStatus(prev => ({ ...prev, [slug]: "ok" }));
       setTimeout(() => setSaveStatus(prev => ({ ...prev, [slug]: "ok" })), 2000);
       setEditingId(null);
+      setDirtyFields([]);
       cargarCursos();
     } catch (error) {
       console.error(error);
@@ -248,6 +259,7 @@ export function DebugCursos() {
                   <div>
                     <label className="block text-xs text-gray-400 mb-1">Audiencia Principal (SEO)</label>
                     <select value={editData.audiencia_principal} onChange={(e) => handleFieldChange("audiencia_principal", e.target.value)} className="w-full bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-[#00C9FF]">
+                      <option value="">Sin cambiar / No especificada</option>
                       <option value="kids">Kids</option>
                       <option value="teens">Teens</option>
                       <option value="adults">Adults</option>
