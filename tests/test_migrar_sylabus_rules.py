@@ -1,0 +1,92 @@
+import unittest
+from pathlib import Path
+
+from migrar_sylabus import (
+    APPROVED_RULES_VERSION,
+    PROMPT_CHAR_LIMIT,
+    PROMPT_VERSION,
+    approved_design_thinking_rule,
+    build_ai_fields,
+    build_user_prompt,
+    should_process,
+)
+
+
+class ApprovedDesignThinkingRulesTests(unittest.TestCase):
+    def setUp(self):
+        self.ai = {
+            "nombreCurso": "Curso de prueba",
+            "edad_dirigida": "dato incorrecto de IA",
+            "duracion": "duración incorrecta de IA",
+            "audiencia_principal": "kids",
+            "targetAudience": ["kids", "adults"],
+            "modulos": [{"id": "m1", "titulo": "Empatizar", "temas": ["Entrevistas"]}],
+            "contenidoWeb": {"titular": "Titular", "aprendizajes": ["Entrevistar"]},
+        }
+
+    def test_four_approved_files_have_exact_rules(self):
+        expected = {
+            "design-thinking-peques.pdf": (20, 90, 30, "6 a 11 años", "kids"),
+            "design-thinking-adolecentes.pdf": (20, 90, 30, "12 a 17 años", "teens"),
+            "design-thinking-adultos.pdf": (20, 150, 50, "18 años en adelante", "adults"),
+            "design-thinking-empresas.pdf": (20, 180, 60, None, "company"),
+        }
+        for filename, values in expected.items():
+            with self.subTest(filename=filename):
+                fields = build_ai_fields(self.ai, Path(filename))
+                sessions, minutes, hours, age, audience = values
+                self.assertEqual(fields["duracion"], f"{sessions} sesiones de {minutes} minutos ({hours} horas)")
+                self.assertEqual(fields["edad_dirigida"], age or "")
+                self.assertEqual(fields["audiencia_principal"], audience)
+                self.assertEqual(fields["targetAudience"], [audience])
+                self.assertEqual(fields["normalizacion_aprobada"]["status"], "human_approved")
+                self.assertEqual(fields["normalizacion_aprobada"]["total_hours"], hours)
+
+    def test_approved_rule_does_not_rewrite_source_modules_or_web_copy(self):
+        fields = build_ai_fields(self.ai, Path("design-thinking-peques.pdf"))
+        self.assertEqual(fields["modules"][0]["titulo"], "Empatizar")
+        self.assertEqual(fields["modules"][0]["temas"], ["Entrevistas"])
+        self.assertEqual(fields["contenidoWeb"]["titular"], "Titular")
+
+    def test_rule_is_not_applied_to_other_courses(self):
+        path = Path("python-para-ninos.pdf")
+        self.assertIsNone(approved_design_thinking_rule(path))
+        fields = build_ai_fields(self.ai, path)
+        self.assertEqual(fields["duracion"], "duración incorrecta de IA")
+        self.assertNotIn("normalizacion_aprobada", fields)
+
+    def test_rule_version_reprocesses_only_matching_design_thinking_file(self):
+        existing = {
+            "_meta": {
+                "hash": "same-hash",
+                "prompt_version": PROMPT_VERSION,
+                "approved_rules_version": "old-version",
+            },
+            "audiencia_principal": "kids",
+            "targetAudience": ["kids"],
+            "orden_kids": 1,
+        }
+        self.assertEqual(
+            should_process(existing, "same-hash", False, Path("design-thinking-peques.pdf")),
+            (True, "reglas_aprobadas_actualizadas"),
+        )
+        existing["_meta"]["approved_rules_version"] = APPROVED_RULES_VERSION
+        self.assertEqual(
+            should_process(existing, "same-hash", False, Path("design-thinking-peques.pdf")),
+            (False, "sin_cambios"),
+        )
+        self.assertEqual(
+            should_process(existing, "same-hash", False, Path("python-para-ninos.pdf")),
+            (False, "sin_cambios"),
+        )
+
+    def test_complete_known_syllabus_fits_without_truncation(self):
+        text = "x" * 13_950
+        self.assertGreater(PROMPT_CHAR_LIMIT, len(text))
+        self.assertIn(text, build_user_prompt(text, "design-thinking-peques.pdf"))
+        with self.assertRaises(ValueError):
+            build_user_prompt("x" * (PROMPT_CHAR_LIMIT + 1), "too-large.pdf")
+
+
+if __name__ == "__main__":
+    unittest.main()
