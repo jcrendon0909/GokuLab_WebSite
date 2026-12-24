@@ -14,6 +14,9 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { labelKey: "nav.home", href: "/", label: "Inicio" },
   { labelKey: "nav.about", href: "/nosotros", label: "Nosotros" },
+  { labelKey: "nav.memberships", href: "/membresias", label: "Membresías" },
+  { labelKey: "nav.restart", href: "/restart", label: "ReStart" },
+  { labelKey: "nav.academic", href: "/apoyo-academico", label: "Apoyo académico" },
   {
     labelKey: "nav.courses",
     href: "/cursos",
@@ -171,7 +174,7 @@ export function Header() {
                 e.currentTarget.style.boxShadow = "0 4px 15px rgba(0,201,255,0.3)";
               }}
             >
-              Agendar masterclass gratuita
+              Hablar con un asesor
             </Link>
 
             <button
