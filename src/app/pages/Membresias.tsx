@@ -30,6 +30,34 @@ export function Membresias() {
           </div>
         </section>
         <section className="border-y border-white/10 bg-[#0A1222] px-4 py-16">
+          <div className="mx-auto max-w-6xl">
+            <AnimatedSection className="grid gap-8 rounded-[2rem] border border-[#00C9FF]/25 bg-[#071525] p-8 md:grid-cols-[1.1fr_1fr] md:items-center md:p-12">
+              <div>
+                <span className="mb-4 inline-flex rounded-full border border-[#00C9FF]/30 bg-[#00C9FF]/10 px-4 py-2 text-sm font-bold text-[#8CE7FF]">INVERSIÓN EN TU DESARROLLO</span>
+                <h2 className="mb-4 text-3xl font-black sm:text-4xl">Aprendizaje continuo desde <span className="text-[#FFE134]">$1,800 MXN al mes.</span></h2>
+                <p className="max-w-xl leading-relaxed text-white/65">Programas diseñados para avanzar con constancia, practicar lo aprendido y desarrollar proyectos y capacidades que puedan llevarse a la vida real.</p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <CalendarDays className="mb-3 text-[#00C9FF]" size={25} />
+                  <p className="text-2xl font-black">1 sesión</p>
+                  <p className="mt-1 text-sm text-white/60">por semana</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <Sparkles className="mb-3 text-[#FFE134]" size={25} />
+                  <p className="text-2xl font-black">90 minutos</p>
+                  <p className="mt-1 text-sm text-white/60">por sesión</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:col-span-2">
+                  <p className="text-2xl font-black">Aproximadamente 36 lecciones</p>
+                  <p className="mt-1 text-sm text-white/60">Alrededor de 54 horas de aprendizaje por programa.</p>
+                </div>
+              </div>
+            </AnimatedSection>
+            <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-white/40">El precio mostrado es una tarifa de entrada (“desde”). La inversión y las condiciones específicas pueden variar según el curso y la modalidad. Consulta con nuestro equipo la disponibilidad y los detalles vigentes.</p>
+          </div>
+        </section>
+        <section className="border-y border-white/10 bg-[#0A1222] px-4 py-16">
           <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
             {[
               { icon: Compass, title: "Una ruta, no cursos aislados", text: "Explora contenidos y retos relacionados con tus intereses y etapa de aprendizaje." },
