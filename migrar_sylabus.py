@@ -109,7 +109,7 @@ def log_db(msg: str) -> None:   log(msg, C.BLUE, "🗄️ ")
 # --------------------------------------------------------------------------- #
 # Constantes
 # --------------------------------------------------------------------------- #
-PROMPT_VERSION = "v2-audiencias"
+PROMPT_VERSION = "v3-contenido-web-fiel"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 DB_NAME = "chatbot_Goku_lab"
 COL_CURSOS = "cursos"
@@ -328,12 +328,21 @@ Enfócate en el VALOR para padres/alumnos (soft skills, transformación), no sol
 Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones) con esta forma:
 {{
   "nombreCurso": "string",
-  "descripcionCorta": "frase atractiva, máx. 15 palabras",
-  "edad_dirigida": "ej. '6 a 13 años'",
+  "descripcionCorta": "frase atractiva y concreta, máx. 15 palabras",
+  "contenidoWeb": {
+    "titular": "promesa clara y atractiva, sin prometer resultados no sustentados",
+    "subtitulo": "explica qué hará el participante y por qué importa",
+    "descripcion": "descripción comercial clara de 80 a 130 palabras, basada exclusivamente en el sílabus",
+    "aprendizajes": ["entre 3 y 6 aprendizajes concretos que sí aparezcan o se desprendan directamente del sílabus"],
+    "paraQuien": "público descrito solo si el documento lo especifica; de lo contrario null",
+    "requisitos": ["requisitos explícitos; si no existen, array vacío"],
+    "diferenciadores": ["hasta 3 diferenciadores respaldados por el documento"]
+  },
+  "edad_dirigida": "ej. '6 a 13 años' o null si no se especifica",
   "nivel": "Básico | Intermedio | Avanzado",
   "duracion": "ej. '36 lecciones (1 año)'",
   "modalidad": ["Presencial", "Online", "Híbrido"],
-  "precio_desde": 1600,
+  "precio_desde": null,
   "emoji": "un solo emoji representativo",
   "color": "#HEX recomendado",
   "techs": ["máx. 5 etiquetas técnicas/creativas"],
@@ -349,16 +358,22 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones)
   "resumen_rag": "3 oraciones para el chatbot: qué es, a quién va dirigido, qué soft skills desarrolla"
 }}
 
-REGLAS OBLIGATORIAS:
-1. "audiencia_principal": SOLO una de: "kids", "teens", "adults", "company".
-   - kids ≈ 5-12 años; teens ≈ 13-17; adults ≈ 18+; company = empresas, equipos, B2B, corporativo.
-   - Dedúcela del texto y las edades. NUNCA la dejes vacía.
-2. "targetAudience": array con TODAS las audiencias compatibles. Debe incluir siempre la principal.
-3. "techs": etiquetas cortas (ej. "Robótica", "Python", "Arte Digital").
-4. "valueProps": entre 3 y 4, cada uno con emoji en "icon".
-5. "modulos": respeta los del sílabus; si no los detalla, inventa una estructura lógica (mínimo 3).
-6. "resumen_rag": exactamente 3 oraciones claras.
-7. No contradigas el documento. No inventes precios si no aparecen (usa 1600 como placeholder).
+REGLAS DE FIDELIDAD Y CALIDAD:
+1. El sílabus es la única fuente de verdad académica. No inventes módulos, lecciones, temas, duración, edad, modalidad, requisitos, certificaciones, herramientas, resultados ni experiencia previa.
+2. Si un dato no aparece, usa null, [] o "No especificado" según el tipo. No lo deduzcas por el nombre del curso.
+3. "modulos": conserva el orden, títulos, temas y lecciones que existan en el documento. Si el sílabus no presenta módulos, devuelve [] y no diseñes un temario ficticio.
+4. La descripción debe ser persuasiva, humana y específica: explica qué es, qué hará el participante, qué contenidos aborda y qué utilidad práctica tiene. Evita clichés, exageraciones y promesas garantizadas.
+5. Diferencia claramente contenidos enseñados de beneficios potenciales. No conviertas una habilidad posible en un resultado garantizado.
+6. "contenidoWeb.descripcion" debe tener entre 80 y 130 palabras cuando el sílabus tenga información suficiente. Si no hay información suficiente, escribe una descripción más breve y fiel, sin rellenar.
+7. "aprendizajes" debe enumerar aprendizajes concretos presentes en el sílabus; no más de 6. "requisitos" solo requisitos expresos.
+8. "paraQuien" solo describe el público si el documento lo indica explícitamente; si no, null. No asignes audiencias ni edades por inferencia.
+9. "audiencia_principal" usa kids, teens, adults o company solo si está explícita y es inequívoca; en caso contrario null. "targetAudience" puede ser [].
+10. "precio_desde" siempre null. El precio es una decisión comercial humana, nunca una inferencia de IA.
+11. "publicable" siempre false. La IA nunca autoriza publicación.
+12. "valueProps": hasta 4 beneficios concretos, respaldados por el contenido. Si no hay evidencia suficiente, devuelve [].
+13. "resumen_rag": exactamente 3 oraciones si existe información suficiente; no añadas datos ausentes.
+14. "techs": solo tecnologías/herramientas que el sílabus mencione expresamente.
+15. Devuelve JSON válido y todos los campos del formato. No incluyas explicaciones fuera del JSON.
 """
 
 
@@ -549,9 +564,21 @@ def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
     # mapear 'modulos' (AI) -> 'modules' (Mongo)
     modulos = ai.get("modulos") if "modulos" in ai else ai.get("modules")
 
+    contenido_web = ai.get("contenidoWeb") if isinstance(ai.get("contenidoWeb"), dict) else {}
+    contenido_web_normalizado = {
+        "titular": as_text(contenido_web.get("titular")),
+        "subtitulo": as_text(contenido_web.get("subtitulo")),
+        "descripcion": as_text(contenido_web.get("descripcion")),
+        "aprendizajes": as_str_list(contenido_web.get("aprendizajes"))[:6],
+        "paraQuien": as_text(contenido_web.get("paraQuien")) or None,
+        "requisitos": as_str_list(contenido_web.get("requisitos")),
+        "diferenciadores": as_str_list(contenido_web.get("diferenciadores"))[:3],
+    }
+
     return {
         "nombreCurso": as_text(ai.get("nombreCurso")),
         "descripcionCorta": as_text(ai.get("descripcionCorta"))[:200],
+        "contenidoWeb": contenido_web_normalizado,
         "edad_dirigida": edad,
         "nivel": as_text(ai.get("nivel"), "Básico"),
         "duracion": as_text(ai.get("duracion"), "Por definir"),
@@ -577,8 +604,8 @@ def build_deterministic_fields(slug: str) -> Dict[str, Any]:
 
 def build_curated_defaults(ai: Dict[str, Any]) -> Dict[str, Any]:
     return {
-        "precio_desde": as_number(ai.get("precio_desde"), DEFAULT_PRICE),
-        "publicable": as_bool(ai.get("publicable"), True),
+        "precio_desde": None,
+        "publicable": False,
         "videoUrl": "",
         "color": as_text(ai.get("color")) or DEFAULT_COLOR,
         "emoji": as_text(ai.get("emoji")) or DEFAULT_EMOJI,
@@ -728,7 +755,7 @@ def upsert_conocimiento(
         col.update_one({"_id": existing["_id"]}, {"$set": fields})
         return f"conocimiento actualizado {tema}"
     else:
-        full_doc = {**fields, "publicable": True, "createdAt": utcnow()}
+        full_doc = {**fields, "publicable": False, "createdAt": utcnow()}
         if dry_run:
             return f"[DRY-RUN] insertar conocimiento {tema}"
         col.insert_one(full_doc)
