@@ -109,7 +109,8 @@ def log_db(msg: str) -> None:   log(msg, C.BLUE, "🗄️ ")
 # --------------------------------------------------------------------------- #
 # Constantes
 # --------------------------------------------------------------------------- #
-PROMPT_VERSION = "v4-reglas-design-thinking-aprobadas"
+PROMPT_VERSION = "v3-contenido-web-fiel"
+APPROVED_RULES_VERSION = "design-thinking-20-sessions-v1"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 DB_NAME = "chatbot_Goku_lab"
 COL_CURSOS = "cursos"
@@ -697,6 +698,9 @@ def build_meta(path: Path, digest: str, model: str) -> Dict[str, Any]:
         "size_bytes": st.st_size,
         "mtime": datetime.fromtimestamp(st.st_mtime, tz=timezone.utc),
         "prompt_version": PROMPT_VERSION,
+        "approved_rules_version": (
+            APPROVED_RULES_VERSION if approved_design_thinking_rule(path) else None
+        ),
         "model": model,
         "migrated_at": utcnow(),
     }
@@ -718,7 +722,9 @@ def build_missing_curated(existing: Dict[str, Any], ai: Dict[str, Any], target: 
 # --------------------------------------------------------------------------- #
 # ¿Procesar o saltar?
 # --------------------------------------------------------------------------- #
-def should_process(existing: Optional[Dict[str, Any]], digest: str, force: bool) -> Tuple[bool, str]:
+def should_process(
+    existing: Optional[Dict[str, Any]], digest: str, force: bool, path: Path
+) -> Tuple[bool, str]:
     if force:
         return True, "force"
     if not existing:
@@ -728,6 +734,8 @@ def should_process(existing: Optional[Dict[str, Any]], digest: str, force: bool)
         return True, "hash_cambiado"
     if meta.get("prompt_version") != PROMPT_VERSION:
         return True, "prompt_actualizado"
+    if approved_design_thinking_rule(path) and meta.get("approved_rules_version") != APPROVED_RULES_VERSION:
+        return True, "reglas_aprobadas_actualizadas"
     if not existing.get("audiencia_principal"):
         return True, "campo_faltante"
     # Si falta algún orden correspondiente a targetAudience, reprocesar para rellenarlo
@@ -884,7 +892,7 @@ def process_file(
         stats["errores"] += 1
         return
 
-    needs, reason = should_process(existing, digest, cfg.force)
+    needs, reason = should_process(existing, digest, cfg.force, path)
     if not needs:
         log_skip(f"{path.name} sin cambios (hash {digest[:8]}) — omitido")
         stats["omitidos"] += 1
