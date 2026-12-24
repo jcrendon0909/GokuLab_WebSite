@@ -22,7 +22,7 @@ class DesignThinkingPreviewBuilderTests(unittest.TestCase):
                 course = preview["course"]
                 sessions = course["sessionPlan"]["sessions"]
                 self.assertEqual(preview["status"], "pending_human_review")
-                self.assertNotRegex(course["nombreCurso"], r"^\\d+\\.")
+                self.assertNotRegex(course["nombreCurso"], r"^\d+\.")
                 self.assertIn("Design Thinking", course["nombreCurso"])
                 self.assertEqual(len(sessions), 20)
                 self.assertEqual([s["session"] for s in sessions], list(range(1, 21)))
