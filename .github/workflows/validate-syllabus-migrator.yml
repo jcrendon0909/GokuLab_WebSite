@@ -6,7 +6,7 @@ on:
       - audit/catalogo-39-cursos-y-reglas
     paths:
       - "migrar_sylabus.py"
-      - "tests/test_migrar_sylabus_rules.py"
+      - "tests/test_*.py"
       - ".github/workflows/validate-syllabus-migrator.yml"
   pull_request:
     branches:
