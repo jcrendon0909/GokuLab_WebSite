@@ -60,17 +60,17 @@ async function generateSEOAssets() {
       const safeDescription = page.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const canonicalUrl = `${BASE_URL}/${page.path}`;
 
-      pageHtml = pageHtml.replace(/<title>.*?<\\/title>/, `<title>${safeTitle}</title>`);
-      pageHtml = pageHtml.replace(/<meta name="description" content=".*?" \\/>/, `<meta name="description" content="${safeDescription}" />`);
-      pageHtml = pageHtml.replace(/<meta property="og:title" content=".*?" \\/>/, `<meta property="og:title" content="${safeTitle}" />`);
-      pageHtml = pageHtml.replace(/<meta property="og:description" content=".*?" \\/>/, `<meta property="og:description" content="${safeDescription}" />`);
-      pageHtml = pageHtml.replace(/<meta property="og:url" content=".*?" \\/>/, `<meta property="og:url" content="${canonicalUrl}" />`);
-      pageHtml = pageHtml.replace(/<meta name="twitter:title" content=".*?" \\/>/, `<meta name="twitter:title" content="${safeTitle}" />`);
-      pageHtml = pageHtml.replace(/<meta name="twitter:description" content=".*?" \\/>/, `<meta name="twitter:description" content="${safeDescription}" />`);
+      pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`);
+      pageHtml = pageHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDescription}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${safeTitle}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${safeDescription}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${canonicalUrl}" />`);
+      pageHtml = pageHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${safeTitle}" />`);
+      pageHtml = pageHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${safeDescription}" />`);
       if (!pageHtml.includes('rel="canonical"')) {
         pageHtml = pageHtml.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\\n</head>`);
       } else {
-        pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?" \\/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+        pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
       }
 
       const pageDir = path.join(distDir, page.path);
