@@ -17,6 +17,8 @@ import { Auditoria } from "./pages/Auditoria";
 import { DebugCursos } from "./pages/DebugCursos";
 import { NotFound } from "./pages/NotFound";
 import { ReStart } from "./pages/ReStart";
+import { ReStartAdolescentes } from "./pages/ReStartAdolescentes";
+import { ReStartAdultos } from "./pages/ReStartAdultos";
 import { ApoyoAcademico } from "./pages/ApoyoAcademico";
 import { Membresias } from "./pages/Membresias";
 
@@ -54,6 +56,8 @@ export const router = createBrowserRouter([
       { path: "eventos", Component: Eventos },
       { path: "becas", Component: Becas },
       { path: "restart", Component: ReStart },
+      { path: "restart/adolescentes", Component: ReStartAdolescentes },
+      { path: "restart/adultos", Component: ReStartAdultos },
       { path: "apoyo-academico", Component: ApoyoAcademico },
       { path: "membresias", Component: Membresias },
       { path: "regularizacion", element: <Navigate to="/apoyo-academico" replace /> },
