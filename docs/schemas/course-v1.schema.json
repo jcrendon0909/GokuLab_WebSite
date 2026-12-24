@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gokulab.mx/schemas/course-v1.schema.json",
+  "title": "GōkuLab canonical course record",
+  "description": "Proposed canonical record. This schema validates structure only; it does not approve academic, commercial, editorial, or publication decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "courseId",
+    "identity",
+    "academic",
+    "commercial",
+    "digital",
+    "governance"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "courseId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable internal identifier. Must not be derived from the filename, display name, slug, or image key."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "legacySlugs", "status"],
+      "properties": {
+        "slug": { "type": ["string", "null"], "minLength": 1 },
+        "legacySlugs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "status": { "enum": ["draft", "active", "redirected", "archived", "pending_identity"] }
+      }
+    },
+    "academic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "shortDescription", "ageRange", "recommendedAudience", "level", "modalities", "duration", "modules", "learningObjectives", "assessment", "source", "review"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "shortDescription": { "type": ["string", "null"] },
+        "ageRange": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["min", "max", "unit"],
+          "properties": {
+            "min": { "type": ["number", "null"], "minimum": 0 },
+            "max": { "type": ["number", "null"], "minimum": 0 },
+            "unit": { "const": "years" }
+          }
+        },
+        "recommendedAudience": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["kids", "teens", "adults", "company"] }
+        },
+        "level": { "type": ["string", "null"] },
+        "modalities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sessionCount", "sessionMinutes", "totalHours", "weeks", "displayText"],
+          "properties": {
+            "sessionCount": { "type": ["integer", "null"], "minimum": 1 },
+            "sessionMinutes": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "totalHours": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "weeks": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "displayText": { "type": ["string", "null"] }
+          }
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["moduleId", "title", "order", "lessons"],
+            "properties": {
+              "moduleId": { "type": "string", "minLength": 1 },
+              "title": { "type": ["string", "null"] },
+              "order": { "type": "integer", "minimum": 0 },
+              "lessons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["lessonId", "title", "topics", "durationMinutes"],
+                  "properties": {
+                    "lessonId": { "type": "string", "minLength": 1 },
+                    "title": { "type": ["string", "null"] },
+                    "topics": { "type": "array", "items": { "type": "string" } },
+                    "durationMinutes": { "type": ["number", "null"], "exclusiveMinimum": 0 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "learningObjectives": { "type": "array", "items": { "type": "string" } },
+        "assessment": { "type": ["string", "object", "null"] },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fileName", "fileHash", "extractedAt", "promptVersion", "model"],
+          "properties": {
+            "fileName": { "type": ["string", "null"] },
+            "fileHash": { "type": ["string", "null"] },
+            "extractedAt": { "type": ["string", "null"], "format": "date-time" },
+            "promptVersion": { "type": ["string", "null"] },
+            "model": { "type": ["string", "null"] }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reviewedBy", "reviewedAt", "notes"],
+          "properties": {
+            "status": { "enum": ["pending", "in_review", "approved", "changes_requested"] },
+            "reviewedBy": { "type": ["string", "null"] },
+            "reviewedAt": { "type": ["string", "null"], "format": "date-time" },
+            "notes": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["offerType", "primaryAudience", "targetAudiences", "price", "availability", "approvedBy", "approvedAt"],
+      "properties": {
+        "offerType": { "enum": ["recurring", "workshop", "corporate_program", "academic_pathway", "other", null] },
+        "primaryAudience": { "enum": ["kids", "teens", "adults", "company", null] },
+        "targetAudiences": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["kids", "teens", "adults", "company"] }
+        },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["amount", "currency", "billingPeriod", "displayText", "approvalStatus"],
+          "properties": {
+            "amount": { "type": ["number", "null"], "minimum": 0 },
+            "currency": { "const": "MXN" },
+            "billingPeriod": { "type": ["string", "null"] },
+            "displayText": { "type": ["string", "null"] },
+            "approvalStatus": { "enum": ["pending", "approved", "rejected"] }
+          }
+        },
+        "availability": { "enum": ["draft", "ready_for_review", "approved", "published", "archived"] },
+        "approvedBy": { "type": ["string", "null"] },
+        "approvedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "digital": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description", "seo", "images", "videoUrl"],
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "description": { "type": ["string", "null"] },
+        "seo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["indexable", "canonicalPath", "metaTitle", "metaDescription"],
+          "properties": {
+            "indexable": { "type": "boolean", "default": false },
+            "canonicalPath": { "type": ["string", "null"] },
+            "metaTitle": { "type": ["string", "null"] },
+            "metaDescription": { "type": ["string", "null"] }
+          }
+        },
+        "images": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "key", "version", "verifiedAt"],
+          "properties": {
+            "provider": { "const": "cloudflare-r2" },
+            "key": { "type": ["string", "null"] },
+            "version": { "type": ["string", "null"] },
+            "verifiedAt": { "type": ["string", "null"], "format": "date-time" }
+          }
+        },
+        "videoUrl": { "type": ["string", "null"], "format": "uri" }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["humanOverrides", "createdAt", "updatedAt", "changeLog"],
+      "properties": {
+        "humanOverrides": {
+          "type": "object",
+          "description": "Human-approved values and their provenance. Application logic must prevent AI extraction from overwriting these values."
+        },
+        "createdAt": { "type": ["string", "null"], "format": "date-time" },
+        "updatedAt": { "type": ["string", "null"], "format": "date-time" },
+        "changeLog": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}
