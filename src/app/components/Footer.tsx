@@ -112,8 +112,7 @@ export function Footer() {
               </Link>
             </div>
             <p className="text-white/50 dark:text-white/50 light:text-gray-600 text-sm leading-relaxed mb-5 transition-colors duration-300">
-              Academia tecnológica para niñas, niños, adolescentes, adultos y empresas.
-              Creemos en superpoderes para un superfuturo.
+              Transformamos personas y organizaciones para desarrollar mentes creativas. Educación, innovación y tecnología al servicio de las personas.
             </p>
             <div className="flex gap-3">
               {[
@@ -156,7 +155,7 @@ export function Footer() {
               {[
                 { label: "Niñas, niños y adolescentes", href: "/cursos/ninos" },
                 { label: "Para adultos", href: "/cursos/adultos" },
-                { label: "Para empresas y gobierno", href: "/capacitaciones" },
+                { label: "Para empresas y gobierno", href: "/cursos/empresas" },
               ].map((item) => (
                 <Link
                   key={item.href + item.label}
@@ -184,7 +183,10 @@ export function Footer() {
                 { label: "Metodología", href: "/metodologia" },
                 { label: "Diagnóstico", href: "/test" },
                 { label: "Eventos", href: "/eventos" },
-                { label: "Apoyos", href: "/becas" },
+                { label: "Membresías", href: "/membresias" },
+                { label: "GōkuLab ReStart", href: "/restart" },
+                { label: "Ayudantías y regularización", href: "/apoyo-academico" },
+                { label: "Apoyos y becas", href: "/becas" },
                 { label: "Contacto", href: "/contacto" },
                 { label: "Sistema de gestión académica", href: "https://Horarios.gokulab.mx" },
                 { label: "Test de inteligencias múltiples y emprendimiento", href: "https://test.gokulab.mx" },
