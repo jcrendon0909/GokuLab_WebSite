@@ -1,6 +1,11 @@
 name: Generate Design Thinking course previews
 
 on:
+  push:
+    branches:
+      - audit/catalogo-39-cursos-y-reglas
+    paths:
+      - "docs/design-thinking/preview-run-trigger.txt"
   workflow_dispatch:
     inputs:
       use_groq:
@@ -17,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GROQ_API_KEY_1: ${{ inputs.use_groq && secrets.GROQ_API_KEY_1 || '' }}
+      GROQ_API_KEY_1: ${{ (github.event_name == 'push' || inputs.use_groq) && secrets.GROQ_API_KEY_1 || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,11 +39,11 @@ jobs:
         run: python -m py_compile migrar_sylabus.py
 
       - name: Generate four JSON previews (no MongoDB)
-        if: ${{ inputs.use_groq }}
+        if: ${{ github.event_name == 'push' || inputs.use_groq }}
         run: python migrar_sylabus.py --folder sylabus_pdfs --preview-json artifacts/design-thinking
 
       - name: Generate previews from cache only (no MongoDB)
-        if: ${{ !inputs.use_groq }}
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.use_groq }}
         run: python migrar_sylabus.py --folder sylabus_pdfs --preview-json artifacts/design-thinking
 
       - name: Upload JSON previews
