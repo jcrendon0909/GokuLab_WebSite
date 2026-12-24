@@ -116,7 +116,7 @@ DB_NAME = "chatbot_Goku_lab"
 COL_CURSOS = "cursos"
 COL_CONOCIMIENTO = "conocimiento"
 
-PROMPT_CHAR_LIMIT = 12_000
+PROMPT_CHAR_LIMIT = 20_000  # permite syllabus completos ya extraídos; nunca se truncan
 AUDIENCIAS_VALIDAS = ("kids", "teens", "adults", "company")
 
 # Reglas aprobadas por GōkuLab para esta familia concreta. Se aplican por
