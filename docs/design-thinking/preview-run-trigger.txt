@@ -1,1 +1,0 @@
-One-time trigger for the isolated Design Thinking JSON preview workflow. This file is not course content.
