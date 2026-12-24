@@ -7,6 +7,7 @@ from migrar_sylabus import (
     PROMPT_VERSION,
     approved_design_thinking_rule,
     build_ai_fields,
+    build_preview_document,
     build_user_prompt,
     should_process,
 )
@@ -79,6 +80,22 @@ class ApprovedDesignThinkingRulesTests(unittest.TestCase):
             should_process(existing, "same-hash", False, Path("python-para-ninos.pdf")),
             (False, "sin_cambios"),
         )
+
+
+    def test_preview_document_is_review_only_and_mongo_independent(self):
+        doc = build_preview_document(
+            self.ai, Path("design-thinking-peques.pdf"), "abc123", "test-model", 13950
+        )
+        self.assertEqual(doc["schemaVersion"], "gokulab.course-preview.v1")
+        self.assertEqual(doc["status"], "pending_human_review")
+        self.assertTrue(doc["review"]["humanApprovalRequired"])
+        self.assertFalse(doc["review"]["publicationAuthorized"])
+        self.assertTrue(doc["review"]["sourceSyllabusWasNotModified"])
+        self.assertIsNone(doc["course"]["precio_desde"])
+        self.assertFalse(doc["course"]["publicable"])
+        self.assertEqual(doc["course"]["duracion"], "20 sesiones de 90 minutos (30 horas)")
+        self.assertEqual(doc["source"]["fileName"], "design-thinking-peques.pdf")
+        self.assertIn("contenidoWeb.descripcion", doc["review"]["missingOrIncompleteFields"])
 
     def test_complete_known_syllabus_fits_without_truncation(self):
         text = "x" * 13_950
