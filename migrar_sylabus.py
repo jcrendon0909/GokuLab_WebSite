@@ -253,10 +253,14 @@ def normalize_modules(v: Any) -> List[Dict[str, Any]]:
             item = {"titulo": item}
         if not isinstance(item, dict):
             continue
+        raw_lessons = item.get("lecciones")
+        if raw_lessons is None:
+            raw_lessons = item.get("lessons")
+        lessons = as_int(raw_lessons, 0) if raw_lessons is not None else None
         out.append({
             "id": as_text(item.get("id"), f"m{i}"),
-            "titulo": as_text(item.get("titulo") or item.get("title"), f"Módulo {i}"),
-            "lecciones": as_int(item.get("lecciones") or item.get("lessons"), 1),
+            "titulo": as_text(item.get("titulo") or item.get("title")) or None,
+            "lecciones": lessons if lessons and lessons > 0 else None,
             "temas": as_str_list(item.get("temas") or item.get("topics")),
         })
     return out
@@ -378,9 +382,14 @@ REGLAS DE FIDELIDAD Y CALIDAD:
 
 
 def build_user_prompt(text: str, filename: str) -> str:
+    if len(text) > PROMPT_CHAR_LIMIT:
+        raise ValueError(
+            f"El sílabus {filename} tiene {len(text)} caracteres y supera el límite "
+            f"seguro de {PROMPT_CHAR_LIMIT}. No se enviará truncado a Groq."
+        )
     return (
         f"Archivo: {filename}\n"
-        f"--- INICIO DEL SÍLABUS ---\n{text[:PROMPT_CHAR_LIMIT]}\n--- FIN DEL SÍLABUS ---\n"
+        f"--- INICIO DEL SÍLABUS ---\n{text}\n--- FIN DEL SÍLABUS ---\n"
         "Devuelve únicamente el JSON."
     )
 
@@ -499,14 +508,16 @@ def get_collections(cfg: Config) -> Tuple[MongoClient, Collection, Collection]:
     cursos = db[COL_CURSOS]
     conocimiento = db[COL_CONOCIMIENTO]
 
-    try:
-        cursos.create_index([("slug", 1)], unique=True, name="uniq_slug")
-    except PyMongoError as exc:
-        log_warn(f"No se pudo crear índice único de slug: {exc}")
-    cursos.create_index([("_meta.hash", 1)], name="idx_meta_hash")
-    cursos.create_index([("_meta.file_name", 1)], name="idx_meta_file")
-    conocimiento.create_index([("tema", 1)], unique=True, name="uniq_tema")
-    conocimiento.create_index([("_meta.hash", 1)], name="idx_cono_meta_hash")
+    # Un dry-run debe ser estrictamente de solo lectura: crear índices también modifica Mongo.
+    if not cfg.dry_run:
+        try:
+            cursos.create_index([("slug", 1)], unique=True, name="uniq_slug")
+        except PyMongoError as exc:
+            log_warn(f"No se pudo crear índice único de slug: {exc}")
+        cursos.create_index([("_meta.hash", 1)], name="idx_meta_hash")
+        cursos.create_index([("_meta.file_name", 1)], name="idx_meta_file")
+        conocimiento.create_index([("tema", 1)], unique=True, name="uniq_tema")
+        conocimiento.create_index([("_meta.hash", 1)], name="idx_cono_meta_hash")
     return client, cursos, conocimiento
 
 
@@ -684,10 +695,15 @@ def upsert_curso(
         renamed = existing.get("slug") != slug
         old_slug = existing.get("slug")
 
-        # Construir $set (AI + deterministas + meta)
-        update_set: Dict[str, Any] = {**ai_fields, **det_fields, "_meta": meta, "updatedAt": utcnow()}
-        # Rellenar curados faltantes (orden incluido) sin pisar existentes
+        # En registros existentes, la IA solo puede completar campos realmente vacíos.
+        # Nunca sustituye valores ya presentes: protege curaduría y correcciones humanas.
+        update_set: Dict[str, Any] = {
+            key: value for key, value in {**ai_fields, **det_fields}.items()
+            if key not in existing or existing.get(key) in (None, "", [], {})
+        }
         update_set.update(build_missing_curated(existing, ai_data, ai_fields["targetAudience"], col))
+        update_set["_meta"] = meta
+        update_set["updatedAt"] = utcnow()
 
         if dry_run:
             return f"[DRY-RUN] actualizar {slug} (match: {match_by}{', rename: ' + old_slug + '→' + slug if renamed else ''})"
@@ -748,10 +764,18 @@ def upsert_conocimiento(
     }
 
     if existing:
+        # El contenido RAG existente puede contener curaduría humana: solo completar vacíos.
+        safe_fields = {
+            key: value for key, value in fields.items()
+            if key not in existing or existing.get(key) in (None, "", [])
+        }
+        safe_fields["_meta"] = fields["_meta"]
+        safe_fields["updatedAt"] = fields["updatedAt"]
         if dry_run:
-            return f"[DRY-RUN] actualizar conocimiento {tema}"
-        col.update_one({"_id": existing["_id"]}, {"$set": fields})
-        return f"conocimiento actualizado {tema}"
+            return f"[DRY-RUN] completar conocimiento {tema}"
+        if safe_fields:
+            col.update_one({"_id": existing["_id"]}, {"$set": safe_fields})
+        return f"conocimiento revisado {tema}"
     else:
         full_doc = {**fields, "publicable": False, "createdAt": utcnow()}
         if dry_run:
