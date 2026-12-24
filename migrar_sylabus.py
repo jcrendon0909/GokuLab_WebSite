@@ -532,6 +532,9 @@ class Config:
         self.use_cache: bool = not args.no_cache
         self.limit: Optional[int] = args.limit
         self.only_file: Optional[str] = args.file
+        self.preview_json_dir: Optional[Path] = (
+            Path(args.preview_json).expanduser() if args.preview_json else None
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -664,6 +667,122 @@ def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
         "targetAudience": target,
         "audiencia_principal": audiencia,
     }
+
+
+
+def build_preview_document(
+    ai: Dict[str, Any],
+    path: Path,
+    digest: str,
+    model: str,
+    source_chars: int,
+) -> Dict[str, Any]:
+    """Construye una ficha JSON de revisión sin consultar ni escribir en MongoDB."""
+    course = {
+        **build_ai_fields(ai, path),
+        **build_deterministic_fields(path.stem),
+        **build_curated_defaults(ai),
+    }
+    course["precio_desde"] = None
+    course["publicable"] = False
+
+    missing = []
+    web = course["contenidoWeb"]
+    if not course["nombreCurso"]:
+        missing.append("nombreCurso")
+    if not web["titular"]:
+        missing.append("contenidoWeb.titular")
+    if not web["subtitulo"]:
+        missing.append("contenidoWeb.subtitulo")
+    if not web["descripcion"]:
+        missing.append("contenidoWeb.descripcion")
+    if not web["aprendizajes"]:
+        missing.append("contenidoWeb.aprendizajes")
+    if not course["modules"]:
+        missing.append("modules")
+    if not course["duracion"]:
+        missing.append("duracion")
+    if not course["audiencia_principal"]:
+        missing.append("audiencia_principal")
+
+    return {
+        "schemaVersion": "gokulab.course-preview.v1",
+        "status": "pending_human_review",
+        "source": {
+            "fileName": path.name,
+            "fileHash": digest,
+            "sourceCharacters": source_chars,
+            "promptVersion": PROMPT_VERSION,
+            "approvedRulesVersion": (
+                APPROVED_RULES_VERSION if approved_design_thinking_rule(path) else None
+            ),
+            "model": model if model else "cache",
+        },
+        "course": course,
+        "review": {
+            "humanApprovalRequired": True,
+            "missingOrIncompleteFields": missing,
+            "priceRequiresHumanDecision": True,
+            "publicationAuthorized": False,
+            "sourceSyllabusWasNotModified": True,
+        },
+    }
+
+
+def write_preview_json(output_dir: Path, document: Dict[str, Any]) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    slug = document["course"]["slug"]
+    destination = output_dir / f"{slug}.json"
+    temporary = destination.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(destination)
+    return destination
+
+
+def process_preview_file(
+    path: Path,
+    cfg: Config,
+    groq_client: Optional[Groq],
+    stats: Dict[str, int],
+) -> None:
+    """Extrae, genera y exporta una ficha; nunca crea conexiones Mongo."""
+    stats["total"] += 1
+    log_info(f"Previsualizando {paint(path.name, C.BOLD)}")
+    try:
+        digest = md5_of_file(path)
+        source = extract_text(path)
+        if len(source) < 50:
+            raise ValueError(f"Texto insuficiente ({len(source)} caracteres)")
+        if len(source) > PROMPT_CHAR_LIMIT:
+            raise ValueError(
+                f"Supera el límite seguro de {PROMPT_CHAR_LIMIT} caracteres; no se truncará."
+            )
+        ai_data = read_cache(cfg, digest)
+        if ai_data:
+            stats["cache_hits"] += 1
+            log_ai(f"Cache IA para {path.name}")
+        else:
+            if groq_client is None:
+                raise RuntimeError(
+                    "No hay cache para este archivo ni GROQ_API_KEY_1/GROQ_API_KEY. "
+                    "No se intentó conectar a MongoDB."
+                )
+            ai_data = call_groq(groq_client, cfg.groq_model, source, path.name)
+            write_cache(cfg, digest, ai_data)
+            stats["groq_calls"] += 1
+
+        document = build_preview_document(
+            ai_data, path, digest, cfg.groq_model, len(source)
+        )
+        destination = write_preview_json(cfg.preview_json_dir, document)
+        log_ok(f"JSON generado: {destination}")
+        stats["generados"] += 1
+    except Exception as exc:  # noqa: BLE001
+        log_err(f"No se pudo generar preview para {path.name}: {exc}")
+        stats["errores"] += 1
 
 
 def build_deterministic_fields(slug: str) -> Dict[str, Any]:
@@ -974,6 +1093,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true", help="No escribe en Mongo, solo simula")
     p.add_argument("--no-cache", action="store_true", help="Ignora la cache local de IA")
     p.add_argument("--limit", type=int, help="Procesar como máximo N archivos")
+    p.add_argument(
+        "--preview-json", metavar="DIRECTORIO",
+        help="Genera fichas JSON para revisión humana sin conectar a MongoDB",
+    )
     return p.parse_args()
 
 
@@ -1015,6 +1138,23 @@ def main() -> None:
     if cfg.limit:
         files = files[: cfg.limit]
     log_info(f"Archivos encontrados: {len(files)}\n")
+
+    if cfg.preview_json_dir is not None:
+        log_warn("MODO PREVIEW JSON: no se conectará a MongoDB ni se escribirán datos.")
+        stats = {"total": 0, "generados": 0, "errores": 0, "groq_calls": 0, "cache_hits": 0}
+        started = time.time()
+        for path in files:
+            process_preview_file(path, cfg, groq_client, stats)
+        print()
+        log_info(f"Previsualización finalizada en {time.time() - started:.1f}s")
+        print(f"   Archivos procesados : {stats['total']}")
+        print(f"   JSON generados      : {stats['generados']}")
+        print(f"   Cache hits          : {stats['cache_hits']}")
+        print(f"   Llamadas a Groq     : {stats['groq_calls']}")
+        print(f"   Errores             : {stats['errores']}")
+        if stats["errores"]:
+            raise SystemExit(1)
+        return
 
     try:
         mongo_client, cursos, conocimiento = get_collections(cfg)
