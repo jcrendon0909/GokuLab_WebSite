@@ -66,7 +66,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://gokulab.mx/cursos/company/taller-design-thinking</loc>
+    <loc>https://gokulab.mx/cursos/adults/taller-design-thinking</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -232,6 +232,21 @@
   </url>
   <url>
     <loc>https://gokulab.mx/cursos/kids/Ciber Seguridad Ninos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gokulab.mx/cursos/teens/gokuLab-restart-adultos</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gokulab.mx/cursos/teens/gokulab-restart</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gokulab.mx/cursos/teens/regularizacion-matematicas-adolecentes</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
