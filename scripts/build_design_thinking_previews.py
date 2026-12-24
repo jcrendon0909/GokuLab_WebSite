@@ -15,7 +15,7 @@ from typing import Any
 
 PROGRAMS = [
     {
-        "section": "## 1. Mini Innovators",
+        "section": "## 1. Mini Innovators — Design Thinking para Niños",
         "slug": "design-thinking-peques",
         "source_file": "design-thinking-peques.pdf",
         "audience": "kids",
@@ -31,7 +31,7 @@ PROGRAMS = [
         ],
     },
     {
-        "section": "## 2. Teen Innovators Lab",
+        "section": "## 2. Teen Innovators Lab — Design Thinking para Adolescentes",
         "slug": "design-thinking-adolecentes",
         "source_file": "design-thinking-adolecentes.pdf",
         "audience": "teens",
@@ -47,7 +47,7 @@ PROGRAMS = [
         ],
     },
     {
-        "section": "## 3. Rediseña tu Camino",
+        "section": "## 3. Rediseña tu Camino — Design Thinking para Adultos",
         "slug": "design-thinking-adultos",
         "source_file": "design-thinking-adultos.pdf",
         "audience": "adults",
@@ -67,7 +67,7 @@ PROGRAMS = [
         ],
     },
     {
-        "section": "## 4. Innovation Sprint",
+        "section": "## 4. Innovation Sprint — Design Thinking para Empresas",
         "slug": "design-thinking-empresas",
         "source_file": "design-thinking-empresas.pdf",
         "audience": "company",
