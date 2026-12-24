@@ -24,7 +24,7 @@
 
 **Titular:** Inventa el mundo que imaginas.  
 **Subtítulo:** Un laboratorio práctico donde los niños observan su entorno, imaginan soluciones, construyen inventos y aprenden a mejorarlos ayudando a otras personas.  
-**Descripción web propuesta:** Mini Innovators convierte el aprendizaje en una aventura de creación. A través de juegos, observación, entrevistas sencillas, retos en equipo y construcción con materiales accesibles, los participantes recorren las cinco fases de Design Thinking. Cada niño aprende a reconocer problemas cotidianos, expresar lo que otra persona necesita, proponer ideas, construir un prototipo y escuchar comentarios para mejorarlo. El proceso culmina con una Feria de Inventos en la que comparte lo que creó y a quién busca ayudar.  
+**Descripción web propuesta:** Mini Innovators convierte el aprendizaje en una aventura de creación. A través de juegos, observación, entrevistas sencillas, retos en equipo y construcción con materiales accesibles, los participantes recorren las cinco fases de Design Thinking. Cada niño aprende a reconocer problemas cotidianos, expresar lo que otra persona necesita, proponer ideas, construir un prototipo y escuchar comentarios para mejorarlo. El proceso culmina con una Feria de Inventos en la que comparte lo que creó y a quién busca ayudar. La experiencia pone el juego y la curiosidad al servicio de la creación compartida.  
 **Duración:** 20 sesiones de 90 minutos; 30 horas.  
 **Público confirmado:** niños de 6 a 11 años.
 
