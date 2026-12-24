@@ -1,0 +1,51 @@
+name: Generate Design Thinking course previews
+
+on:
+  workflow_dispatch:
+    inputs:
+      use_groq:
+        description: "Allow Groq to generate copy when no local cache exists"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check pymongo groq python-dotenv pypdf python-docx
+
+      - name: Validate migrator syntax
+        run: python -m py_compile migrar_sylabus.py
+
+      - name: Generate four JSON previews (no MongoDB)
+        if: ${{ inputs.use_groq }}
+        run: python migrar_sylabus.py --folder sylabus_pdfs --preview-json artifacts/design-thinking
+
+      - name: Generate previews from cache only (no MongoDB)
+        if: ${{ !inputs.use_groq }}
+        run: python migrar_sylabus.py --folder sylabus_pdfs --preview-json artifacts/design-thinking
+
+      - name: Upload JSON previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gokulab-design-thinking-course-previews
+          path: artifacts/design-thinking/*.json
+          if-no-files-found: error
+          retention-days: 14
