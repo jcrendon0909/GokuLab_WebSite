@@ -371,7 +371,7 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones)
 {{
   "nombreCurso": "string",
   "descripcionCorta": "frase atractiva y concreta, máx. 15 palabras",
-  "contenidoWeb": {
+  "contenidoWeb": {{
     "titular": "promesa clara y atractiva, sin prometer resultados no sustentados",
     "subtitulo": "explica qué hará el participante y por qué importa",
     "descripcion": "descripción comercial clara de 80 a 130 palabras, basada exclusivamente en el sílabus",
@@ -379,7 +379,7 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones)
     "paraQuien": "público descrito solo si el documento lo especifica; de lo contrario null",
     "requisitos": ["requisitos explícitos; si no existen, array vacío"],
     "diferenciadores": ["hasta 3 diferenciadores respaldados por el documento"]
-  },
+  }},
   "edad_dirigida": "ej. '6 a 13 años' o null si no se especifica",
   "nivel": "Básico | Intermedio | Avanzado",
   "duracion": "ej. '36 lecciones (1 año)'",
