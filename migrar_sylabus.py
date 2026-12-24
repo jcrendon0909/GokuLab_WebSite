@@ -346,9 +346,9 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones)
   "emoji": "un solo emoji representativo",
   "color": "#HEX recomendado",
   "techs": ["máx. 5 etiquetas técnicas/creativas"],
-  "targetAudience": ["kids", "teens", "adults", "company"],
-  "audiencia_principal": "kids | teens | adults | company",
-  "publicable": true,
+  "targetAudience": [],
+  "audiencia_principal": null,
+  "publicable": false,
   "valueProps": [
     {{"title": "Soft skill", "desc": "Beneficio para el padre", "icon": "emoji"}}
   ],
@@ -550,15 +550,13 @@ def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
             if a:
                 audiencia = a
                 break
-    if not audiencia:
-        audiencia = infer_audiencia_from_edad(edad) or "kids"
-
+    # No inferir ni asignar una audiencia por defecto: requiere evidencia explícita.
     target: List[str] = []
     for t in as_str_list(ai.get("targetAudience")):
         a = normalize_audiencia(t)
         if a and a not in target:
             target.append(a)
-    if audiencia not in target:
+    if audiencia and audiencia not in target:
         target.insert(0, audiencia)
 
     # mapear 'modulos' (AI) -> 'modules' (Mongo)
@@ -580,9 +578,9 @@ def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
         "descripcionCorta": as_text(ai.get("descripcionCorta"))[:200],
         "contenidoWeb": contenido_web_normalizado,
         "edad_dirigida": edad,
-        "nivel": as_text(ai.get("nivel"), "Básico"),
-        "duracion": as_text(ai.get("duracion"), "Por definir"),
-        "modalidad": as_str_list(ai.get("modalidad")) or ["Presencial"],
+        "nivel": as_text(ai.get("nivel")),
+        "duracion": as_text(ai.get("duracion")),
+        "modalidad": as_str_list(ai.get("modalidad")),
         "valueProps": normalize_value_props(ai.get("valueProps")),
         "modules": normalize_modules(modulos),
         "targetAudience": target,
