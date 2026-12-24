@@ -65,7 +65,7 @@ export function Home() {
               </p>
 
               <p className="text-lg text-gray-400 mb-10 max-w-lg leading-relaxed">
-                Cursos de tecnología para niños, adolescentes y adultos: programación, robótica, inteligencia artificial y diseño. También formación empresarial en IA, automatización y liderazgo digital.
+                Un ecosistema de aprendizaje para niños, adolescentes, adultos y organizaciones: creatividad, tecnología, acompañamiento académico, continuidad educativa y desarrollo de nuevas capacidades.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
@@ -180,7 +180,38 @@ export function Home() {
           </div>
         </section>
 
-        {/* 4. COMUNIDAD VIVA (INTACTO) */}
+        {/* 4. RUTAS DE TRANSFORMACIÓN: MEMBRESÍAS, RESTART Y APOYO ACADÉMICO */}
+        <section className="border-y border-white/5 bg-[#0A0F1E] px-4 py-24">
+          <div className="mx-auto max-w-7xl">
+            <AnimatedSection className="mb-12 max-w-3xl">
+              <span className="mb-4 inline-flex rounded-full border border-[#00C9FF]/20 bg-[#00C9FF]/10 px-4 py-2 text-xs font-bold tracking-widest text-[#7DE4FF]">MUCHO MÁS QUE CURSOS</span>
+              <h2 className="mb-5 text-4xl font-black tracking-tight md:text-5xl">Cada persona necesita una ruta distinta. <span className="text-[#FFE134]">Aquí comienza.</span></h2>
+              <p className="text-lg leading-relaxed text-gray-400">Desde descubrir lo que puedes crear hasta retomar tus estudios o reforzar lo que estás aprendiendo: conectamos capacidades, acompañamiento y tecnología con objetivos reales.</p>
+            </AnimatedSection>
+            <div className="grid gap-5 lg:grid-cols-3">
+              {[
+                { title: "Membresías GōkuLab", eyebrow: "APRENDIZAJE CONTINUO", description: "Una relación de aprendizaje para seguir explorando, desarrollando capacidades y convirtiendo ideas en proyectos.", href: "/membresias", action: "Conocer membresías", Icon: Compass, accent: "#00C9FF" },
+                { title: "GōkuLab ReStart", eyebrow: "VOLVER A EMPEZAR", description: "Una ruta de orientación y acompañamiento para adolescentes y adultos que quieren retomar su trayectoria educativa.", href: "/restart", action: "Conocer ReStart", Icon: BookOpenCheck, accent: "#FFE134" },
+                { title: "Apoyo académico", eyebrow: "APRENDER CON CONFIANZA", description: "Ayudantías, asistencia para tareas y regularización para comprender, practicar y avanzar.", href: "/apoyo-academico", action: "Solicitar orientación", Icon: GraduationCap, accent: "#10B981" },
+              ].map(({ title, eyebrow, description, href, action, Icon, accent }, i) => (
+                <AnimatedSection key={title} delay={i * 90}>
+                  <Link to={href} className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.06]">
+                    <div className="mb-7 flex items-center justify-between">
+                      <span className="text-xs font-extrabold tracking-[.18em]" style={{ color: accent }}>{eyebrow}</span>
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ color: accent, background: `${accent}18` }}><Icon size={25} /></span>
+                    </div>
+                    <h3 className="mb-3 text-2xl font-black text-white">{title}</h3>
+                    <p className="mb-8 flex-1 leading-relaxed text-gray-400">{description}</p>
+                    <span className="inline-flex items-center gap-2 font-bold text-white">{action}<ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></span>
+                  </Link>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. COMUNIDAD VIVA */}
+
         <section className="py-24 bg-[#0A0F1E] border-y border-white/5">
           <div className="max-w-7xl mx-auto px-4">
             <AnimatedSection className="text-center mb-16">
