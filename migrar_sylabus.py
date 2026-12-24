@@ -619,7 +619,7 @@ def build_curated_defaults(ai: Dict[str, Any]) -> Dict[str, Any]:
         "color": as_text(ai.get("color")) or DEFAULT_COLOR,
         "emoji": as_text(ai.get("emoji")) or DEFAULT_EMOJI,
         "is_express": False,
-        "techs": as_str_list(ai.get("techs")) or DEFAULT_TECHS,
+        "techs": as_str_list(ai.get("techs")),
     }
 
 
