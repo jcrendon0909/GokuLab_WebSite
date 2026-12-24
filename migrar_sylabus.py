@@ -670,19 +670,6 @@ def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
 
 
 
-def load_design_thinking_session_plan(slug: str) -> Optional[Dict[str, Any]]:
-    """Carga el plan de sesiones curado y separado del texto generado por IA."""
-    plans_path = Path(__file__).resolve().parent / "docs" / "design-thinking" / "session-plans-v1.json"
-    if not plans_path.exists():
-        return None
-    try:
-        plans = json.loads(plans_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"No se pudo leer el plan de sesiones aprobado: {exc}") from exc
-    plan = plans.get(slug)
-    return plan if isinstance(plan, dict) else None
-
-
 def build_preview_document(
     ai: Dict[str, Any],
     path: Path,
@@ -698,10 +685,6 @@ def build_preview_document(
     }
     course["precio_desde"] = None
     course["publicable"] = False
-    session_plan = load_design_thinking_session_plan(path.stem)
-    if session_plan:
-        course["sessionPlan"] = session_plan
-
     missing = []
     web = course["contenidoWeb"]
     if not course["nombreCurso"]:
@@ -741,11 +724,7 @@ def build_preview_document(
             "priceRequiresHumanDecision": True,
             "publicationAuthorized": False,
             "sourceSyllabusWasNotModified": True,
-            "sessionPlanRequiresEditorialReview": bool(session_plan),
-            "notes": (
-                ["El plan de 20 sesiones es una consolidación editorial; revisar su detalle antes de publicar."]
-                if session_plan else []
-            ),
+            "notes": [],
         },
     }
 
