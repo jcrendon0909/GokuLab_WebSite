@@ -68,7 +68,7 @@ async function generateSEOAssets() {
       pageHtml = pageHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${safeTitle}" />`);
       pageHtml = pageHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${safeDescription}" />`);
       if (!pageHtml.includes('rel="canonical"')) {
-        pageHtml = pageHtml.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\\n</head>`);
+        pageHtml = pageHtml.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
       } else {
         pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
       }
