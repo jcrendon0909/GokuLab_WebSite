@@ -186,7 +186,7 @@ def build_modules(sessions: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 def build_preview(markdown: str, markdown_sha256: str, cfg: dict[str, Any]) -> dict[str, Any]:
     section = section_text(markdown, cfg["section"])
-    name = cfg["section"].removeprefix("## ").strip()
+    name = re.sub(r"^\\d+\\.\\s*", "", cfg["section"].removeprefix("## ").strip())
     headline = field_value(section, "Titular")
     subtitle = field_value(section, "Subtítulo")
     description = field_value(section, "Descripción web propuesta")
