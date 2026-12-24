@@ -1,0 +1,4886 @@
+[{
+  "_id": {
+    "$oid": "6ae8bea99cfa6365facd820d"
+  },
+  "slug": "taller-creatividad",
+  "color": "#FF6F61",
+  "descripcionCorta": "Aprende a diseñar y animar personajes digitales con FlipaClip en 4 sesiones",
+  "duracion": "4 sesiones (6 horas)",
+  "edad_dirigida": "6 a 13 años",
+  "emoji": "🎨",
+  "idCurso": "TALLERCREATIVIDAD",
+  "imagen_key": "taller-creatividad.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos del Diseño e Introducción a FlipaClip",
+      "lecciones": 1,
+      "temas": [
+        "Teoría de Diseño",
+        "Uso de FlipaClip",
+        "Práctica de Calentamiento"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Storytelling y Diseño de Personaje",
+      "lecciones": 1,
+      "temas": [
+        "Arte del Storytelling",
+        "Creación del Protagonista",
+        "Composición de Fondos"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Principios de Animación y Laboratorio",
+      "lecciones": 1,
+      "temas": [
+        "Principios de Animación",
+        "Onion Skin",
+        "Laboratorio de Animación"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Galería Digital y Cierre",
+      "lecciones": 1,
+      "temas": [
+        "Exportación",
+        "Presentación en Galería",
+        "Clausura y Testimonios"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "Creadores Digitales Integrales: El Arte Detrás del Código",
+  "precio_desde": 0,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Fomenta la imaginación y expresión artística de tu hijo",
+      "icon": "🎨"
+    },
+    {
+      "title": "Comunicación",
+      "desc": "Mejora la capacidad de contar historias y expresar ideas",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Desarrolla análisis visual y toma de decisiones",
+      "icon": "🧠"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Promueve la colaboración y el feedback constructivo",
+      "icon": "🤝"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "taller-creatividad.jpg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 4,
+  "orden_teens": 11,
+  "imgVersion": 1,
+  "_meta": {
+    "file_name": "taller-creatividad.pdf",
+    "hash": "70c0127130b92e7daaa2e4e9fba40100",
+    "size_bytes": 64363,
+    "mtime": {
+      "$date": "2026-11-29T15:17:36.340Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:26.753Z"
+    }
+  },
+  "id": "taller-creatividad",
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:26.753Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ae8bead9cfa6365facd8214"
+  },
+  "slug": "taller-prompt-engeneering",
+  "color": "#8E44AD",
+  "descripcionCorta": "Despierta la creatividad con prompts poderosos",
+  "duracion": "6 sesiones (3 horas)",
+  "edad_dirigida": "Adultos (18‑45 años)",
+  "emoji": "🪄",
+  "idCurso": "TALLERPROMPTENGENEERING",
+  "imagen_key": "prompt-engineering-IA.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos del Prompt Mágico",
+      "lecciones": 5,
+      "temas": [
+        "Qué es un prompt",
+        "Ingredientes esenciales",
+        "Claridad y contexto",
+        "Tono y originalidad",
+        "Ejemplos prácticos"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Diseño de Retos Creativos",
+      "lecciones": 5,
+      "temas": [
+        "Lluvia de ideas con IA",
+        "Gamificación y narrativa",
+        "Inclusión y diversidad",
+        "Pensamiento crítico e innovación",
+        "Uso de herramientas digitales"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Integración de IA en la Clase",
+      "lecciones": 5,
+      "temas": [
+        "Generar ideas con IA",
+        "Personalizar actividades",
+        "Retroalimentación creativa",
+        "Combinar IA y métodos tradicionales",
+        "Ética y control pedagógico"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Dinámicas y Laboratorio de Conjuros",
+      "lecciones": 5,
+      "temas": [
+        "Dinámica del Caldero de Ingredientes",
+        "Duelo de Magos Mentores",
+        "Cazadores de Ideas exprés",
+        "Mural virtual de prompts",
+        "Evaluación colaborativa"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Comunidad y Mejores Prácticas",
+      "lecciones": 5,
+      "temas": [
+        "Construir redes de docentes",
+        "Compartir bibliotecas de ideas",
+        "Mejores prácticas de IA en proyectos creativos",
+        "Plan de acción post‑taller",
+        "Reflexión y cierre"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Transforma tu Trabajo: Crea Retos Mágicos con IA",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Los docentes diseñan actividades que hacen que los niños imaginen y creen sin límites",
+      "icon": "🎨"
+    },
+    {
+      "title": "Pensamiento Crítico",
+      "desc": "Fomenta la capacidad de analizar, cuestionar y mejorar ideas generadas por IA",
+      "icon": "🧠"
+    },
+    {
+      "title": "Colaboración",
+      "desc": "Promueve el trabajo en equipo entre profesores y alumnos para construir soluciones conjuntas",
+      "icon": "🤝"
+    },
+    {
+      "title": "Alfabetización en IA",
+      "desc": "Los maestros adquieren habilidades para usar IA como aliada pedagógica, no como sustituta",
+      "icon": "🤖"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "prompt-engineering-IA.jpg",
+  "targetAudience": [
+    "adults",
+    "teens"
+  ],
+  "audiencia_principal": "adults",
+  "orden_adults": 1,
+  "orden_teens": 17,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6ae8bec39cfa6365facd821a"
+  },
+  "slug": "taller-design-thinking",
+  "color": "#FF6F61",
+  "descripcionCorta": "Innova la clase y potencia la creatividad de tus hijos",
+  "duracion": "2 sesiones (4 horas)",
+  "edad_dirigida": "6 a 1 años",
+  "emoji": "🎨",
+  "idCurso": "TALLERDESIGNTHINKING",
+  "imagen_key": "trabajo-en-equipo1.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Introducción al Design Thinking",
+      "lecciones": 5,
+      "temas": [
+        "Historia y fundamentos del Design Thinking",
+        "Aplicación en educación",
+        "Fase Empatizar: conocer al usuario",
+        "Fase Definir: delimitar el reto",
+        "Ejercicio práctico de identificación de problemas"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Idear, Prototipar y Testear",
+      "lecciones": 5,
+      "temas": [
+        "Fase Idear: generación de ideas",
+        "Selección de ideas viables",
+        "Fase Prototipar: crear maquetas rápidas",
+        "Fase Testear: validar con usuarios",
+        "Plan de implementación en el aula"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "Design Thinking en el Aula",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Los niños generan ideas originales y aprenden a expresarlas",
+      "icon": "🧠"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Desarrollan la capacidad de analizar problemas y buscar soluciones",
+      "icon": "🔍"
+    },
+    {
+      "title": "Trabajo colaborativo",
+      "desc": "Aprenden a trabajar en equipo, escuchando y respetando a sus compañeros",
+      "icon": "🤝"
+    },
+    {
+      "title": "Empatía",
+      "desc": "Se ponen en el lugar de los demás, fortaleciendo relaciones y valores humanos",
+      "icon": "💛"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Abordan desafíos reales con metodologías estructuradas y efectivas",
+      "icon": "🚀"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "trabajo-en-equipo1.jpg",
+  "targetAudience": [],
+  "audiencia_principal": "adults",
+  "orden_adults": null,
+  "orden_company": null,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bee19cfa6365facd8224"
+  },
+  "slug": "regularizacion-matematicas",
+  "color": "#FF9800",
+  "descripcionCorta": "Matemáticas divertidas que impulsan lógica, confianza y creatividad",
+  "duracion": "12 meses (1 año)",
+  "edad_dirigida": "5 a 13 años",
+  "emoji": "🧮",
+  "idCurso": "REGULARIZACIONMATEMATICAS",
+  "imagen_key": "regularizacion-matematicas.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online",
+    "Híbrido"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Exploradores Numéricos (5‑7 años)",
+      "lecciones": 10,
+      "temas": [
+        "Valor posicional",
+        "Operaciones básicas",
+        "Juegos de composición"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Guardianes Matemáticos (8‑10 años)",
+      "lecciones": 12,
+      "temas": [
+        "Fracciones",
+        "Multiplicación",
+        "Resolución de problemas"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Matemáticos del Futuro (11‑13 años)",
+      "lecciones": 14,
+      "temas": [
+        "Álgebra inicial",
+        "Datos y estadísticas",
+        "Proyectos integradores"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "MathXplorer Kids",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento lógico",
+      "desc": "Desarrolla capacidad de razonamiento y solución de problemas",
+      "icon": "🧠"
+    },
+    {
+      "title": "Autonomía y confianza",
+      "desc": "Fomenta seguridad en sus habilidades matemáticas",
+      "icon": "💪"
+    },
+    {
+      "title": "Gestión emocional",
+      "desc": "Reduce ansiedad y mejora la resiliencia ante errores",
+      "icon": "😊"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "regularizacion-matematicas.jpg",
+  "targetAudience": [
+    "kids"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 10,
+  "orden_teens": null,
+  "imgVersion": 1,
+  "_meta": {
+    "file_name": "regularizacion-matematicas.pdf",
+    "hash": "caf96bed29ea56fa5d65379391a4afb2",
+    "size_bytes": 518923,
+    "mtime": {
+      "$date": "2026-12-06T01:04:47.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-06T02:54:09.571Z"
+    }
+  },
+  "id": "regularizacion-matematicas",
+  "updatedAt": {
+    "$date": "2026-12-06T02:54:09.571Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ae8bf009cfa6365facd822e"
+  },
+  "slug": "adminitracion-de-proyectos",
+  "color": "#1E88E5",
+  "descripcionCorta": "Domina proyectos aeroportuarios y potencia liderazgo y trabajo en equipo",
+  "duracion": "5 sesiones (40 horas)",
+  "edad_dirigida": "Adultos (18‑45 años)",
+  "emoji": "🛫",
+  "idCurso": "ADMINITRACIONDEPROYECTOS",
+  "imagen_key": "admin-proyectos-IA-empresarial.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos y fases de la administración de proyectos",
+      "lecciones": 1,
+      "temas": [
+        "Conceptos básicos",
+        "Diferencias proyecto‑operación",
+        "Retos típicos",
+        "Ciclo de vida del proyecto"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Inicio, integración y alcance",
+      "lecciones": 1,
+      "temas": [
+        "Acta de constitución",
+        "Identificación de stakeholders",
+        "EDT/WBS",
+        "Control de cambios"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Planificación, recursos, tiempo, costos y calidad",
+      "lecciones": 1,
+      "temas": [
+        "Cronograma y diagramas de Gantt",
+        "Estimación de recursos y presupuesto",
+        "Planificación de calidad",
+        "Herramientas digitales"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Factor humano, comunicación y gestión de riesgos",
+      "lecciones": 1,
+      "temas": [
+        "Liderazgo y motivación de equipos",
+        "Resolución de conflictos",
+        "Plan de comunicación",
+        "Identificación y respuesta a riesgos"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Suministros, ejecución, cierre y evaluación",
+      "lecciones": 1,
+      "temas": [
+        "Adquisiciones y contratación",
+        "Monitoreo y control del avance",
+        "Cierre del proyecto y lecciones aprendidas",
+        "Estudio de casos prácticos"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Administración de Proyectos",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Liderazgo",
+      "desc": "Desarrolla la capacidad de guiar equipos multidisciplinarios hacia metas comunes, esencial para el éxito profesional.",
+      "icon": "🚀"
+    },
+    {
+      "title": "Comunicación efectiva",
+      "desc": "Mejora la claridad y la persuasión al presentar ideas y coordinar stakeholders.",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Gestión de riesgos",
+      "desc": "Aprende a anticipar y mitigar problemas, reduciendo costos y retrasos en proyectos reales.",
+      "icon": "⚠️"
+    },
+    {
+      "title": "Trabajo interdisciplinario",
+      "desc": "Fomenta la colaboración entre áreas distintas, aumentando la eficiencia y la innovación.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Resolución de conflictos",
+      "desc": "Capacita para manejar desacuerdos y mantener el proyecto en marcha sin tensiones.",
+      "icon": "🛠️"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "admin-proyectos-IA-empresarial.jpg",
+  "targetAudience": [
+    "adults",
+    "company"
+  ],
+  "audiencia_principal": "adults",
+  "orden_adults": 4,
+  "orden_company": 1,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6ae8bf1d9cfa6365facd8238"
+  },
+  "slug": "diseno-videojuegos-unity",
+  "color": "#FF6F00",
+  "descripcionCorta": "Crea y publica tus propios videojuegos 3D y 2D con Unity",
+  "duracion": "32 lecciones (64 horas)",
+  "edad_dirigida": "12 a 16 años",
+  "emoji": "🎮",
+  "idCurso": "DISENOVIDEOJUEGOSUNITY",
+  "imagen_key": "unity1.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Prototipo 3D y publicación WebGL",
+      "lecciones": 4,
+      "temas": [
+        "Introducción a Unity",
+        "Creación de objetos y prefabs",
+        "Primer nivel 3D",
+        "Publicación en WebGL"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Paisajes y efectos 3D",
+      "lecciones": 4,
+      "temas": [
+        "Terrain y modelado de terrenos",
+        "Iluminación y sombras",
+        "Partículas y efectos de sonido",
+        "Optimización de escenas"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Juego de plataformas 3D con C#",
+      "lecciones": 4,
+      "temas": [
+        "Fundamentos de C# y OOP",
+        "Movimiento y colisiones",
+        "Interfaz de usuario (UI)",
+        "Lógica de juego y AI básica"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Tráiler y video CG",
+      "lecciones": 4,
+      "temas": [
+        "Cinemática con Timeline",
+        "Animación de personajes",
+        "Edición de video y audio",
+        "Presentación del gameplay"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Shooter 2D para Android",
+      "lecciones": 4,
+      "temas": [
+        "Desarrollo 2D en Unity",
+        "Física y disparos",
+        "Diseño de niveles móviles",
+        "Compilación y publicación en Play Market"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Juego de carreras 3D",
+      "lecciones": 4,
+      "temas": [
+        "Control de vehículos",
+        "Física de conducción",
+        "Diseño de pistas y entornos",
+        "Optimización para rendimiento"
+      ]
+    },
+    {
+      "id": "m7",
+      "titulo": "Módulo 7: RPG 3D completo",
+      "lecciones": 4,
+      "temas": [
+        "Sistemas de inventario y diálogos",
+        "IA de enemigos",
+        "Narrativa y misiones",
+        "Pulido y pruebas finales"
+      ]
+    },
+    {
+      "id": "m8",
+      "titulo": "Graduación: Portafolio Unity",
+      "lecciones": 4,
+      "temas": [
+        "Compilación de proyectos",
+        "Creación de portafolio digital",
+        "Presentación profesional",
+        "Feedback y certificación"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Diseño de Videojuegos en Unity",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la capacidad de imaginar y materializar mundos virtuales únicos.",
+      "icon": "✨"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y la comunicación eficaz en proyectos grupales.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Entrena la evaluación y mejora continua de diseños y códigos.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Comunicación",
+      "desc": "Mejora la presentación de ideas técnicas ante audiencias diversas.",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Confianza profesional",
+      "desc": "Construye un portafolio real que destaca en solicitudes universitarias y laborales.",
+      "icon": "🚀"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "unity1.jpg",
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 5,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bf3c9cfa6365facd8242"
+  },
+  "slug": "python-pro",
+  "color": "#1E88E5",
+  "descripcionCorta": "Conviértete en creador de apps, IA y startups antes de graduarte",
+  "duracion": "64 lecciones (2 años)",
+  "edad_dirigida": "14 a 17 años",
+  "emoji": "🐍",
+  "idCurso": "PYTHONPRO",
+  "imagen_key": "python-start1.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Tipos de Datos y Fundamentos",
+      "lecciones": 4,
+      "temas": [
+        "Variables y tipos avanzados",
+        "Gestión de memoria y rendimiento",
+        "Debugging y herramientas",
+        "Expresiones regulares y procesamiento de texto"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Algoritmos y Lógica Computacional",
+      "lecciones": 4,
+      "temas": [
+        "Condicionales avanzadas",
+        "Ciclos y optimización de loops",
+        "Algoritmos de búsqueda y ordenamiento",
+        "Análisis de complejidad temporal"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Organización de Código y Arquitectura",
+      "lecciones": 4,
+      "temas": [
+        "Funciones de orden superior y decoradores",
+        "Modularidad y paquetes",
+        "Principios SOLID básicos",
+        "Trabajo colaborativo con Git"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Estructuras de Datos Avanzadas",
+      "lecciones": 4,
+      "temas": [
+        "Listas y tuplas avanzadas",
+        "Diccionarios, conjuntos y hash",
+        "JSON, APIs y serialización",
+        "Optimización de rendimiento"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Programación Orientada a Objetos",
+      "lecciones": 4,
+      "temas": [
+        "Clases y objetos avanzados",
+        "Herencia, polimorfismo y interfaces",
+        "Patrones de diseño (Singleton, Factory, Observer)",
+        "Testing y debugging avanzado"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Desarrollo de Aplicaciones Móviles con Kivy",
+      "lecciones": 8,
+      "temas": [
+        "Instalación y configuración de Kivy",
+        "Diseño de UI responsiva",
+        "Gestión de eventos táctiles",
+        "Persistencia de datos en dispositivos móviles",
+        "Publicación en tiendas"
+      ]
+    },
+    {
+      "id": "m7",
+      "titulo": "Módulo 7: Desarrollo de Juegos 2D/3D con PyGame y Panda3D",
+      "lecciones": 8,
+      "temas": [
+        "Fundamentos de PyGame",
+        "Física y colisiones",
+        "Animaciones y efectos visuales",
+        "Introducción a Panda3D para 3D",
+        "Creación de un juego completo"
+      ]
+    },
+    {
+      "id": "m8",
+      "titulo": "Módulo 8: Desarrollo Web con Flask y Bases de Datos",
+      "lecciones": 8,
+      "temas": [
+        "Rutas y vistas en Flask",
+        "Templates con Jinja2",
+        "Integración de HTML/CSS/JS",
+        "Bases de datos SQL y ORM",
+        "Despliegue en servidores cloud"
+      ]
+    },
+    {
+      "id": "m9",
+      "titulo": "Módulo 9: Inteligencia Artificial y Análisis de Datos con Pandas",
+      "lecciones": 8,
+      "temas": [
+        "Manipulación de datos con Pandas",
+        "Visualizaciones con Matplotlib/Seaborn",
+        "Modelos de Machine Learning básicos (scikit‑learn)",
+        "Implementación de algoritmos de predicción",
+        "Ética y sesgo en IA"
+      ]
+    },
+    {
+      "id": "m10",
+      "titulo": "Módulo 10: Proyecto Integrador – Startup Tecnológica y Presentación",
+      "lecciones": 12,
+      "temas": [
+        "Definición de modelo de negocio",
+        "Desarrollo full‑stack del producto",
+        "Gestión de proyecto con Scrum",
+        "Creación de portafolio profesional",
+        "Pitch a inversores y presentación final"
+      ]
+    }
+  ],
+  "nivel": "Avanzado",
+  "nombreCurso": "Python Pro: Desarrollo Profesional para Adolescentes",
+  "precio_desde": 2500,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento computacional avanzado",
+      "desc": "Desarrolla la capacidad de resolver problemas complejos con lógica estructurada, preparando a tu hijo para cualquier desafío académico o profesional.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Trabajo en equipo y metodologías Agile",
+      "desc": "Fomenta la colaboración, la comunicación y la gestión de proyectos reales, habilidades clave para el éxito en cualquier entorno laboral.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Emprendimiento y liderazgo",
+      "desc": "Inspira la mentalidad de crear y liderar startups, impulsando la iniciativa y la toma de decisiones estratégicas desde joven.",
+      "icon": "🚀"
+    },
+    {
+      "title": "Comunicación y presentación profesional",
+      "desc": "Entrena a tu hijo a exponer ideas técnicas a audiencias no técnicas, aumentando su confianza y persuasión.",
+      "icon": "🎤"
+    },
+    {
+      "title": "Autonomía y generación de ingresos",
+      "desc": "Capacita para freelancear y monetizar proyectos, ofreciendo independencia económica antes de la universidad.",
+      "icon": "💰"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "python-start1.jpg",
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 1,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bf5d9cfa6365facd824c"
+  },
+  "slug": "diseno-videojuejos-lua-roblox",
+  "color": "#FF5722",
+  "descripcionCorta": "Crea y publica tu propio videojuego en Roblox aprendiendo a programar con Lua",
+  "duracion": "30 sesiones (45 horas)",
+  "edad_dirigida": "12 a 15 años",
+  "emoji": "🎮",
+  "idCurso": "DISENOVIDEOJUEJOSLUAROBLOX",
+  "imagen_key": "diseno-videojuegos-lua.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Bases de Programación con Lua",
+      "lecciones": 10,
+      "temas": [
+        "Variables",
+        "Condicionales",
+        "Bucles",
+        "Funciones",
+        "Tablas",
+        "Depuración básica"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Lua dentro de Roblox — El Puente",
+      "lecciones": 6,
+      "temas": [
+        "Integración script‑objeto",
+        "Eventos",
+        "Manipulación de partes",
+        "Interacción jugador",
+        "Cliente/Servidor",
+        "Introducción a DataStore"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Construimos el Juego",
+      "lecciones": 10,
+      "temas": [
+        "Diseño de obby",
+        "Monedas y recolección",
+        "Tienda virtual",
+        "Progreso guardado",
+        "Sonido y partículas",
+        "Interfaz UI",
+        "Pruebas iterativas",
+        "Optimización"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Pulido, Pruebas y Publicación",
+      "lecciones": 4,
+      "temas": [
+        "Pulido visual",
+        "Pruebas finales",
+        "Configuración de privacidad",
+        "Publicación y portafolio"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Programación en Lua con Roblox Studio",
+  "precio_desde": 2000,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "De jugador a creador",
+      "desc": "Transforma la pasión por jugar en la habilidad de crear sus propios mundos digitales.",
+      "icon": "🚀"
+    },
+    {
+      "title": "Pensamiento computacional",
+      "desc": "Desarrolla lógica, resolución de problemas y capacidad de depuración autónoma.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Portafolio real",
+      "desc": "Entrega un juego publicado en Roblox que sirve como evidencia tangible de sus competencias.",
+      "icon": "📚"
+    },
+    {
+      "title": "Ventaja competitiva",
+      "desc": "Domina Lua y conceptos de programación transferibles a otros lenguajes y carreras.",
+      "icon": "🏆"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "diseno-videojuegos-lua.jpg",
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 4,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6ae8bf729cfa6365facd8252"
+  },
+  "slug": "alfabetizacion-digital",
+  "color": "#1E88E5",
+  "descripcionCorta": "Domina la tecnología y gana confianza en el mundo digital",
+  "duracion": "32 lecciones (8 meses)",
+  "edad_dirigida": "15 a 65 años",
+  "emoji": "📱",
+  "idCurso": "ALFABETIZACIONDIGITAL",
+  "imagen_key": "alfabetizacion-digital-adultos1.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Uso del Smartphone",
+      "lecciones": 4,
+      "temas": [
+        "Partes del celular",
+        "Configuración básica y avanzada",
+        "Descarga y gestión de apps",
+        "Seguridad del dispositivo"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Conceptos Básicos en Tecnología",
+      "lecciones": 8,
+      "temas": [
+        "Hardware y software",
+        "Navegadores web",
+        "Correo electrónico",
+        "Videollamadas (Zoom, Meet)",
+        "Redes sociales (Facebook, Instagram) y privacidad"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Google Workspace",
+      "lecciones": 5,
+      "temas": [
+        "Google Account",
+        "Calendar, Maps y Photos",
+        "Gmail y Drive",
+        "Google Docs",
+        "Google Forms"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Paquetería Office",
+      "lecciones": 6,
+      "temas": [
+        "Word: creación y formato",
+        "Excel: tablas y cálculos",
+        "PowerPoint: presentaciones y animaciones"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Ciudadanía Digital y Seguridad",
+      "lecciones": 6,
+      "temas": [
+        "Derechos y responsabilidades digitales",
+        "Privacidad y huella digital",
+        "Introducción a la IA",
+        "Ciberamenazas y phishing",
+        "Contraseñas seguras y verificación en dos pasos",
+        "Conceptos de hackeo y protección de datos"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Habilidades Digitales Avanzadas",
+      "lecciones": 5,
+      "temas": [
+        "Diseño con Canva",
+        "Fundamentos de programación web",
+        "Marketing digital básico",
+        "Creación de contenido para redes",
+        "Gestión y organización de contenido digital"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "Alfabetización Digital para la Vida Cotidiana",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Confianza Digital",
+      "desc": "Los padres verán a sus hijos usar dispositivos sin miedo y con seguridad",
+      "icon": "💪"
+    },
+    {
+      "title": "Comunicación Efectiva",
+      "desc": "Facilita videollamadas y redes sociales para mantenerse conectados con la familia",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Organización Personal",
+      "desc": "Aprenden a gestionar correos, calendarios y documentos, reduciendo el estrés diario",
+      "icon": "📅"
+    },
+    {
+      "title": "Pensamiento Crítico",
+      "desc": "Identifican fraudes y protegen su información, evitando riesgos en internet",
+      "icon": "🧠"
+    },
+    {
+      "title": "Creatividad y Emprendimiento",
+      "desc": "Diseñan contenidos y descubren el marketing digital para proyectos personales",
+      "icon": "🎨"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "alfabetizacion-digital-adultos1.jpg",
+  "targetAudience": [
+    "adults"
+  ],
+  "audiencia_principal": "adults",
+  "orden_adults": 1,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bf939cfa6365facd825c"
+  },
+  "slug": "caballero-del-codigo",
+  "color": "#1E88E5",
+  "descripcionCorta": "Aprende programación jugando y desarrolla lógica, creatividad y trabajo en equipo",
+  "duracion": "24 lecciones (6 meses)",
+  "edad_dirigida": "5 a 8 años",
+  "emoji": "🤖",
+  "idCurso": "CABALLERODELCODIGO",
+  "imagen_key": "fundamentos-programacion1.jpeg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Algoritmos Lineales",
+      "lecciones": 5,
+      "temas": [
+        "Ejecutor y algoritmo",
+        "Bloques de programa",
+        "Corrección de errores",
+        "Secuenciación básica",
+        "Pensamiento lógico"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Ciclos",
+      "lecciones": 3,
+      "temas": [
+        "Repetición de instrucciones",
+        "Automatización de secuencias",
+        "Diseño de bucles"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Introducción a Scratch Jr.",
+      "lecciones": 4,
+      "temas": [
+        "Interfaz Scratch Jr.",
+        "Movimiento de personajes",
+        "Apariencia y disfraces",
+        "Ciclos en Scratch"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Animación de Eventos",
+      "lecciones": 4,
+      "temas": [
+        "Acciones paralelas",
+        "Cambio de escenas",
+        "Sonidos y transiciones",
+        "Animaciones completas"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Mensajes",
+      "lecciones": 4,
+      "temas": [
+        "Comunicación entre objetos",
+        "Mensajes",
+        "Botones de control",
+        "Coordinación de personajes"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Operador Condicional",
+      "lecciones": 3,
+      "temas": [
+        "Condiciones y decisiones",
+        "Detección de toque",
+        "Creación de juegos interactivos"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "El Caballero del Código",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento Lógico",
+      "desc": "Los padres verán a su hijo resolver problemas paso a paso, mejorando su razonamiento.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Creatividad Digital",
+      "desc": "Fomenta la imaginación al diseñar animaciones y juegos propios.",
+      "icon": "🎨"
+    },
+    {
+      "title": "Trabajo en Equipo",
+      "desc": "Desarrolla habilidades colaborativas al crear proyectos grupales.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Resiliencia y Persistencia",
+      "desc": "Aprende a superar errores de código, fortaleciendo la perseverancia.",
+      "icon": "💪"
+    },
+    {
+      "title": "Comunicación Clara",
+      "desc": "Mejora la capacidad de explicar ideas y procesos a sus compañeros.",
+      "icon": "🗣️"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "fundamentos-programacion1.jpeg",
+  "targetAudience": [
+    "kids"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 1,
+  "orden_teens": null,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bfb69cfa6365facd826a"
+  },
+  "slug": "diseno-videojuegos-roblox",
+  "color": "#FF5722",
+  "descripcionCorta": "Crea y publica tu propio juego 3D en Roblox en un año.",
+  "duracion": "20‑32 lecciones (1 año)",
+  "edad_dirigida": "10 a 14 años",
+  "emoji": "🎮",
+  "idCurso": "DISENOVIDEOJUEGOSROBLOX",
+  "imagen_key": "diseno-videojuegos1.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Introducción a Roblox Studio y la misión Astro‑Cadets",
+      "lecciones": 4,
+      "temas": [
+        "Entorno de Roblox Studio",
+        "Herramientas básicas",
+        "Creación de objetos",
+        "Primer proyecto simple"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Diseño de niveles 3D y mecánicas de juego",
+      "lecciones": 4,
+      "temas": [
+        "Diseño de niveles",
+        "Plataformas y obstáculos",
+        "Secretos y tesoros",
+        "Documentación GDD"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Programación con Lua – lógica y rompecabezas",
+      "lecciones": 4,
+      "temas": [
+        "Fundamentos de Lua",
+        "Eventos y triggers",
+        "Creación de rompecabezas",
+        "Depuración"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Multijugador y servicios de Roblox",
+      "lecciones": 4,
+      "temas": [
+        "TeleportService",
+        "Gestión de jugadores",
+        "Sincronización de acciones",
+        "Pruebas multijugador"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Publicación, marketing y versión móvil",
+      "lecciones": 4,
+      "temas": [
+        "Configuración de publicación",
+        "Estrategias de marketing",
+        "Optimización para móvil",
+        "Presentación final"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6 (opcional): Expansión avanzada y monetización",
+      "lecciones": 4,
+      "temas": [
+        "Monetización en Roblox",
+        "Economía de creadores",
+        "Actualizaciones y DLC",
+        "Portafolio profesional"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Diseño de Videojuegos con Roblox",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la capacidad de imaginar y construir mundos virtuales únicos, fomentando la expresión personal.",
+      "icon": "🎨"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Aprende a colaborar, asignar tareas y comunicar ideas, fortaleciendo habilidades sociales.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Pensamiento computacional",
+      "desc": "Resuelve problemas lógicos mediante programación, mejorando la capacidad analítica.",
+      "icon": "🧩"
+    },
+    {
+      "title": "Comunicación y confianza",
+      "desc": "Presenta proyectos ante público, incrementando la seguridad y la oratoria.",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Portafolio profesional",
+      "desc": "Crea juegos publicados que sirven como evidencia tangible para estudios y empleos.",
+      "icon": "📁"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "diseno-videojuegos1.jpg",
+  "targetAudience": [
+    "teens",
+    "kids"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 3,
+  "imgVersion": 1,
+  "orden_kids": 6
+},
+{
+  "_id": {
+    "$oid": "6ae8bfd49cfa6365facd8275"
+  },
+  "slug": "diseno-grafico-ninos",
+  "color": "#FF6F61",
+  "descripcionCorta": "Transforma a tu hijo en creador visual profesional",
+  "duracion": "36 lecciones (aprox. 9 meses)",
+  "edad_dirigida": "12 a 15 años",
+  "emoji": "🎨",
+  "idCurso": "DISENOGRAFICONINOS",
+  "imagen_key": "diseno-grafico1.jpeg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos del Diseño Digital",
+      "lecciones": 4,
+      "temas": [
+        "Introducción al diseño digital",
+        "Principios de composición y color",
+        "Herramientas de bitmap y vector",
+        "Proyecto inicial"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Identidad Visual y Branding",
+      "lecciones": 5,
+      "temas": [
+        "Fundamentos de identidad visual",
+        "Diseño de logos profesionales",
+        "Paletas de color y psicología",
+        "Tipografía y jerarquía",
+        "Proyecto de marca completa"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Diseño para Redes Sociales",
+      "lecciones": 6,
+      "temas": [
+        "Especificaciones por plataforma",
+        "Portadas y thumbnails",
+        "Posts e historias",
+        "Reels y TikTok",
+        "Infografías y storytelling",
+        "Campaña multiplataforma"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Diseño de Personajes y Stickers",
+      "lecciones": 5,
+      "temas": [
+        "Fundamentos de personajes",
+        "Expresiones y emociones",
+        "Estilos de ilustración",
+        "Creación de stickerpacks",
+        "Proyecto de stickerpack"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Diseño Gráfico para Niños",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la capacidad de generar ideas originales y soluciones visuales.",
+      "icon": "💡"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y la comunicación eficaz con compañeros.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Pensamiento visual",
+      "desc": "Mejora la habilidad de traducir conceptos abstractos en imágenes claras.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Confianza en presentación",
+      "desc": "Potencia la seguridad al exponer ideas ante audiencias.",
+      "icon": "🎤"
+    },
+    {
+      "title": "Portafolio profesional",
+      "desc": "Construye un portafolio real para futuras oportunidades académicas y laborales.",
+      "icon": "📁"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "diseno-grafico1.jpeg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 6,
+  "orden_teens": 12,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bff89cfa6365facd8280"
+  },
+  "slug": "programacion-visual-avanzada",
+  "color": "#1E88E5",
+  "descripcionCorta": "De bloques a código real: apps, IA y videojuegos profesionales",
+  "duracion": "30 lecciones (6 meses)",
+  "edad_dirigida": "10 a 16 años",
+  "emoji": "🚀",
+  "idCurso": "PROGRAMACIONVISUALAVANZADA",
+  "imagen_key": "programacion-visual-peques2.JPG",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Física y colisiones en videojuegos",
+      "lecciones": 8,
+      "temas": [
+        "Coordenadas y movimiento",
+        "Detección de colisiones",
+        "Variables y lógica",
+        "IA básica en sprites"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Apps móviles con MIT App Inventor e IA",
+      "lecciones": 8,
+      "temas": [
+        "Interfaz gráfica",
+        "Integración de IA con Teachable Machine",
+        "Sensores de smartphone",
+        "Mapas y geolocalización",
+        "Bases de datos locales"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Conexión a bases de datos en la nube",
+      "lecciones": 6,
+      "temas": [
+        "Firebase y TinyDB",
+        "Operaciones CRUD",
+        "Visualización de datos",
+        "Seguridad básica"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Videojuegos con HTML/JS/Canvas",
+      "lecciones": 6,
+      "temas": [
+        "Canvas y sprites",
+        "Física avanzada",
+        "Puntuación y estados del juego",
+        "Optimización y depuración"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Proyecto final integrador",
+      "lecciones": 4,
+      "temas": [
+        "Planificación del proyecto",
+        "Desarrollo completo",
+        "Documentación y bitácora",
+        "Presentación final"
+      ]
+    }
+  ],
+  "nivel": "Avanzado",
+  "nombreCurso": "Programación Visual Avanzada",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento de ingeniero",
+      "desc": "Desarrolla la capacidad de diseñar sistemas completos y resolver problemas complejos.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Creatividad con impacto",
+      "desc": "Fomenta la creación de aplicaciones útiles y socialmente responsables.",
+      "icon": "🎨"
+    },
+    {
+      "title": "Resiliencia y autonomía",
+      "desc": "Aprende a depurar y superar obstáculos sin depender del instructor.",
+      "icon": "💪"
+    },
+    {
+      "title": "Comunicación técnica",
+      "desc": "Mejora la habilidad de presentar ideas y proyectos a audiencias diversas.",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Ética en IA",
+      "desc": "Inculca valores de uso responsable y seguro de la inteligencia artificial.",
+      "icon": "🤖"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "programacion-visual-peques2.JPG",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 3,
+  "orden_teens": 8,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8bffb9cfa6365facd8282"
+  },
+  "slug": "diseno-2d-y-3d",
+  "color": "#FF6F61",
+  "descripcionCorta": "Convierte tus ideas 2D en objetos 3D listos para imprimir",
+  "duracion": "12 lecciones (3 meses)",
+  "edad_dirigida": "10 a 15 años",
+  "emoji": "🖌️",
+  "idCurso": "DISENO2DY3D",
+  "imagen_key": "diseno-2d.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Online",
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos del diseño 3D",
+      "lecciones": 3,
+      "temas": [
+        "Conceptos de 3D vs 2D",
+        "Tipos de archivos STL",
+        "Introducción a la impresión 3D"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Preparación del arte 2D",
+      "lecciones": 3,
+      "temas": [
+        "Exportar vistas frontal y lateral",
+        "Limpieza de capas",
+        "Organización de referencias"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Modelado básico con Blender y Tinkercad",
+      "lecciones": 4,
+      "temas": [
+        "Interfaz y herramientas esenciales",
+        "Escultura sobre referencia",
+        "Creación de geometrías simples",
+        "Exportar modelo como STL"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Optimización y preparación para impresión",
+      "lecciones": 2,
+      "temas": [
+        "Reparar mallas no manifold",
+        "Escalado y orientación",
+        "Pruebas de impresión y ajustes finales"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Diseño 2D a 3D para impresión",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Los niños aprenden a transformar ideas planas en objetos tangibles, estimulando su imaginación.",
+      "icon": "🎨"
+    },
+    {
+      "title": "Pensamiento espacial",
+      "desc": "Desarrolla la capacidad de visualizar y manipular formas en tres dimensiones.",
+      "icon": "🧩"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Enfrentan retos técnicos (manifold, escalado) que fomentan la lógica y la persistencia.",
+      "icon": "🛠️"
+    },
+    {
+      "title": "Autonomía digital",
+      "desc": "Dominar herramientas como Blender o Tinkercad les brinda confianza en entornos digitales.",
+      "icon": "💻"
+    },
+    {
+      "title": "Trabajo colaborativo",
+      "desc": "Aprenden a compartir archivos, recibir feedback y mejorar en equipo.",
+      "icon": "🤝"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "diseno-2d.jpg",
+  "targetAudience": [
+    "teens",
+    "kids"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 13,
+  "imgVersion": 2,
+  "orden_kids": 7
+},
+{
+  "_id": {
+    "$oid": "6ae8c0149cfa6365facd828c"
+  },
+  "slug": "programacion-visual",
+  "color": "#FF5722",
+  "descripcionCorta": "Transforma a tu hijo en creador digital: juegos, animaciones y apps antes de los 13",
+  "duracion": "36 lecciones (1 año)",
+  "edad_dirigida": "6 a 13 años",
+  "emoji": "🎮",
+  "idCurso": "PROGRAMACIONVISUAL",
+  "imagen_key": "ninos-programando1.jpeg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Introducción al Mundo Digital",
+      "lecciones": 5,
+      "temas": [
+        "Algoritmos básicos",
+        "Ciclos y bucles",
+        "Eventos e interactividad",
+        "Diseño de secuencias lógicas"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Navegando el Espacio Digital",
+      "lecciones": 5,
+      "temas": [
+        "Movimiento y desplazamiento",
+        "Animación de sprites",
+        "Comunicación entre objetos",
+        "Sincronización de acciones"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Creación de Videojuegos",
+      "lecciones": 6,
+      "temas": [
+        "Diseño de niveles",
+        "Mecánicas de juego",
+        "Gestión de puntuación",
+        "Física simple",
+        "Organización de código",
+        "Pruebas de jugabilidad"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Lógica Avanzada",
+      "lecciones": 6,
+      "temas": [
+        "Lógica booleana",
+        "Ciclos condicionales",
+        "Estructuras de datos simples",
+        "Depuración y pruebas",
+        "Trabajo colaborativo en código",
+        "Optimización de algoritmos"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Variables y Datos",
+      "lecciones": 6,
+      "temas": [
+        "Variables y tipos de datos",
+        "Contadores y temporizadores",
+        "Almacenamiento de información",
+        "Creación de un chatbot",
+        "Manejo de entradas del usuario",
+        "Persistencia de datos"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Clones y Objetos",
+      "lecciones": 5,
+      "temas": [
+        "Programación orientada a objetos básica",
+        "Clones y replicación",
+        "Variables locales y globales",
+        "Diseño de interfaces UI",
+        "Interacción avanzada entre objetos"
+      ]
+    },
+    {
+      "id": "m7",
+      "titulo": "Módulo 7: Proyecto Final",
+      "lecciones": 3,
+      "temas": [
+        "Planificación del proyecto integrador",
+        "Desarrollo y pruebas finales",
+        "Presentación y defensa del portafolio"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Programación Visual para Niños",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Fomenta la capacidad de imaginar y materializar ideas digitales únicas.",
+      "icon": "✨"
+    },
+    {
+      "title": "Pensamiento Computacional",
+      "desc": "Desarrolla lógica y estructuración de problemas que mejora el rendimiento académico.",
+      "icon": "🤖"
+    },
+    {
+      "title": "Trabajo Colaborativo",
+      "desc": "Potencia habilidades de equipo y comunicación al crear proyectos grupales.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Confianza y Autoestima",
+      "desc": "Cada proyecto completado refuerza la seguridad en sus capacidades.",
+      "icon": "🚀"
+    },
+    {
+      "title": "Innovación",
+      "desc": "Estimula la mentalidad de inventor para resolver desafíos reales.",
+      "icon": "💡"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "ninos-programando1.jpeg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 2,
+  "orden_teens": 7,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8c02a9cfa6365facd8292"
+  },
+  "slug": "taller-gobernanza-IA-ciberseguridad",
+  "color": "#0A74DA",
+  "descripcionCorta": "Marco práctico para liderar IA segura y proteger datos críticos",
+  "duracion": "1 sesión (60 minutos)",
+  "edad_dirigida": "30 a 55 años",
+  "emoji": "🛡️",
+  "idCurso": "TALLERGOBERNANZAIACIBERSEGURIDAD",
+  "imagen_key": "gobernanza_ciberseguridad.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Bloque 1: Contexto de IA y nueva superficie de riesgo",
+      "lecciones": 1,
+      "temas": [
+        "Evolución de IA generativa",
+        "Automatización y ampliación de la superficie de ataque",
+        "IA como capa transversal en datos y procesos"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Bloque 2: Riesgos clave para TI y Ciberseguridad",
+      "lecciones": 1,
+      "temas": [
+        "Riesgos internos: exposición de información sensible",
+        "Riesgos externos: plataformas de IA de terceros",
+        "Automatizaciones no gobernadas"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Bloque 3: Framework práctico de gobernanza de IA",
+      "lecciones": 1,
+      "temas": [
+        "Inventario y clasificación de herramientas IA",
+        "Políticas y límites de uso",
+        "Controles para datos sensibles y terceros",
+        "Monitoreo, capacitación y ajuste continuo"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Bloque 4: Patrones seguros y buenas prácticas",
+      "lecciones": 1,
+      "temas": [
+        "Patrones de uso seguro en manufactura/consumo",
+        "Diseño de automatizaciones con ciberseguridad desde el inicio",
+        "Guía rápida de evaluación de iniciativas IA"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Bloque 5: Checklist ejecutivo y roadmap de 90 días",
+      "lecciones": 1,
+      "temas": [
+        "Checklist de evaluación de IA",
+        "Roadmap de corto plazo: inventario, política, controles, monitoreo"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Bloque 6: Preguntas y discusión guiada",
+      "lecciones": 1,
+      "temas": [
+        "Resolución de dudas específicas",
+        "Análisis de casos reales de automatización e IA"
+      ]
+    }
+  ],
+  "nivel": "Avanzado",
+  "nombreCurso": "Gobernanza de IA para Ciberseguridad",
+  "precio_desde": 2000,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Toma de decisiones informada",
+      "desc": "Los líderes podrán evaluar riesgos de IA y elegir soluciones seguras.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Liderazgo en innovación segura",
+      "desc": "Facilita la adopción de IA sin frenar la transformación digital.",
+      "icon": "🚀"
+    },
+    {
+      "title": "Comunicación interdepartamental",
+      "desc": "Unifica lenguaje entre TI, seguridad y desarrollo.",
+      "icon": "🤝"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "gobernanza_ciberseguridad.jpg",
+  "targetAudience": [
+    "company",
+    "adults"
+  ],
+  "audiencia_principal": "company",
+  "orden_adults": 3,
+  "orden_company": 4,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8c0479cfa6365facd829c"
+  },
+  "slug": "taller-resolucion-de-conflictos",
+  "color": "#4CAF50",
+  "descripcionCorta": "Domina herramientas para analizar y resolver problemas organizacionales",
+  "duracion": "10 horas",
+  "edad_dirigida": "18 a 65 años",
+  "emoji": "🤝",
+  "idCurso": "TALLERRESOLUCIONDECONFLICTOS",
+  "imagen_key": "taller-resolucion-de-conflictos.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Análisis de problemas y toma de decisiones",
+      "lecciones": 4,
+      "temas": [
+        "Identificación de problemas",
+        "Diagrama Ishikawa",
+        "Matriz de decisiones",
+        "Gestión de sesgos"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Pensamiento creativo",
+      "lecciones": 3,
+      "temas": [
+        "Fundamentos de creatividad",
+        "Técnicas de generación de ideas",
+        "Superación de bloqueos creativos"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Gestión de quejas y conflictos",
+      "lecciones": 3,
+      "temas": [
+        "Método SCAMPER",
+        "Técnica de los 5 Whys",
+        "Aplicación práctica en equipos"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Resolución de conflictos",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Mejora la capacidad de diagnóstico y decisiones informadas",
+      "icon": "🧠"
+    },
+    {
+      "title": "Creatividad aplicada",
+      "desc": "Fomenta ideas innovadoras para resolver conflictos",
+      "icon": "💡"
+    },
+    {
+      "title": "Gestión de sesgos",
+      "desc": "Reduce errores bajo presión y aumenta la objetividad",
+      "icon": "⚖️"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Potencia la colaboración y comunicación eficaz",
+      "icon": "🤝"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "taller-resolucion-de-conflictos.jpg",
+  "targetAudience": [
+    "adults",
+    "company"
+  ],
+  "audiencia_principal": "adults",
+  "orden_adults": 5,
+  "orden_company": 2,
+  "imgVersion": 1,
+  "_meta": {
+    "file_name": "taller-resolucion-de-conflictos.pdf",
+    "hash": "9cca52954b9e0934c33a6b0c04564452",
+    "size_bytes": 442399,
+    "mtime": {
+      "$date": "2026-11-30T03:27:40.308Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:27.548Z"
+    }
+  },
+  "id": "taller-resolucion-de-conflictos",
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:27.548Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ae8c0649cfa6365facd82a6"
+  },
+  "slug": "robotica-principiantes",
+  "color": "#FF6F00",
+  "descripcionCorta": "Construye, programa y compite con robots reales",
+  "duracion": "42 lecciones (1 año)",
+  "edad_dirigida": "8 a 16 años",
+  "emoji": "🤖",
+  "idCurso": "ROBOTICAPRINCIPIANTES",
+  "imagen_key": "robotica1.jpeg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Exploradores",
+      "lecciones": 5,
+      "temas": [
+        "Mecánica básica",
+        "Sensores y actuadores",
+        "Construcción de vehículo autónomo"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Inventores",
+      "lecciones": 5,
+      "temas": [
+        "Programación por bloques",
+        "Lógica condicional",
+        "Robot para laberinto o Sumo"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Maestros",
+      "lecciones": 5,
+      "temas": [
+        "Programación en Python",
+        "Transmisiones mecánicas",
+        "Misión de rescate con robot"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "Curso Básico de Robótica",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento ingenieril",
+      "desc": "Desarrolla la capacidad de diseñar y construir soluciones técnicas",
+      "icon": "🛠️"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y la comunicación en proyectos grupales",
+      "icon": "🤝"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Entrena la lógica y la creatividad para superar retos reales",
+      "icon": "🧩"
+    },
+    {
+      "title": "Creatividad tecnológica",
+      "desc": "Estimula la imaginación al crear prototipos únicos",
+      "icon": "🎨"
+    },
+    {
+      "title": "Confianza digital",
+      "desc": "Genera seguridad al programar y manejar herramientas de alta tecnología",
+      "icon": "💡"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "robotica1.jpeg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 5,
+  "orden_teens": 10,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8c0809cfa6365facd82b0"
+  },
+  "slug": "diseno-videojuegos-minecraft",
+  "color": "#4CAF50",
+  "descripcionCorta": "Convierta a su hijo en creador digital: diseña, programa y publica juegos en Minecraft",
+  "duracion": "26 lecciones (52 horas)",
+  "edad_dirigida": "8 a 14 años",
+  "emoji": "🧱",
+  "idCurso": "DISENOVIDEOJUEGOSMINECRAFT",
+  "imagen_key": "diseño-videojuegos2.jpeg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos y Diseño Espacial",
+      "lecciones": 5,
+      "temas": [
+        "Introducción a Minecraft Education",
+        "Construcción de mundos jugables",
+        "Diseño espacial 3D",
+        "Decoración y atmósfera",
+        "Playtest inicial"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: El Agente y el Laboratorio de Puzzles",
+      "lecciones": 7,
+      "temas": [
+        "Programación del Agente",
+        "Algoritmos y bucles",
+        "Diseño de puzzles",
+        "Variables y condicionales",
+        "Sensores",
+        "Playtest de puzzles",
+        "Iteración"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Aventura RPG y Narrativa",
+      "lecciones": 7,
+      "temas": [
+        "Creación de personajes NPC",
+        "Diálogos y decisiones",
+        "JSON para narrativa",
+        "Estructura de historia",
+        "Diseño de misiones",
+        "Playtest RPG",
+        "Mejora iterativa"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: El Desafío Arcade",
+      "lecciones": 7,
+      "temas": [
+        "Mecánicas de juego arcade",
+        "Scoreboards y power‑ups",
+        "Curva de dificultad",
+        "Diseño de torneos",
+        "Programación de eventos",
+        "Playtest arcade",
+        "Publicación final"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Programación y Diseño con Minecraft Education",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento computacional",
+      "desc": "Desarrolla lógica y resolución de problemas que se transfieren a cualquier disciplina.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Creatividad aplicada",
+      "desc": "Fomenta la imaginación al diseñar mundos, puzzles y narrativas interactivas.",
+      "icon": "🎨"
+    },
+    {
+      "title": "Colaboración",
+      "desc": "Potencia el trabajo en equipo mediante playtests y proyectos compartidos.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Comunicación",
+      "desc": "Mejora la capacidad de presentar ideas y defender decisiones de diseño.",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Entrena la identificación de fallos y la mejora iterativa de proyectos.",
+      "icon": "🔧"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "diseño-videojuegos2.jpeg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 8,
+  "orden_teens": 6,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6ae8c09f9cfa6365facd82ba"
+  },
+  "slug": "taller_impresion-3D",
+  "color": "#FF6F00",
+  "descripcionCorta": "Convierte ideas en objetos reales, desarrollando creatividad y habilidades maker",
+  "duracion": "12 lecciones",
+  "edad_dirigida": "10 a 16 años",
+  "emoji": "🖨️",
+  "idCurso": "TALLER_IMPRESION3D",
+  "imagen_key": "taller_impresion-3D.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos y Anatomía",
+      "lecciones": 3,
+      "temas": [
+        "Introducción a la fabricación aditiva",
+        "Componentes de la impresora 3D",
+        "Materiales y tolerancias"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Modelado 3D con Tinkercad",
+      "lecciones": 3,
+      "temas": [
+        "Interfaz de Tinkercad",
+        "Creación de formas básicas",
+        "Operaciones booleanas y tolerancias"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Laminado Avanzado con Orca Slicer",
+      "lecciones": 3,
+      "temas": [
+        "Configuración de capas y relleno",
+        "Soportes tipo árbol",
+        "Generación de G‑Code"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Operación, Mantenimiento y Postprocesado",
+      "lecciones": 3,
+      "temas": [
+        "Nivelado y calibración",
+        "Mantenimiento básico",
+        "Postprocesado: retiro de soportes, lijado, pintura"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Curso de Impresión 3D",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento de diseño",
+      "desc": "Fomenta la capacidad de idear, prototipar y iterar soluciones reales",
+      "icon": "💡"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Desarrolla la habilidad de diagnosticar y corregir fallas de impresión",
+      "icon": "🛠️"
+    },
+    {
+      "title": "Seguridad y responsabilidad",
+      "desc": "Enseña protocolos seguros para manejar equipos de alta temperatura",
+      "icon": "🔒"
+    },
+    {
+      "title": "Creatividad aplicada",
+      "desc": "Transforma conceptos abstractos en objetos físicos personalizados",
+      "icon": "🎨"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "taller_impresion-3d.jpg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 9,
+  "orden_teens": 14
+},
+{
+  "_id": {
+    "$oid": "6ae8c0bc9cfa6365facd82c4"
+  },
+  "slug": "video-blogging",
+  "color": "#FF5722",
+  "descripcionCorta": "Aprende a crear videos virales y gestionar tu propio canal",
+  "duracion": "5 módulos (40-64 horas)",
+  "edad_dirigida": "9 a 15 años",
+  "emoji": "🎬",
+  "idCurso": "VIDEOBLOGGING",
+  "imagen_key": "video-blogging.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Grabación Móvil",
+      "lecciones": 5,
+      "temas": [
+        "Composición",
+        "Iluminación",
+        "Técnicas de habla",
+        "Uso de luz de anillo",
+        "Grabación con smartphone"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Fundamentos de Edición",
+      "lecciones": 5,
+      "temas": [
+        "InShot",
+        "OpenShot",
+        "Transiciones",
+        "Corrección de color",
+        "Efectos de sonido"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Storytelling y Guiones",
+      "lecciones": 5,
+      "temas": [
+        "Creación de guiones",
+        "Storyboards",
+        "Narrativa visual",
+        "Géneros de contenido",
+        "Estructura de videos"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Promoción y Monetización",
+      "lecciones": 5,
+      "temas": [
+        "Estrategias de crecimiento",
+        "SEO para videos",
+        "Gestión de canales",
+        "Introducción a la monetización",
+        "Análisis de métricas"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Canal Profesional y Seguridad Digital",
+      "lecciones": 5,
+      "temas": [
+        "Plataforma Algorithmics",
+        "Branding personal",
+        "Seguridad en línea",
+        "Derechos de autor",
+        "Publicación y gestión de comunidad"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Next Gen Creators — Creación de Videos y Contenido",
+  "precio_desde": 1800,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Fomenta la imaginación y generación de ideas originales",
+      "icon": "🎨"
+    },
+    {
+      "title": "Confianza",
+      "desc": "Desarrolla seguridad al hablar frente a cámara",
+      "icon": "💪"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Mejora la colaboración y el feedback constructivo",
+      "icon": "🤝"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "video-blogging.jpg",
+  "targetAudience": [
+    "kids",
+    "teens"
+  ],
+  "audiencia_principal": "kids",
+  "orden_kids": 7,
+  "orden_teens": 15,
+  "imgVersion": 1,
+  "_meta": {
+    "file_name": "video-blogging.pdf",
+    "hash": "7aa884e8b48d312dc5318c35131681a9",
+    "size_bytes": 215651,
+    "mtime": {
+      "$date": "2026-11-30T03:42:47.726Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:28.264Z"
+    }
+  },
+  "id": "video-blogging",
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:28.264Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ae8c0de9cfa6365facd82ce"
+  },
+  "slug": "python-start-avanzado",
+  "color": "#4CAF50",
+  "descripcionCorta": "Transforma a tu hijo en creador de apps y videojuegos con Python",
+  "duracion": "31 lecciones + examen final (62 horas)",
+  "edad_dirigida": "10 a 19 años",
+  "emoji": "🐍",
+  "idCurso": "PYTHONSTARTAVANZADO",
+  "imagen_key": "curso-python-star.jpg",
+  "is_express": false,
+  "modalidad": [
+    "Presencial"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Estructuras de datos y lógica avanzada",
+      "lecciones": 5,
+      "temas": [
+        "Listas y diccionarios avanzados",
+        "Gestión de excepciones",
+        "Principios OOP",
+        "Manipulación de archivos JSON",
+        "Algoritmos de optimización"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Aplicación de escritorio – Tarjeta de Memoria",
+      "lecciones": 5,
+      "temas": [
+        "Introducción a PyQt5",
+        "Diseño de interfaces con widgets",
+        "Eventos y señales",
+        "Persistencia de datos",
+        "Entrega de proyecto"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Notas Inteligentes con etiquetas",
+      "lecciones": 5,
+      "temas": [
+        "Diseño de UI avanzada",
+        "Gestión de etiquetas",
+        "Almacenamiento en JSON",
+        "Búsqueda y filtrado",
+        "Presentación del proyecto"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Procesamiento masivo de imágenes",
+      "lecciones": 5,
+      "temas": [
+        "Uso de PIL/Pillow",
+        "Automatización de tareas",
+        "Optimización de rendimiento",
+        "Creación de filtros personalizados",
+        "Documentación del proceso"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Desarrollo de videojuegos con PyGame",
+      "lecciones": 5,
+      "temas": [
+        "Fundamentos de PyGame",
+        "Física y colisiones",
+        "Diseño de niveles",
+        "Sonido y música",
+        "Publicación del juego"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Portafolio profesional y presentación",
+      "lecciones": 6,
+      "temas": [
+        "Estrategia de portafolio",
+        "Publicación en plataformas",
+        "Feedback y mejora continua",
+        "Preparación de pitch",
+        "Simulación de entrevista",
+        "Examen final"
+      ]
+    }
+  ],
+  "nivel": "Intermedio",
+  "nombreCurso": "Python Start — El Curso de Programación",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la capacidad de imaginar y materializar ideas digitales propias",
+      "icon": "🎨"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y la comunicación al presentar proyectos grupales",
+      "icon": "🤝"
+    },
+    {
+      "title": "Pensamiento computacional",
+      "desc": "Entrena la lógica y la resolución de problemas complejos mediante código",
+      "icon": "🧠"
+    },
+    {
+      "title": "Comunicación efectiva",
+      "desc": "Mejora la habilidad de explicar conceptos técnicos a distintas audiencias",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Orientación profesional",
+      "desc": "Construye un portafolio real que potencia futuras oportunidades académicas y laborales",
+      "icon": "💼"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "curso-python-star.jpg",
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "orden_teens": 2,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6ae8c0ec9cfa6365facd82d5"
+  },
+  "slug": "inteligencia-artificial-adultos",
+  "color": "#4CAF50",
+  "descripcionCorta": "Domina IA y certifica tu futuro en 36 lecciones",
+  "duracion": "36 lecciones (6 meses)",
+  "edad_dirigida": "13 a 18 años",
+  "emoji": "🤖",
+  "idCurso": "INTELIGENCIAARTIFICIALADULTOS",
+  "imagen_key": "ia-adultos.png",
+  "is_express": false,
+  "modalidad": [
+    "Online"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos de IA",
+      "lecciones": 6,
+      "temas": [
+        "Historia y ética de la IA",
+        "Conceptos clave",
+        "Tipos de IA",
+        "Aplicaciones cotidianas"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Datos y Preparación",
+      "lecciones": 6,
+      "temas": [
+        "Recolección de datos",
+        "Limpieza y etiquetado",
+        "Exploración de datos",
+        "Herramientas de visualización"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Machine Learning Básico",
+      "lecciones": 6,
+      "temas": [
+        "Algoritmos supervisados",
+        "Regresión y clasificación",
+        "Evaluación de modelos",
+        "Uso de scikit‑learn"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Deep Learning y Redes Neuronales",
+      "lecciones": 6,
+      "temas": [
+        "Conceptos de redes neuronales",
+        "TensorFlow y PyTorch",
+        "Modelos de visión y texto",
+        "Entrenamiento y ajuste"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Herramientas y Plataformas IA",
+      "lecciones": 6,
+      "temas": [
+        "IBM AI Foundations",
+        "Microsoft Azure AI‑900",
+        "Google AI Essentials",
+        "Integración de APIs"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Proyecto Final y Certificaciones",
+      "lecciones": 6,
+      "temas": [
+        "Diseño de proyecto real",
+        "Implementación end‑to‑end",
+        "Preparación de exámenes",
+        "Obtención de certificaciones"
+      ]
+    }
+  ],
+  "nivel": "Básico",
+  "nombreCurso": "IA Zero to Hero",
+  "precio_desde": 1600,
+  "publicable": true,
+  "techs": [
+    "Tecnología",
+    "Creatividad"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Los padres verán a su hijo analizar problemas con lógica y evidencias.",
+      "icon": "🧠"
+    },
+    {
+      "title": "Resolución de problemas",
+      "desc": "Capacidad para enfrentar retos reales y encontrar soluciones efectivas.",
+      "icon": "🔧"
+    },
+    {
+      "title": "Creatividad e innovación",
+      "desc": "Fomenta ideas originales aplicadas a proyectos de IA.",
+      "icon": "💡"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Desarrolla habilidades colaborativas esenciales para entornos profesionales.",
+      "icon": "🤝"
+    },
+    {
+      "title": "Aprendizaje autónomo",
+      "desc": "Los estudiantes adquieren la disciplina de aprender por sí mismos y seguir certificándose.",
+      "icon": "📚"
+    }
+  ],
+  "videoUrl": "",
+  "imgKey": "ia-adultos.png",
+  "targetAudience": [
+    "adults"
+  ],
+  "audiencia_principal": "adults",
+  "orden_adults": 2,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6b0d0053eaaae9906eaf09a7"
+  },
+  "nombreCurso": "Líderes de Proyecto Teens: Crea, Organiza y Lanza tu Idea",
+  "descripcionCorta": "Conviértete en líder y lanza tu proyecto real en 12 misiones",
+  "edad_dirigida": "13 a 17 años",
+  "nivel": "Intermedio",
+  "duracion": "12 sesiones (24 horas)",
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y responsabilidad grupal",
+      "icon": "🤝"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Potencia la capacidad de análisis y toma de decisiones",
+      "icon": "🧠"
+    },
+    {
+      "title": "Gestión del tiempo",
+      "desc": "Ayuda a organizar tareas y cumplir plazos escolares",
+      "icon": "⏰"
+    },
+    {
+      "title": "Comunicación efectiva",
+      "desc": "Mejora la expresión oral y escrita ante audiencias",
+      "icon": "🗣️"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Misión Descubrimiento",
+      "lecciones": 2,
+      "temas": [
+        "Definir proyecto",
+        "Empatía y Design Thinking"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Misión Alcance",
+      "lecciones": 2,
+      "temas": [
+        "Objetivo SMART y alcance",
+        "Producto mínimo viable y backlog"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Misión Plan",
+      "lecciones": 2,
+      "temas": [
+        "Estimación de tiempo y recursos",
+        "Presupuesto y roles"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Misión Acción",
+      "lecciones": 2,
+      "temas": [
+        "Kanban y sprints",
+        "Comunicación y retroalimentación"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Misión Riesgos y Calidad",
+      "lecciones": 2,
+      "temas": [
+        "Gestión de riesgos y pre‑mortem",
+        "Prototipado y pruebas"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Misión Lanzamiento",
+      "lecciones": 2,
+      "temas": [
+        "Demo Day y presentación",
+        "Lecciones aprendidas"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "id": "administracion-de-proyectos-e-ia-adolecentes",
+  "slug": "administracion-de-proyectos-e-ia-adolecentes",
+  "idCurso": "ADMINISTRACIONDEPROYECTOSEIAADOLECENTES",
+  "imgKey": "administracion-de-proyectos-e-ia-adolecentes.jpg",
+  "imagen_key": "administracion-de-proyectos-e-ia-adolecentes.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E90FF",
+  "emoji": "🚀",
+  "is_express": false,
+  "techs": [
+    "Scrum",
+    "Kanban",
+    "Design Thinking",
+    "Lean",
+    "Gestión de Proyectos"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:23.316Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:23.316Z"
+  },
+  "_meta": {
+    "file_name": "administracion-de-proyectos-e-ia-adolecentes.pdf",
+    "hash": "f9a8eb6b554a321e94d187189fa4f840",
+    "size_bytes": 164594,
+    "mtime": {
+      "$date": "2026-11-29T16:21:34.824Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:23.316Z"
+    }
+  },
+  "orden_teens": 20,
+  "orden_adults": null,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6b0d0053eaaae9906eaf09a9"
+  },
+  "nombreCurso": "Equipos que Entregan: Gestión de Proyectos para Organizaciones",
+  "descripcionCorta": "Equipos que entregan resultados medibles con método común y enfoque de valor",
+  "edad_dirigida": "18 a 65 años",
+  "nivel": "Intermedio",
+  "duracion": "6 sesiones (24 horas)",
+  "modalidad": [
+    "Presencial",
+    "Online",
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta colaboración y seguridad psicológica entre los miembros",
+      "icon": "🤝"
+    },
+    {
+      "title": "Liderazgo organizacional",
+      "desc": "Desarrolla capacidad de patrocinio y toma de decisiones estratégicas",
+      "icon": "🧭"
+    },
+    {
+      "title": "Gestión del cambio",
+      "desc": "Facilita la adaptación a nuevos procesos y mejora continua",
+      "icon": "🔄"
+    },
+    {
+      "title": "Comunicación efectiva",
+      "desc": "Mejora la claridad y la velocidad de la información a interesados",
+      "icon": "📣"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Alineación, Valor y Enfoque",
+      "lecciones": 1,
+      "temas": [
+        "Mapa de valor",
+        "Canvas del proyecto",
+        "Gobernanza de IA"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Alcance, Interesados y Priorización",
+      "lecciones": 1,
+      "temas": [
+        "Acta de proyecto",
+        "Backlog priorizado",
+        "Gestión de interesados"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Planificación, Estimación y OKR",
+      "lecciones": 1,
+      "temas": [
+        "Estimación de esfuerzo",
+        "Hoja de ruta y OKR",
+        "Mapa de flujo de valor"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Ejecución, Flujo y Equipos",
+      "lecciones": 1,
+      "temas": [
+        "Scrum y Kanban",
+        "Tablero operativo",
+        "Acuerdos de equipo"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Riesgos, Calidad y Control",
+      "lecciones": 1,
+      "temas": [
+        "Pre‑mortem",
+        "Indicadores de flujo y valor ganado",
+        "Gestión de calidad"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Cierre, Resultados y Comité de Dirección",
+      "lecciones": 1,
+      "temas": [
+        "Informe de cierre",
+        "Retrospectiva y lecciones aprendidas",
+        "Presentación a directivo"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "company"
+  ],
+  "audiencia_principal": "company",
+  "id": "administracion-de-proyectos-e-ia-empresas",
+  "slug": "administracion-de-proyectos-e-ia-empresas",
+  "idCurso": "ADMINISTRACIONDEPROYECTOSEIAEMPRESAS",
+  "imgKey": "administracion-de-proyectos-e-ia-empresas.jpg",
+  "imagen_key": "administracion-de-proyectos-e-ia-empresas.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E90FF",
+  "emoji": "🚀",
+  "is_express": false,
+  "techs": [
+    "PMBOK",
+    "Agile",
+    "Design Thinking",
+    "Lean",
+    "IA"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:23.855Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:23.855Z"
+  },
+  "_meta": {
+    "file_name": "administracion-de-proyectos-e-ia-empresas.pdf",
+    "hash": "39a12fb8b01f9f33b5ff3acdd53d2fec",
+    "size_bytes": 172152,
+    "mtime": {
+      "$date": "2026-11-29T16:20:33.471Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:23.855Z"
+    }
+  },
+  "orden_company": 5,
+  "orden_adults": null,
+  "imgVersion": 1
+},
+{
+  "_id": {
+    "$oid": "6b0d0054eaaae9906eaf09ab"
+  },
+  "nombreCurso": "Gestor de Proyectos Actual: Método, Agilidad y Resultados",
+  "descripcionCorta": "Domina proyectos con método ágil, valor y liderazgo, usando IA y herramientas reales",
+  "edad_dirigida": "18+ años",
+  "nivel": "Intermedio",
+  "duracion": "6 sesiones (24 horas)",
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Liderazgo",
+      "desc": "Mejora la capacidad de guiar equipos y tomar decisiones críticas",
+      "icon": "🦸"
+    },
+    {
+      "title": "Pensamiento Estratégico",
+      "desc": "Desarrolla visión de negocio y alineación con objetivos",
+      "icon": "🧭"
+    },
+    {
+      "title": "Eficiencia Operativa",
+      "desc": "Reduce tiempos y elimina actividades sin valor usando metodologías Lean",
+      "icon": "⚡"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Fundamentos y Enfoque Actual",
+      "lecciones": 1,
+      "temas": [
+        "Principios PMBOK 7",
+        "Selección de enfoque ágil/predictivo/híbrido",
+        "Design Thinking"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Inicio, Valor y Alcance",
+      "lecciones": 1,
+      "temas": [
+        "Caso de negocio",
+        "Acta de proyecto",
+        "EDT y backlog"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Planificación, Estimación y Objetivos",
+      "lecciones": 1,
+      "temas": [
+        "Estimación ágil y tradicional",
+        "Cronograma y ruta crítica",
+        "OKR y Lean"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Ejecución, Equipos y Comunicación",
+      "lecciones": 1,
+      "temas": [
+        "Scrum y Kanban",
+        "Liderazgo de servicio",
+        "Plan de comunicación"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Riesgos, Calidad y Control",
+      "lecciones": 1,
+      "temas": [
+        "Gestión de riesgos",
+        "Métricas de calidad y valor ganado",
+        "Control de cambios"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Cierre, Valor y Mejora Continua",
+      "lecciones": 1,
+      "temas": [
+        "Entrega de valor final",
+        "Lecciones aprendidas",
+        "Plan de mejora"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "adults",
+    "company"
+  ],
+  "audiencia_principal": "adults",
+  "id": "adminstracion-de-proyectos-e-ia-adultos",
+  "slug": "adminstracion-de-proyectos-e-ia-adultos",
+  "idCurso": "ADMINSTRACIONDEPROYECTOSEIAADULTOS",
+  "imgKey": "adminstracion-de-proyectos-e-ia-adultos.jpg",
+  "imagen_key": "adminstracion-de-proyectos-e-ia-adultos.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E90FF",
+  "emoji": "📈",
+  "is_express": false,
+  "techs": [
+    "Gestión de Proyectos",
+    "Ágil",
+    "Lean",
+    "Design Thinking",
+    "IA"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:24.396Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:24.396Z"
+  },
+  "_meta": {
+    "file_name": "adminstracion-de-proyectos-e-ia-adultos.pdf",
+    "hash": "dd4760dab14be416d159905c94557ff0",
+    "size_bytes": 171382,
+    "mtime": {
+      "$date": "2026-11-29T16:20:58.193Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:24.396Z"
+    }
+  },
+  "orden_adults": 9,
+  "orden_company": 6
+},
+{
+  "_id": {
+    "$oid": "6b0d0054eaaae9906eaf09ad"
+  },
+  "nombreCurso": "Design Thinking Experience (Teen Innovators Lab)",
+  "descripcionCorta": "Adolescentes diseñan soluciones reales, desarrollan creatividad, liderazgo y portafolio innovador",
+  "edad_dirigida": "12 a 17 años",
+  "nivel": "Intermedio",
+  "duracion": "12-20 sesiones (18-30 h)",
+  "modalidad": [
+    "Presencial"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Tu hijo aprende a investigar, cuestionar y tomar decisiones basadas en evidencia",
+      "icon": "🧠"
+    },
+    {
+      "title": "Liderazgo y trabajo en equipo",
+      "desc": "Desarrolla habilidades para guiar y colaborar en equipos diversos",
+      "icon": "🤝"
+    },
+    {
+      "title": "Comunicación y pitch",
+      "desc": "Mejora la capacidad de presentar ideas con seguridad ante público real",
+      "icon": "🎤"
+    },
+    {
+      "title": "Creatividad e innovación",
+      "desc": "Fomenta la generación de ideas audaces y prototipos rápidos",
+      "icon": "💡"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Escucha el mundo (Empatizar)",
+      "lecciones": 3,
+      "temas": [
+        "Mapa de empatía",
+        "Entrevistas a usuarios reales",
+        "Observación de campo"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Encuentra el problema (Definir)",
+      "lecciones": 2,
+      "temas": [
+        "Insights y POV",
+        "Formulación de reto accionable"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Idea sin límites (Idear)",
+      "lecciones": 3,
+      "temas": [
+        "Brainstorming",
+        "Matriz impacto/esfuerzo",
+        "Selección de ideas"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Construye rápido (Prototipar)",
+      "lecciones": 3,
+      "temas": [
+        "Storyboard",
+        "Prototipo físico o digital",
+        "Uso ético de IA"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Pruébalo y preséntalo (Testear)",
+      "lecciones": 1,
+      "temas": [
+        "Pruebas con usuarios",
+        "Iteración",
+        "Pitch y Demo Day"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "id": "design-thinking-adolecentes",
+  "slug": "design-thinking-adolecentes",
+  "idCurso": "DESIGNTHINKINGADOLECENTES",
+  "imgKey": "design-thinking-adolecentes.jpg",
+  "imagen_key": "design-thinking-adolecentes.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#FF6F61",
+  "emoji": "🚀",
+  "is_express": false,
+  "techs": [
+    "Design Thinking",
+    "Prototipado",
+    "Figma",
+    "IA",
+    "Comunicación"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:24.909Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:24.909Z"
+  },
+  "_meta": {
+    "file_name": "design-thinking-adolecentes.pdf",
+    "hash": "ae81462da5ccd33ae24a9b4625011226",
+    "size_bytes": 202551,
+    "mtime": {
+      "$date": "2026-11-30T03:21:51.233Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:24.909Z"
+    }
+  },
+  "orden_teens": 21
+},
+{
+  "_id": {
+    "$oid": "6b0d0055eaaae9906eaf09af"
+  },
+  "nombreCurso": "Rediseña tu Camino — Design Thinking para Adultos",
+  "descripcionCorta": "Diseña tu próximo capítulo con Design Thinking y lleva tu idea a la acción",
+  "edad_dirigida": "18 a 99 años",
+  "nivel": "Intermedio",
+  "duracion": "8-12 sesiones (20-30 horas)",
+  "modalidad": [
+    "Presencial",
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Claridad",
+      "desc": "Transforma dudas en retos accionables",
+      "icon": "🎯"
+    },
+    {
+      "title": "Adaptabilidad",
+      "desc": "Aprende a experimentar con bajo riesgo",
+      "icon": "🧪"
+    },
+    {
+      "title": "Red de apoyo",
+      "desc": "Colabora y recibe feedback continuo",
+      "icon": "🤝"
+    },
+    {
+      "title": "Acción inmediata",
+      "desc": "Entrega prototipo y plan de 30 días",
+      "icon": "🚀"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Mira con otros ojos (Empatizar)",
+      "lecciones": 2,
+      "temas": [
+        "Entrevistas de empatía",
+        "Mapa de empatía",
+        "Observación"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Pon el foco (Definir)",
+      "lecciones": 1,
+      "temas": [
+        "Mapa de insights",
+        "POV",
+        "Reformulación de problemas"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Abre posibilidades (Idear)",
+      "lecciones": 2,
+      "temas": [
+        "Generación de ideas",
+        "Matriz impacto/esfuerzo",
+        "Priorización"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Hazlo visible (Prototipar)",
+      "lecciones": 2,
+      "temas": [
+        "Storyboard",
+        "Prototipo rápido",
+        "Pruebas pequeñas"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Pruébalo y avanza (Testear)",
+      "lecciones": 1,
+      "temas": [
+        "Pitch",
+        "Plan de acción 30 días",
+        "Feedback"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "adults",
+    "company"
+  ],
+  "audiencia_principal": "adults",
+  "id": "design-thinking-adultos",
+  "slug": "design-thinking-adultos",
+  "idCurso": "DESIGNTHINKINGADULTOS",
+  "imgKey": "design-thinking-adultos.jpg",
+  "imagen_key": "design-thinking-adultos.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#4A90E2",
+  "emoji": "🧭",
+  "is_express": false,
+  "techs": [
+    "Design Thinking",
+    "Prototipado",
+    "Investigación",
+    "Ideación",
+    "Inteligencia Artificial"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:25.366Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:25.366Z"
+  },
+  "_meta": {
+    "file_name": "design-thinking-adultos.pdf",
+    "hash": "f473fff7e66cfce83dd528e17c9f7aa0",
+    "size_bytes": 205196,
+    "mtime": {
+      "$date": "2026-11-30T03:21:24.074Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:25.366Z"
+    }
+  },
+  "orden_adults": 10,
+  "orden_company": 7
+},
+{
+  "_id": {
+    "$oid": "6b0d0056eaaae9906eaf09b1"
+  },
+  "nombreCurso": "Innovation Sprint — Design Thinking para Empresas",
+  "descripcionCorta": "Transforma ideas en prototipos validados en semanas",
+  "edad_dirigida": "18 a 65 años",
+  "nivel": "Intermedio",
+  "duracion": "6-20 sesiones (18-60 horas)",
+  "modalidad": [
+    "Presencial",
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Colaboración",
+      "desc": "Equipos multidisciplinarios trabajan con confianza y sin silos",
+      "icon": "🤝"
+    },
+    {
+      "title": "Toma de decisiones basada en evidencia",
+      "desc": "Decisiones respaldadas por datos reales de clientes",
+      "icon": "📊"
+    },
+    {
+      "title": "Velocidad de innovación",
+      "desc": "Prototipos validados en semanas, no en trimestres",
+      "icon": "⚡"
+    },
+    {
+      "title": "Cultura de aprendizaje",
+      "desc": "Fomenta la experimentación y el aprendizaje continuo",
+      "icon": "🌱"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Escucha al cliente (Empatizar)",
+      "lecciones": 5,
+      "temas": [
+        "Entrevistas",
+        "Mapa de experiencia",
+        "Observación de usuarios"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Enfoca la oportunidad (Definir)",
+      "lecciones": 3,
+      "temas": [
+        "Insights",
+        "POV",
+        "Formulación de retos"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Genera soluciones (Idear)",
+      "lecciones": 4,
+      "temas": [
+        "Tormenta de ideas",
+        "Matriz impacto/esfuerzo",
+        "Priorización"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Prototipa el futuro (Prototipar)",
+      "lecciones": 5,
+      "temas": [
+        "Storyboard",
+        "Prototipos tangibles",
+        "Hipótesis y experimentos"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Valida e implementa (Testear)",
+      "lecciones": 3,
+      "temas": [
+        "Pruebas con usuarios",
+        "Iteración",
+        "Demo ante directivos"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "company"
+  ],
+  "audiencia_principal": "company",
+  "id": "design-thinking-empresas",
+  "slug": "design-thinking-empresas",
+  "idCurso": "DESIGNTHINKINGEMPRESAS",
+  "imgKey": "empresas-gobierno1.jpg",
+  "imagen_key": "empresas-gobierno1.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#FF6F61",
+  "emoji": "🚀",
+  "is_express": false,
+  "techs": [
+    "Design Thinking",
+    "Prototipado",
+    "Investigación de usuarios",
+    "Herramientas no‑code",
+    "IA responsable"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:25.894Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:25.894Z"
+  },
+  "_meta": {
+    "file_name": "design-thinking-empresas.pdf",
+    "hash": "9b9fac122a7a52a3f29a4b402abb4562",
+    "size_bytes": 203839,
+    "mtime": {
+      "$date": "2026-11-30T03:20:58.293Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:25.894Z"
+    }
+  },
+  "orden_adults": null,
+  "orden_company": 4,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6b0d0056eaaae9906eaf09b3"
+  },
+  "nombreCurso": "Mini Innovators — Design Thinking para Niños",
+  "descripcionCorta": "Inventa el mundo que imaginas con Design Thinking y diversión",
+  "edad_dirigida": "6 a 11 años",
+  "nivel": "Básico",
+  "duracion": "20 sesiones (30 horas)",
+  "modalidad": [
+    "Presencial"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la imaginación y la capacidad de crear soluciones originales",
+      "icon": "🎨"
+    },
+    {
+      "title": "Empatía",
+      "desc": "Mejora la habilidad de ponerse en el lugar de otros y escuchar",
+      "icon": "🤝"
+    },
+    {
+      "title": "Comunicación",
+      "desc": "Aumenta la confianza al hablar en público y presentar ideas",
+      "icon": "🗣️"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Detectives de Problemas",
+      "lecciones": 4,
+      "temas": [
+        "Empatizar",
+        "Observación",
+        "Entrevistas"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: La Gran Pregunta",
+      "lecciones": 3,
+      "temas": [
+        "Definir",
+        "Formular retos",
+        "Claridad"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Tormenta de Ideas Locas",
+      "lecciones": 5,
+      "temas": [
+        "Idear",
+        "Creatividad",
+        "Selección de ideas"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Taller de Inventores",
+      "lecciones": 5,
+      "temas": [
+        "Prototipar",
+        "Construcción manual",
+        "Storyboard"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Feria de Inventos",
+      "lecciones": 3,
+      "temas": [
+        "Testear",
+        "Presentación",
+        "Feedback"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "kids"
+  ],
+  "audiencia_principal": "kids",
+  "id": "design-thinking-peques",
+  "slug": "design-thinking-peques",
+  "idCurso": "DESIGNTHINKINGPEQUES",
+  "imgKey": "trabajo-en-equipo1.jpg",
+  "imagen_key": "trabajo-en-equipo1.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#FF6F61",
+  "emoji": "🧩",
+  "is_express": false,
+  "techs": [
+    "Design Thinking",
+    "Creatividad",
+    "Prototipado",
+    "Empatía",
+    "Comunicación"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:26.425Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:26.425Z"
+  },
+  "_meta": {
+    "file_name": "design-thinking-peques.pdf",
+    "hash": "890566754929a776b996436bba4040a0",
+    "size_bytes": 236637,
+    "mtime": {
+      "$date": "2026-11-30T03:22:39.367Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:26.425Z"
+    }
+  },
+  "orden_kids": 9,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6b0d0057eaaae9906eaf09b5"
+  },
+  "nombreCurso": "Gobernanza de IA para Ciberseguridad",
+  "descripcionCorta": "Marco práctico para liderar IA segura y proteger datos críticos",
+  "edad_dirigida": "30 a 55 años",
+  "nivel": "Avanzado",
+  "duracion": "12 semanas (18 horas)",
+  "modalidad": [
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Toma de decisiones informada",
+      "desc": "Los directivos podrán evaluar iniciativas de IA con confianza",
+      "icon": "🧭"
+    },
+    {
+      "title": "Reducción de riesgos",
+      "desc": "Protege datos sensibles y evita brechas de seguridad",
+      "icon": "🔐"
+    },
+    {
+      "title": "Liderazgo en innovación",
+      "desc": "Fomenta una cultura de IA segura y competitiva",
+      "icon": "🚀"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Contexto y superficie de riesgo",
+      "lecciones": 2,
+      "temas": [
+        "IA generativa en empresas",
+        "Automatización y riesgos emergentes"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Riesgos clave para TI y Ciberseguridad",
+      "lecciones": 3,
+      "temas": [
+        "Fugas de datos internas",
+        "Proveedores de IA externos",
+        "Amenazas técnicas a sistemas críticos"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Framework práctico de gobernanza",
+      "lecciones": 4,
+      "temas": [
+        "Inventario y clasificación de IA",
+        "Políticas y límites de uso",
+        "Controles para datos y terceros",
+        "Monitoreo y capacitación"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Patrones seguros y buenas prácticas",
+      "lecciones": 2,
+      "temas": [
+        "Diseño seguro de automatizaciones",
+        "Evaluación de iniciativas de IA"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Implementación y roadmap",
+      "lecciones": 1,
+      "temas": [
+        "Roadmap de 90 días",
+        "Presentación de proyecto final"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "company",
+    "adults"
+  ],
+  "audiencia_principal": "company",
+  "id": "taller-gobernanza-ia-ciberseguridad",
+  "slug": "taller-gobernanza-ia-ciberseguridad",
+  "idCurso": "TALLERGOBERNANZAIACIBERSEGURIDAD",
+  "imgKey": "gobernanza_ciberseguridad.jpg",
+  "imagen_key": "gobernanza_ciberseguridad.jpg",
+  "precio_desde": 2000,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E3A8A",
+  "emoji": "🛡️",
+  "is_express": false,
+  "techs": [
+    "IA",
+    "Ciberseguridad",
+    "Gobernanza",
+    "Automatización",
+    "Gestión de riesgos"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:27.159Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:27.159Z"
+  },
+  "_meta": {
+    "file_name": "taller-gobernanza-ia-ciberseguridad.pdf",
+    "hash": "f42cffc57aba4019df35b01910ba1021",
+    "size_bytes": 268791,
+    "mtime": {
+      "$date": "2026-11-30T03:35:05.971Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:27.159Z"
+    }
+  },
+  "orden_adults": 4,
+  "orden_company": 5,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6b0d0058eaaae9906eaf09b7"
+  },
+  "nombreCurso": "Taller de Stop Motion y Creatividad",
+  "descripcionCorta": "Crea, anima y estrena tu propio cortometraje en 12 sesiones divertidas",
+  "edad_dirigida": "6 a 12 años",
+  "nivel": "Básico",
+  "duracion": "12 lecciones (24h)",
+  "modalidad": [
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Creatividad",
+      "desc": "Desarrolla la imaginación y generación de ideas",
+      "icon": "💡"
+    },
+    {
+      "title": "Trabajo en equipo",
+      "desc": "Fomenta la colaboración y comunicación",
+      "icon": "🤝"
+    },
+    {
+      "title": "Resiliencia",
+      "desc": "Aprende a iterar y superar errores",
+      "icon": "🔄"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Analiza y mejora sus proyectos continuamente",
+      "icon": "🧠"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Detectives del movimiento",
+      "lecciones": 3,
+      "temas": [
+        "Observación",
+        "Ideación",
+        "Prototipo rápido"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Fábrica de personajes y mundos",
+      "lecciones": 3,
+      "temas": [
+        "Modelado",
+        "Escenografía",
+        "Timing"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Día de rodaje",
+      "lecciones": 3,
+      "temas": [
+        "Filmación",
+        "Efectos especiales",
+        "Iteración"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Sonido y estreno",
+      "lecciones": 3,
+      "temas": [
+        "Foley",
+        "Montaje",
+        "Estreno"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "kids"
+  ],
+  "audiencia_principal": "kids",
+  "id": "taller-stop-motion",
+  "slug": "taller-stop-motion",
+  "idCurso": "TALLERSTOPMOTION",
+  "imgKey": "taller-stop-motion.jpg",
+  "imagen_key": "taller-stop-motion.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#FF6F61",
+  "emoji": "🎬",
+  "is_express": false,
+  "techs": [
+    "Stop Motion",
+    "Animación",
+    "Design Thinking",
+    "Edición Video",
+    "Sonido"
+  ],
+  "createdAt": {
+    "$date": "2026-11-30T04:49:27.938Z"
+  },
+  "updatedAt": {
+    "$date": "2026-11-30T04:49:27.938Z"
+  },
+  "_meta": {
+    "file_name": "taller-stop-motion.pdf",
+    "hash": "e30034d28defa399cec360def49ccbbf",
+    "size_bytes": 203232,
+    "mtime": {
+      "$date": "2026-11-30T03:51:09.690Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-11-30T04:49:27.938Z"
+    }
+  },
+  "orden_kids": 12
+},
+{
+  "_id": {
+    "$oid": "6b135a114b1dc9e6969f811a"
+  },
+  "nombreCurso": "Conectados con Criterio – Ciberseguridad para Adolescentes",
+  "descripcionCorta": "Empodera a tu teen para proteger su identidad digital y navegar seguro",
+  "edad_dirigida": "14 a 18 años",
+  "nivel": "Intermedio",
+  "duracion": "4 módulos (4 horas)",
+  "modalidad": [
+    "Presencial",
+    "Online",
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Tu hijo aprenderá a evaluar información online antes de actuar",
+      "icon": "🧠"
+    },
+    {
+      "title": "Autonomía digital",
+      "desc": "Desarrollará confianza para gestionar su privacidad sin depender",
+      "icon": "🔐"
+    },
+    {
+      "title": "Responsabilidad social",
+      "desc": "Fomentará conductas respetuosas y seguras en la comunidad digital",
+      "icon": "🤝"
+    },
+    {
+      "title": "Comunicación asertiva",
+      "desc": "Mejorará su capacidad de expresar límites en entornos virtuales",
+      "icon": "💬"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Identidad y Huella Digital",
+      "lecciones": 1,
+      "temas": [
+        "Privacidad",
+        "Reputación",
+        "Datos expuestos",
+        "Permisos"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Phishing e Ingeniería Social",
+      "lecciones": 1,
+      "temas": [
+        "Phishing",
+        "Spear phishing",
+        "Smishing",
+        "Ingeniería social"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Dispositivos, Apps y Cuentas",
+      "lecciones": 1,
+      "temas": [
+        "Gestión de contraseñas",
+        "MFA",
+        "Configuración de privacidad",
+        "Auditoría de apps"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Relaciones en Línea y Respuesta",
+      "lecciones": 1,
+      "temas": [
+        "Ciberacoso",
+        "Reportar incidentes",
+        "Comunicación segura",
+        "Plan de respuesta"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "id": "Ciber Seguridad Adolescentes",
+  "slug": "Ciber Seguridad Adolescentes",
+  "idCurso": "CIBERSEGURIDADADOLESCENTES",
+  "imgKey": "gobernanza-de-ia-y-transformacion-digital.jpg",
+  "imagen_key": "gobernanza-de-ia-y-transformacion-digital.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E90FF",
+  "emoji": "🛡️",
+  "is_express": false,
+  "techs": [
+    "Ciberseguridad",
+    "Privacidad Digital",
+    "Phishing",
+    "Identidad Digital",
+    "Seguridad en Redes"
+  ],
+  "createdAt": {
+    "$date": "2026-12-05T00:25:53.769Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-05T00:25:53.769Z"
+  },
+  "_meta": {
+    "file_name": "Ciber Seguridad Adolescentes.pdf",
+    "hash": "3aa5bc122eb8986844813dc0e90e0532",
+    "size_bytes": 230478,
+    "mtime": {
+      "$date": "2026-12-05T00:17:44.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-05T00:25:53.769Z"
+    }
+  },
+  "orden_teens": 22
+},
+{
+  "_id": {
+    "$oid": "6b135a124b1dc9e6969f811c"
+  },
+  "nombreCurso": "Familias Digitalmente Protegidas",
+  "descripcionCorta": "Protege a tu familia del fraude digital con confianza y herramientas prácticas",
+  "edad_dirigida": "18 a 65 años",
+  "nivel": "Básico",
+  "duracion": "2 horas (120 minutos)",
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Confianza digital",
+      "desc": "Los padres ganan seguridad al manejar riesgos online",
+      "icon": "🔐"
+    },
+    {
+      "title": "Comunicación familiar",
+      "desc": "Mejora el diálogo con hijos sobre seguridad",
+      "icon": "🗣️"
+    },
+    {
+      "title": "Toma de decisiones",
+      "desc": "Capacidad de actuar rápido ante incidentes",
+      "icon": "⚡"
+    },
+    {
+      "title": "Gestión del estrés",
+      "desc": "Reduce la ansiedad frente a fraudes",
+      "icon": "😌"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Panorama de Riesgos",
+      "lecciones": 1,
+      "temas": [
+        "Tipos de amenazas",
+        "Impacto familiar"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Detectar Engaños",
+      "lecciones": 1,
+      "temas": [
+        "Phishing",
+        "Smishing",
+        "Vishing"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Proteger Cuentas y Dispositivos",
+      "lecciones": 1,
+      "temas": [
+        "Contraseñas seguras",
+        "MFA",
+        "Privacidad"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Acompañamiento a Menores",
+      "lecciones": 1,
+      "temas": [
+        "Acuerdos familiares",
+        "Educación digital"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Respuesta a Incidentes",
+      "lecciones": 1,
+      "temas": [
+        "Protocolo de acción",
+        "Comunicación"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Compromisos y Cierre",
+      "lecciones": 1,
+      "temas": [
+        "Plan de seguimiento",
+        "Compromisos familiares"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "adults",
+    "teens"
+  ],
+  "audiencia_principal": "adults",
+  "id": "Ciber Seguridad Adultos",
+  "slug": "Ciber Seguridad Adultos",
+  "idCurso": "CIBERSEGURIDADADULTOS",
+  "imgKey": "gobernanza-de-ia-y-transformacion-digital.jpg",
+  "imagen_key": "gobernanza-de-ia-y-transformacion-digital.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#2E86C1",
+  "emoji": "🛡️",
+  "is_express": false,
+  "techs": [
+    "Ciberseguridad",
+    "Phishing",
+    "Privacidad",
+    "Gestión de contraseñas",
+    "Respuesta a incidentes"
+  ],
+  "createdAt": {
+    "$date": "2026-12-05T00:25:54.283Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-05T00:25:54.283Z"
+  },
+  "_meta": {
+    "file_name": "Ciber Seguridad Adultos.pdf",
+    "hash": "9abb3523ff1f097099a6a2597bdeb2a7",
+    "size_bytes": 247268,
+    "mtime": {
+      "$date": "2026-12-05T00:17:08.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-05T00:25:54.283Z"
+    }
+  },
+  "orden_adults": 12,
+  "orden_teens": 23
+},
+{
+  "_id": {
+    "$oid": "6b135a134b1dc9e6969f811e"
+  },
+  "nombreCurso": "Ciberseguridad en Acción",
+  "descripcionCorta": "Transforma a tu equipo en la primera línea de defensa digital",
+  "edad_dirigida": "18+ años",
+  "nivel": "Básico",
+  "duracion": "3 horas (180 minutos)",
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Conciencia de Riesgo",
+      "desc": "Reduce errores humanos y protege la reputación de la empresa",
+      "icon": "🔐"
+    },
+    {
+      "title": "Comunicación Efectiva",
+      "desc": "Fomenta reporte rápido y coordinación ante incidentes",
+      "icon": "📣"
+    },
+    {
+      "title": "Responsabilidad Personal",
+      "desc": "Empodera a cada colaborador como guardián de datos",
+      "icon": "🛡️"
+    },
+    {
+      "title": "Pensamiento Crítico",
+      "desc": "Mejora la detección de engaños y la toma de decisiones seguras",
+      "icon": "🧠"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Riesgo y Responsabilidad",
+      "lecciones": 1,
+      "temas": [
+        "Conceptos de riesgo",
+        "Responsabilidad individual"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Phishing y Fraude Dirigido",
+      "lecciones": 1,
+      "temas": [
+        "Identificación de phishing",
+        "Técnicas de fraude"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Ingeniería Social y Seguridad Física",
+      "lecciones": 1,
+      "temas": [
+        "Ingeniería social",
+        "Seguridad física"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Malware y Ransomware",
+      "lecciones": 1,
+      "temas": [
+        "Tipos de malware",
+        "Prevención de ransomware"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Controles Cotidianos",
+      "lecciones": 1,
+      "temas": [
+        "Gestión de contraseñas",
+        "Uso de VPN y backups"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Reporte y Respuesta",
+      "lecciones": 1,
+      "temas": [
+        "Procedimientos de reporte",
+        "Respuesta a incidentes"
+      ]
+    },
+    {
+      "id": "m7",
+      "titulo": "Módulo 7: Evaluación y Cierre",
+      "lecciones": 1,
+      "temas": [
+        "Evaluación de conocimientos",
+        "Plan de mejora"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "adults",
+    "company"
+  ],
+  "audiencia_principal": "company",
+  "id": "Ciber Seguridad Empresas",
+  "slug": "Ciber Seguridad Empresas",
+  "idCurso": "CIBERSEGURIDADEMPRESAS",
+  "imgKey": "gobernanza_ciberseguridad.jpg",
+  "imagen_key": "gobernanza_ciberseguridad.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#1E90FF",
+  "emoji": "🛡️",
+  "is_express": false,
+  "techs": [
+    "Ciberseguridad",
+    "Phishing",
+    "Ingeniería Social",
+    "Malware",
+    "Respuesta a Incidentes"
+  ],
+  "createdAt": {
+    "$date": "2026-12-05T00:25:54.864Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-05T00:25:54.864Z"
+  },
+  "_meta": {
+    "file_name": "Ciber Seguridad Empresas.pdf",
+    "hash": "e0b47c21b3d448b98c0c2dc750e25b0c",
+    "size_bytes": 275070,
+    "mtime": {
+      "$date": "2026-12-05T00:16:26.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-05T00:25:54.864Z"
+    }
+  },
+  "orden_adults": 13,
+  "orden_company": 9
+},
+{
+  "_id": {
+    "$oid": "6b135a134b1dc9e6969f8120"
+  },
+  "nombreCurso": "Pequeños Guardianes Digitales",
+  "descripcionCorta": "Aprende a navegar internet seguro y conviértete en Guardián Digital",
+  "edad_dirigida": "5 a 13 años",
+  "nivel": "Básico",
+  "duracion": "4 módulos (3 horas)",
+  "modalidad": [
+    "Presencial",
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Ayuda a tu hijo a evaluar información y tomar decisiones seguras",
+      "icon": "🧠"
+    },
+    {
+      "title": "Comunicación",
+      "desc": "Fomenta que pida ayuda a adultos sin miedo",
+      "icon": "🤝"
+    },
+    {
+      "title": "Responsabilidad digital",
+      "desc": "Desarrolla hábitos seguros que perdurarán toda la vida",
+      "icon": "🔐"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Mi Mundo Digital",
+      "lecciones": 1,
+      "temas": [
+        "Internet vs. mundo físico",
+        "Información privada"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Engaños en Línea",
+      "lecciones": 1,
+      "temas": [
+        "Mensajes-trampa",
+        "Premios falsos"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Juegos, Descargas y Desconocidos",
+      "lecciones": 1,
+      "temas": [
+        "Descargas seguras",
+        "Programas dañinos"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Mi Escudo Digital",
+      "lecciones": 1,
+      "temas": [
+        "Regla de oro",
+        "Semáforo digital",
+        "Acciones ante incidentes"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "kids",
+    "adults"
+  ],
+  "audiencia_principal": "kids",
+  "id": "Ciber Seguridad Ninos",
+  "slug": "Ciber Seguridad Ninos",
+  "idCurso": "CIBERSEGURIDADNINOS",
+  "imgKey": "ciber-seguridad-ninos.jpg",
+  "imagen_key": "ciber-seguridad-ninos.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#4A90E2",
+  "emoji": "🛡️",
+  "is_express": false,
+  "techs": [
+    "Ciberseguridad",
+    "Seguridad Digital",
+    "Pensamiento Crítico",
+    "Protección de Datos",
+    "Hábitos Saludables"
+  ],
+  "createdAt": {
+    "$date": "2026-12-05T00:25:55.507Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-05T00:25:55.507Z"
+  },
+  "_meta": {
+    "file_name": "Ciber Seguridad Ninos.pdf",
+    "hash": "34b5245ab8dbd7430963d4c814e7b268",
+    "size_bytes": 229791,
+    "mtime": {
+      "$date": "2026-12-05T00:18:21.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-05T00:25:55.507Z"
+    }
+  },
+  "orden_kids": 13,
+  "orden_adults": 14
+},
+{
+  "_id": {
+    "$oid": "6b14ce4f1ea5abe5664d68e9"
+  },
+  "nombreCurso": "GōkuLab ReStart — Ruta Prepa Abierta SEP",
+  "descripcionCorta": "Acompaña a tu hijo a retomar la prepa con hábitos y proyecto futuro",
+  "edad_dirigida": "15 a 17 años",
+  "nivel": "Intermedio",
+  "duracion": "12 semanas (24 sesiones)",
+  "modalidad": [
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Autonomía",
+      "desc": "Tu hijo aprenderá a organizar su tiempo y estudiar sin supervisión constante",
+      "icon": "🗓️"
+    },
+    {
+      "title": "Confianza",
+      "desc": "Recuperará la seguridad en sus capacidades académicas",
+      "icon": "💪"
+    },
+    {
+      "title": "Orientación profesional",
+      "desc": "Desarrollará un proyecto de futuro alineado a sus intereses",
+      "icon": "🚀"
+    },
+    {
+      "title": "Comunicación familiar",
+      "desc": "Mejorará la interacción y el seguimiento con la familia",
+      "icon": "👪"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Reconexión y Diagnóstico",
+      "lecciones": 4,
+      "temas": [
+        "Historia educativa",
+        "Inteligencias múltiples",
+        "Liderazgo",
+        "Mapa de riesgos"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Hábitos y Autonomía",
+      "lecciones": 4,
+      "temas": [
+        "Organización del tiempo",
+        "Metas semanales",
+        "Técnicas de estudio",
+        "Herramientas digitales"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Aprender a Aprender",
+      "lecciones": 4,
+      "temas": [
+        "Comprensión lectora",
+        "Razonamiento matemático",
+        "Toma de apuntes",
+        "Aprendizaje basado en problemas"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Tecnología, IA y Creación",
+      "lecciones": 4,
+      "temas": [
+        "Uso responsable de IA",
+        "Herramientas de creación digital",
+        "Mini proyecto digital"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Proyecto de Futuro y Emprendimiento",
+      "lecciones": 4,
+      "temas": [
+        "Diseño de proyecto personal",
+        "Emprendimiento",
+        "Conexión con intereses"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Ruta Educativa y Continuidad",
+      "lecciones": 4,
+      "temas": [
+        "Plan de 90/180 días",
+        "Portafolio de evidencias",
+        "Orientación a trámites SEP"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens",
+    "adults"
+  ],
+  "audiencia_principal": "teens",
+  "id": "gokuLab-restart-adultos",
+  "slug": "gokuLab-restart-adultos",
+  "idCurso": "GOKULABRESTARTADULTOS",
+  "imgKey": "gokuLab-restart-adultos.jpg",
+  "imagen_key": "gokuLab-restart-adultos.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#4A90E2",
+  "emoji": "🎓",
+  "is_express": false,
+  "techs": [
+    "IA Responsable",
+    "Herramientas Digitales",
+    "Organización",
+    "Pensamiento Crítico",
+    "Emprendimiento"
+  ],
+  "createdAt": {
+    "$date": "2026-12-06T02:54:07.677Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-06T02:54:07.677Z"
+  },
+  "_meta": {
+    "file_name": "gokuLab-restart-adultos.pdf",
+    "hash": "1a9c13c34470935e0d0f0969991da9f5",
+    "size_bytes": 320356,
+    "mtime": {
+      "$date": "2026-12-06T02:51:30.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-06T02:54:07.677Z"
+    }
+  },
+  "orden_teens": 24,
+  "orden_adults": 15
+},
+{
+  "_id": {
+    "$oid": "6b14ce501ea5abe5664d68eb"
+  },
+  "nombreCurso": "Gōkulab ReStart",
+  "descripcionCorta": "Reincorpora a tu hijo a la secundaria con coaching y habilidades digitales",
+  "edad_dirigida": "13 a 18 años",
+  "nivel": "Intermedio",
+  "duracion": "12 semanas (90 días)",
+  "modalidad": [
+    "Híbrido"
+  ],
+  "valueProps": [
+    {
+      "title": "Autonomía",
+      "desc": "El estudiante aprende a organizar su estudio sin depender de terceros",
+      "icon": "🗂️"
+    },
+    {
+      "title": "Resiliencia",
+      "desc": "Fortalece la capacidad de superar obstáculos y retomar el camino educativo",
+      "icon": "💪"
+    },
+    {
+      "title": "Planificación",
+      "desc": "Desarrolla habilidades para fijar metas y seguir un plan de acción",
+      "icon": "📅"
+    },
+    {
+      "title": "Emprendimiento",
+      "desc": "Inspira proyectos de futuro alineados a intereses personales",
+      "icon": "🚀"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Reconexión y Diagnóstico",
+      "lecciones": 4,
+      "temas": [
+        "Diagnóstico integral",
+        "Identificación de brechas"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Hábitos y Autonomía",
+      "lecciones": 4,
+      "temas": [
+        "Rutinas de estudio",
+        "Gestión del tiempo"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Aprender a Aprender",
+      "lecciones": 4,
+      "temas": [
+        "Metacognición",
+        "Estrategias de aprendizaje"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Tecnología, IA y Creación",
+      "lecciones": 4,
+      "temas": [
+        "Herramientas digitales",
+        "Introducción a IA",
+        "Creación de contenidos"
+      ]
+    },
+    {
+      "id": "m5",
+      "titulo": "Módulo 5: Proyecto de Futuro y Emprendimiento",
+      "lecciones": 4,
+      "temas": [
+        "Diseño de proyecto",
+        "Modelo de negocio básico"
+      ]
+    },
+    {
+      "id": "m6",
+      "titulo": "Módulo 6: Ruta Educativa y Continuidad",
+      "lecciones": 4,
+      "temas": [
+        "Plan de continuidad INEA",
+        "Seguimiento post‑piloto"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens",
+    "adults"
+  ],
+  "audiencia_principal": "teens",
+  "id": "gokulab-restart",
+  "slug": "gokulab-restart",
+  "idCurso": "GOKULABRESTART",
+  "imgKey": "gokuLab-restart-adultos.jpg",
+  "imagen_key": "gokuLab-restart-adultos.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#4A90E2",
+  "emoji": "🎓",
+  "is_express": false,
+  "techs": [
+    "Competencias Digitales",
+    "IA",
+    "Coaching",
+    "Gestión de Proyectos",
+    "Hábitos de Estudio"
+  ],
+  "createdAt": {
+    "$date": "2026-12-06T02:54:08.272Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-06T02:54:08.272Z"
+  },
+  "_meta": {
+    "file_name": "gokulab-restart.pdf",
+    "hash": "a1e24b39db935837c2a75cea75cae157",
+    "size_bytes": 356619,
+    "mtime": {
+      "$date": "2026-12-06T02:35:00.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-06T02:54:08.272Z"
+    }
+  },
+  "orden_teens": 25,
+  "orden_adults": 16,
+  "imgVersion": 2
+},
+{
+  "_id": {
+    "$oid": "6b14ce511ea5abe5664d68ed"
+  },
+  "nombreCurso": "MathXcelerator Teen",
+  "descripcionCorta": "Domina las matemáticas y construye tu futuro en 12 meses",
+  "edad_dirigida": "14 a 17 años",
+  "nivel": "Avanzado",
+  "duracion": "12 meses (1 año)",
+  "modalidad": [
+    "Online"
+  ],
+  "valueProps": [
+    {
+      "title": "Confianza",
+      "desc": "Recupera la confianza en sus habilidades matemáticas",
+      "icon": "💪"
+    },
+    {
+      "title": "Pensamiento crítico",
+      "desc": "Desarrolla capacidad de análisis y resolución de problemas",
+      "icon": "🧠"
+    },
+    {
+      "title": "Preparación universitaria",
+      "desc": "Asegura una base sólida para estudios superiores",
+      "icon": "🎓"
+    },
+    {
+      "title": "Gestión financiera",
+      "desc": "Aplica conceptos matemáticos a finanzas personales",
+      "icon": "💰"
+    }
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "titulo": "Módulo 1: Reconstrucción Matemática",
+      "lecciones": 12,
+      "temas": [
+        "Fundamentos numéricos",
+        "Operaciones básicas",
+        "Razonamiento lógico"
+      ]
+    },
+    {
+      "id": "m2",
+      "titulo": "Módulo 2: Dominio Algebraico",
+      "lecciones": 12,
+      "temas": [
+        "Álgebra lineal",
+        "Ecuaciones",
+        "Funciones"
+      ]
+    },
+    {
+      "id": "m3",
+      "titulo": "Módulo 3: Matemáticas para la Vida Real",
+      "lecciones": 12,
+      "temas": [
+        "Finanzas personales",
+        "Estadística y probabilidad",
+        "Aplicaciones cotidianas"
+      ]
+    },
+    {
+      "id": "m4",
+      "titulo": "Módulo 4: Preparación Universitaria",
+      "lecciones": 12,
+      "temas": [
+        "Cálculo",
+        "Modelado matemático",
+        "Resolución de problemas complejos"
+      ]
+    }
+  ],
+  "targetAudience": [
+    "teens"
+  ],
+  "audiencia_principal": "teens",
+  "id": "regularizacion-matematicas-adolecentes",
+  "slug": "regularizacion-matematicas-adolecentes",
+  "idCurso": "REGULARIZACIONMATEMATICASADOLECENTES",
+  "imgKey": "regularizacion-matematicas-adolecentes.jpg",
+  "imagen_key": "regularizacion-matematicas-adolecentes.jpg",
+  "precio_desde": 1600,
+  "publicable": true,
+  "videoUrl": "",
+  "color": "#4A90E2",
+  "emoji": "📐",
+  "is_express": false,
+  "techs": [
+    "Inteligencia Artificial",
+    "Gamificación",
+    "Neuroeducación",
+    "Método Singapur",
+    "Finanzas"
+  ],
+  "createdAt": {
+    "$date": "2026-12-06T02:54:09.114Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-06T02:54:09.114Z"
+  },
+  "_meta": {
+    "file_name": "regularizacion-matematicas-adolecentes.pdf",
+    "hash": "ddd9b430d65adfcb71addf508ebeab3d",
+    "size_bytes": 547932,
+    "mtime": {
+      "$date": "2026-12-06T01:25:44.000Z"
+    },
+    "prompt_version": "v2-audiencias",
+    "model": "openai/gpt-oss-120b",
+    "migrated_at": {
+      "$date": "2026-12-06T02:54:09.114Z"
+    }
+  },
+  "orden_teens": 26,
+  "imgVersion": 1
+}]
