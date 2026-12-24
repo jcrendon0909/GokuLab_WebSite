@@ -7,7 +7,7 @@ const WHATSAPP = "https://wa.me/5612668168?text=Hola%2C%20quiero%20informaci%C3%
 
 const services = [
   { icon: BookOpen, title: "Ayudantías y apoyo con tareas", text: "Acompañamiento para comprender los temas, organizar el trabajo escolar y avanzar con mayor autonomía." },
-  { icon: Calculator, title: "Regularización académica", text: "Refuerzo de conocimientos y atención a temas que necesitan una explicación adicional. Consulta disponibilidad por materia y nivel." },
+  { icon: Calculator, title: "Regularización en matemáticas", text: "Refuerzo paso a paso para primaria, secundaria y preparatoria, con ejercicios y problemas adecuados al grado escolar." },
   { icon: Brain, title: "Hábitos y estrategias de aprendizaje", text: "Herramientas para fortalecer la comprensión, el razonamiento, la organización y la confianza al aprender." },
 ];
 
@@ -41,6 +41,19 @@ export function ApoyoAcademico() {
                 <p className="leading-relaxed text-white/60">{item.text}</p>
               </AnimatedSection>;
             })}
+          </div>
+        </section>
+        <section className="px-4 py-14">
+          <div className="mx-auto max-w-6xl rounded-3xl border border-[#00C9FF]/20 bg-[#00C9FF]/[0.04] p-7 md:p-10">
+            <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <span className="text-xs font-extrabold tracking-[.18em] text-[#7DE4FF]">PROGRAMA DISPONIBLE EN EL CATÁLOGO</span>
+                <h2 className="mb-3 mt-2 text-3xl font-black">Regularización en matemáticas</h2>
+                <p className="mb-4 max-w-3xl leading-relaxed text-white/60">Para estudiantes de 6 años en adelante, con contenidos ajustados a primaria, secundaria o preparatoria. Se trabajan operaciones, fracciones, álgebra, geometría, funciones y otros temas según el nivel.</p>
+                <div className="flex flex-wrap gap-3 text-sm text-white/65"><span className="rounded-full border border-white/10 px-3 py-2">Sesión semanal de 90 minutos</span><span className="rounded-full border border-white/10 px-3 py-2">Grupos reducidos</span><span className="rounded-full border border-white/10 px-3 py-2">Guía personalizada</span></div>
+              </div>
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-extrabold text-[#050A14]">Consultar grupo y nivel <ArrowRight size={18}/></a>
+            </div>
           </div>
         </section>
         <section className="px-4 py-16">
