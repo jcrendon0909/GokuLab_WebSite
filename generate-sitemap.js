@@ -23,7 +23,7 @@ async function generateSEOAssets() {
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
     
-    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/contacto', '/test', '/eventos', '/becas'];
+    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
     staticRoutes.forEach(route => {
       xml += `  <url>\n    <loc>${BASE_URL}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
     });
@@ -33,6 +33,50 @@ async function generateSEOAssets() {
     
     if (!fs.existsSync(baseHtmlPath)) throw new Error("No se encontró dist/index.html.");
     const baseHtml = fs.readFileSync(baseHtmlPath, 'utf-8');
+
+    // HTML estático de las nuevas páginas comerciales: los metadatos deben estar
+    // presentes desde la respuesta inicial, no depender exclusivamente de React.
+    const landingPages = [
+      {
+        path: 'membresias',
+        title: 'Membresías y suscripciones de aprendizaje continuo | GōkuLab',
+        description: 'Conoce las opciones de membresía GōkuLab para desarrollar creatividad, pensamiento y capacidades tecnológicas a través de rutas de aprendizaje.'
+      },
+      {
+        path: 'restart',
+        title: 'ReStart | Retoma tus estudios y construye tu siguiente etapa | GōkuLab',
+        description: '¿Interrumpiste tus estudios? GōkuLab ReStart es una ruta de orientación y acompañamiento para adolescentes y adultos que quieren volver a avanzar en su trayectoria educativa.'
+      },
+      {
+        path: 'apoyo-academico',
+        title: 'Ayudantías, apoyo con tareas y regularización académica | GōkuLab',
+        description: 'Apoyo académico para estudiantes: ayudantías, asistencia para tareas y regularización. Consulta opciones por materia, nivel y disponibilidad en GōkuLab.'
+      }
+    ];
+
+    landingPages.forEach(page => {
+      let pageHtml = baseHtml;
+      const safeTitle = page.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const safeDescription = page.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const canonicalUrl = `${BASE_URL}/${page.path}`;
+
+      pageHtml = pageHtml.replace(/<title>.*?<\\/title>/, `<title>${safeTitle}</title>`);
+      pageHtml = pageHtml.replace(/<meta name="description" content=".*?" \\/>/, `<meta name="description" content="${safeDescription}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:title" content=".*?" \\/>/, `<meta property="og:title" content="${safeTitle}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:description" content=".*?" \\/>/, `<meta property="og:description" content="${safeDescription}" />`);
+      pageHtml = pageHtml.replace(/<meta property="og:url" content=".*?" \\/>/, `<meta property="og:url" content="${canonicalUrl}" />`);
+      pageHtml = pageHtml.replace(/<meta name="twitter:title" content=".*?" \\/>/, `<meta name="twitter:title" content="${safeTitle}" />`);
+      pageHtml = pageHtml.replace(/<meta name="twitter:description" content=".*?" \\/>/, `<meta name="twitter:description" content="${safeDescription}" />`);
+      if (!pageHtml.includes('rel="canonical"')) {
+        pageHtml = pageHtml.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\\n</head>`);
+      } else {
+        pageHtml = pageHtml.replace(/<link rel="canonical" href=".*?" \\/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+      }
+
+      const pageDir = path.join(distDir, page.path);
+      fs.mkdirSync(pageDir, { recursive: true });
+      fs.writeFileSync(path.join(pageDir, 'index.html'), pageHtml);
+    });
 
     cursos.forEach(curso => {
       let segment = curso.audiencia_principal;
