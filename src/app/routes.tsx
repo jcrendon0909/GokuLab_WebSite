@@ -16,6 +16,9 @@ import { Contacto } from "./pages/Contacto";
 import { Auditoria } from "./pages/Auditoria";
 import { DebugCursos } from "./pages/DebugCursos";
 import { NotFound } from "./pages/NotFound";
+import { ReStart } from "./pages/ReStart";
+import { ApoyoAcademico } from "./pages/ApoyoAcademico";
+import { Membresias } from "./pages/Membresias";
 
 export const router = createBrowserRouter([
   {
@@ -50,6 +53,11 @@ export const router = createBrowserRouter([
       { path: "test", Component: TestPage },
       { path: "eventos", Component: Eventos },
       { path: "becas", Component: Becas },
+      { path: "restart", Component: ReStart },
+      { path: "apoyo-academico", Component: ApoyoAcademico },
+      { path: "membresias", Component: Membresias },
+      { path: "regularizacion", element: <Navigate to="/apoyo-academico" replace /> },
+      { path: "ayudantias", element: <Navigate to="/apoyo-academico" replace /> },
       { path: "contacto", Component: Contacto },
       { path: "auditoria", Component: Auditoria },
       { path: "debug-cursos", Component: DebugCursos },
