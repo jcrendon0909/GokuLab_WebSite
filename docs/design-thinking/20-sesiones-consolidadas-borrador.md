@@ -26,7 +26,7 @@
 **Subtítulo:** Un laboratorio práctico donde los niños observan su entorno, imaginan soluciones, construyen inventos y aprenden a mejorarlos ayudando a otras personas.  
 **Descripción web propuesta:** Mini Innovators convierte el aprendizaje en una aventura de creación. A través de juegos, observación, entrevistas sencillas, retos en equipo y construcción con materiales accesibles, los participantes recorren las cinco fases de Design Thinking. Cada niño aprende a reconocer problemas cotidianos, expresar lo que otra persona necesita, proponer ideas, construir un prototipo y escuchar comentarios para mejorarlo. El proceso culmina con una Feria de Inventos en la que comparte lo que creó y a quién busca ayudar.  
 **Duración:** 20 sesiones de 90 minutos; 30 horas.  
-**Público:** niños. El rango exacto requiere confirmación (ver pendientes).
+**Público confirmado:** niños de 6 a 11 años.
 
 ### Recorrido de 20 sesiones
 
@@ -194,9 +194,9 @@
 
 ## Pendientes de validación humana antes de publicar
 
-1. **Mini Innovators — edad:** el bloque de datos generales indica 6–11 años; el perfil de ingreso y la tabla comparativa indican 7–11. Este documento no elige una cifra. Confirmar rango comercial definitivo.
+1. **Mini Innovators — edad:** decisión confirmada por GōkuLab: el rango comercial definitivo será de **6 a 11 años**. El perfil de ingreso y la tabla comparativa del documento original deberán alinearse editorialmente con este rango.
 2. **Mini Innovators — estructura antigua:** el mismo archivo contiene una tabla de versiones 10/6/4 sesiones y otra tabla de módulos que corresponde a 12/16/20. La decisión aprobada de 20 sesiones sustituye la presentación por versiones, pero la contradicción debe quedar documentada en la fuente original hasta su corrección editorial.
-3. **Rediseña tu Camino — duración comercial:** 20 sesiones × 2.5 horas = 50 horas. Confirmar que GōkuLab desea ofrecer este alcance extendido, en vez de reinterpretar las 20 sesiones como bloques más cortos. Este borrador aplica literalmente la duración por sesión del syllabus.
+3. **Rediseña tu Camino — duración comercial:** decisión confirmada por GōkuLab: se aprueba el alcance de **20 sesiones × 2.5 horas = 50 horas**.
 4. **Innovation Sprint — alcance de Transformación:** el syllabus asocia la versión de 20 sesiones con varios retos, formación de facilitadores internos y coaching de implementación, pero no define cuántas sesiones corresponden a cada componente. Acordar alcance y entregables con cada empresa.
 5. **Teen Innovators Lab — entregables de cierre:** el documento menciona pitch, video demo, póster y Demo Day. La disponibilidad de jurado externo/mentores invitados depende de la operación y no debe prometerse como recurso confirmado sin validación.
 
