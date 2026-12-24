@@ -596,7 +596,7 @@ def approved_design_thinking_rule(path: Path) -> Optional[Dict[str, Any]]:
 def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
     approved_rule = approved_design_thinking_rule(path)
     edad = as_text(
-        approved_rule.get("age_range") if approved_rule and approved_rule.get("age_range")
+        approved_rule.get("age_range") if approved_rule
         else ai.get("edad_dirigida")
     )
 
@@ -612,13 +612,14 @@ def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
                 audiencia = a
                 break
     # No inferir ni asignar una audiencia por defecto: requiere evidencia explícita.
-    target: List[str] = []
-    for t in as_str_list(ai.get("targetAudience")):
-        a = normalize_audiencia(t)
-        if a and a not in target:
-            target.append(a)
-    if audiencia and audiencia not in target:
-        target.insert(0, audiencia)
+    target: List[str] = [audiencia] if approved_rule and audiencia else []
+    if not approved_rule:
+        for t in as_str_list(ai.get("targetAudience")):
+            a = normalize_audiencia(t)
+            if a and a not in target:
+                target.append(a)
+        if audiencia and audiencia not in target:
+            target.insert(0, audiencia)
 
     # mapear 'modulos' (AI) -> 'modules' (Mongo)
     modulos = ai.get("modulos") if "modulos" in ai else ai.get("modules")
