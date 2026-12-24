@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+      GROQ_API_KEY_1: ${{ inputs.use_groq && secrets.GROQ_API_KEY_1 || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
