@@ -5,7 +5,7 @@ import { SocialMediaFeed } from "../components/SocialMediaFeed";
 import { SEO } from "../components/SEO";
 import { HOME_IMAGES, GALERIA_HOME_IMAGES } from "../../Data/images";
 import {
-  ArrowRight, MessageCircle, Sparkles, Play, Code2, Rocket, ShieldCheck, Globe
+  ArrowRight, MessageCircle, Sparkles, Play, Code2, Rocket, ShieldCheck, Globe, Compass, BookOpenCheck, GraduationCap
 } from "lucide-react";
 
 export function Home() {
