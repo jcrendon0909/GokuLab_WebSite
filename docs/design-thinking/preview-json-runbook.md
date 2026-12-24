@@ -1,32 +1,30 @@
 # Generación de fichas JSON de Design Thinking
 
 ## Objetivo
-Generar cuatro archivos JSON de previsualización a partir de los PDF originales, sin conexión ni escritura en MongoDB y sin publicar cambios en el sitio.
+Generar cuatro archivos JSON de previsualización a partir del documento de consolidación editorial de los syllabus originales. Este flujo no usa Groq ni MongoDB.
 
 ## Ejecución local
-Desde la raíz del repositorio, con dependencias instaladas:
+Desde la raíz del repositorio:
 
 ```bash
-python migrar_sylabus.py --folder sylabus_pdfs --preview-json artifacts/design-thinking
+python scripts/build_design_thinking_previews.py \
+  --source docs/design-thinking/20-sesiones-consolidadas-borrador.md \
+  --output artifacts/design-thinking
 ```
 
-El modo `--preview-json`:
-- Extrae los PDF y usa la caché local de IA si está disponible.
-- Si no hay caché, usa Groq únicamente cuando exista `GROQ_API_KEY_1` o `GROQ_API_KEY`.
-- Genera un JSON por archivo en el directorio indicado.
-- Nunca llama a `get_collections`, no crea índices, no consulta ni escribe en MongoDB.
-- No modifica los PDF ni los DOCX originales.
-- Rechaza syllabus demasiado largos; no los trunca.
-- Marca cada ficha como `pending_human_review`, mantiene `precio_desde: null` y `publicable: false`.
+El generador:
+- Lee los titulares, subtítulos, descripciones y aprendizajes del borrador consolidado.
+- Extrae las 20 sesiones y sus entregables de cada tabla.
+- Construye módulos agrupados por fase.
+- Aplica las duraciones y audiencias aprobadas.
+- Genera un JSON por programa.
+- No necesita claves API, no llama a servicios externos y no conecta a MongoDB.
 
 ## Ejecución desde GitHub
 1. Abrir la pestaña **Actions** del repositorio.
 2. Seleccionar **Generate Design Thinking course previews**.
-3. Pulsar **Run workflow** sobre la rama `audit/catalogo-39-cursos-y-reglas`.
-4. Dejar `use_groq` activado para generar contenido si no existe caché; desactivarlo para exigir caché existente.
-5. Al terminar, descargar el artifact `gokulab-design-thinking-course-previews`.
-
-El workflow usa los cuatro PDF ubicados directamente en `sylabus_pdfs/`. Necesita que el secreto de repositorio `GROQ_API_KEY_1` esté configurado si se activa `use_groq`. El secreto no se imprime ni se incorpora a los artifacts.
+3. Pulsar **Run workflow** sobre la rama `audit/catalogo-39-cursos-y-reglas` (cuando el workflow esté disponible en la rama por defecto o se active por su trigger de rama).
+4. Al terminar, descargar el artifact `gokulab-design-thinking-course-previews`.
 
 ## Archivos esperados
 - `design-thinking-peques.json`
@@ -35,9 +33,14 @@ El workflow usa los cuatro PDF ubicados directamente en `sylabus_pdfs/`. Necesit
 - `design-thinking-empresas.json`
 
 Cada archivo incluye:
-- `source`: archivo, hash, longitud del texto, versión del prompt y versión de reglas aprobadas.
-- `course`: contenido web, aprendizajes, público, duración, módulos, identidad e imagen por clave.
-- `review`: campos faltantes, decisión de precio pendiente, aprobación humana requerida y publicación desactivada.
+- `source`: documento editorial fuente y generador utilizado.
+- `course`: contenido web, aprendizajes, público, duración, módulos, herramientas y plan de 20 sesiones.
+- `review`: pendientes humanos y publicación desactivada.
 
-## Importante
-El JSON es una propuesta para revisión. No es todavía un registro del catálogo productivo ni autoriza cambios en MongoDB, API, frontend, chatbot, R2 o publicación.
+## Estado y límites
+Los JSON son borradores de revisión, no registros del catálogo productivo.
+- Precio: `null`.
+- Publicación: `false`.
+- El plan de sesiones se marca `editorial_draft_review_required`.
+- No se modifican syllabus PDF/DOCX, catálogo principal, MongoDB, API, frontend, chatbot ni R2.
+- La duración y audiencia siguen las decisiones humanas aprobadas; el contenido sesión por sesión requiere revisión editorial antes de publicarse.
