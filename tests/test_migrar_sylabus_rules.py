@@ -53,7 +53,7 @@ class ApprovedDesignThinkingRulesTests(unittest.TestCase):
         self.assertIsNone(approved_design_thinking_rule(path))
         fields = build_ai_fields(self.ai, path)
         self.assertEqual(fields["duracion"], "duración incorrecta de IA")
-        self.assertNotIn("normalizacion_aprobada", fields)
+        self.assertIsNone(fields["normalizacion_aprobada"])
 
     def test_rule_version_reprocesses_only_matching_design_thinking_file(self):
         existing = {
