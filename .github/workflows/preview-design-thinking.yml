@@ -1,13 +1,6 @@
 name: Generate Design Thinking course previews
 
 on:
-  push:
-    branches:
-      - audit/catalogo-39-cursos-y-reglas
-    paths:
-      - "docs/design-thinking/preview-run-trigger-v2.txt"
-      - "docs/design-thinking/preview-run-trigger-v3.txt"
-      - "docs/design-thinking/preview-run-trigger-v4.txt"
   workflow_dispatch:
 
 permissions:
