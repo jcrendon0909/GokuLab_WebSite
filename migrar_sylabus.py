@@ -109,7 +109,7 @@ def log_db(msg: str) -> None:   log(msg, C.BLUE, "🗄️ ")
 # --------------------------------------------------------------------------- #
 # Constantes
 # --------------------------------------------------------------------------- #
-PROMPT_VERSION = "v3-contenido-web-fiel"
+PROMPT_VERSION = "v4-reglas-design-thinking-aprobadas"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 DB_NAME = "chatbot_Goku_lab"
 COL_CURSOS = "cursos"
@@ -117,6 +117,43 @@ COL_CONOCIMIENTO = "conocimiento"
 
 PROMPT_CHAR_LIMIT = 12_000
 AUDIENCIAS_VALIDAS = ("kids", "teens", "adults", "company")
+
+# Reglas aprobadas por GōkuLab para esta familia concreta. Se aplican por
+# nombre exacto de archivo; nunca se generalizan a otros cursos.
+APPROVED_DESIGN_THINKING_RULES = {
+    "design-thinking-peques": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 90,
+        "total_hours": 30,
+        "age_range": "6 a 11 años",
+        "audience": "kids",
+    },
+    "design-thinking-adolecentes": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 90,
+        "total_hours": 30,
+        "age_range": "12 a 17 años",
+        "audience": "teens",
+    },
+    "design-thinking-adultos": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 150,
+        "total_hours": 50,
+        "age_range": "18 años en adelante",
+        "audience": "adults",
+    },
+    "design-thinking-empresas": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 180,
+        "total_hours": 60,
+        "age_range": None,
+        "audience": "company",
+    },
+}
 
 ORDEN_FIELD_BY_AUD = {
     "kids": "orden_kids",
@@ -550,10 +587,23 @@ def next_order(col: Collection, field: str) -> int:
 # --------------------------------------------------------------------------- #
 # Construcción de documentos
 # --------------------------------------------------------------------------- #
-def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
-    edad = as_text(ai.get("edad_dirigida"))
+def approved_design_thinking_rule(path: Path) -> Optional[Dict[str, Any]]:
+    """Devuelve solo una regla humana aprobada para los cuatro archivos exactos."""
+    rule = APPROVED_DESIGN_THINKING_RULES.get(path.stem.lower())
+    return dict(rule) if rule else None
 
-    audiencia = normalize_audiencia(ai.get("audiencia_principal"))
+
+def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
+    approved_rule = approved_design_thinking_rule(path)
+    edad = as_text(
+        approved_rule.get("age_range") if approved_rule and approved_rule.get("age_range")
+        else ai.get("edad_dirigida")
+    )
+
+    audiencia = (
+        approved_rule["audience"] if approved_rule
+        else normalize_audiencia(ai.get("audiencia_principal"))
+    )
     if not audiencia:
         target_hint = as_str_list(ai.get("targetAudience"))
         for t in target_hint:
@@ -590,7 +640,22 @@ def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
         "contenidoWeb": contenido_web_normalizado,
         "edad_dirigida": edad,
         "nivel": as_text(ai.get("nivel")),
-        "duracion": as_text(ai.get("duracion")),
+        "duracion": (
+            f'{approved_rule["session_count"]} sesiones de '
+            f'{approved_rule["session_minutes"]} minutos ({approved_rule["total_hours"]} horas)'
+            if approved_rule else as_text(ai.get("duracion"))
+        ),
+        "normalizacion_aprobada": ({
+            "rule_id": approved_rule["rule_id"],
+            "status": "human_approved",
+            "session_count": approved_rule["session_count"],
+            "session_minutes": approved_rule["session_minutes"],
+            "total_hours": approved_rule["total_hours"],
+            "age_range": approved_rule["age_range"],
+            "audience": approved_rule["audience"],
+            "source_file": path.name,
+            "source_content_preserved": True,
+        } if approved_rule else None),
         "modalidad": as_str_list(ai.get("modalidad")),
         "valueProps": normalize_value_props(ai.get("valueProps")),
         "modules": normalize_modules(modulos),
@@ -686,7 +751,10 @@ def upsert_curso(
     dry_run: bool,
 ) -> str:
     slug = path.stem  # filename es la fuente de verdad del slug
-    ai_fields = build_ai_fields(ai_data)
+    ai_fields = build_ai_fields(ai_data, path)
+    # La normalización aprobada se registra aparte; no altera el syllabus ni los módulos.
+    if ai_fields.get("normalizacion_aprobada") is None:
+        ai_fields.pop("normalizacion_aprobada", None)
     det_fields = build_deterministic_fields(slug)
     meta = build_meta(path, digest, model)
 
@@ -702,6 +770,9 @@ def upsert_curso(
             if key not in existing or existing.get(key) in (None, "", [], {})
         }
         update_set.update(build_missing_curated(existing, ai_data, ai_fields["targetAudience"], col))
+        # Registrar la regla aprobada solo si aún no existe; no sobrescribir curaduría previa.
+        if ai_fields.get("normalizacion_aprobada") and not existing.get("normalizacion_aprobada"):
+            update_set["normalizacion_aprobada"] = ai_fields["normalizacion_aprobada"]
         update_set["_meta"] = meta
         update_set["updatedAt"] = utcnow()
 
@@ -855,6 +926,13 @@ def process_file(
             log_err(f"Groq falló para {path.name}: {exc}")
             stats["errores"] += 1
             return
+
+    approved_rule = approved_design_thinking_rule(path)
+    if approved_rule:
+        log_info(
+            f"Regla humana aplicada a propuesta: {approved_rule['session_count']} sesiones, "
+            f"{approved_rule['total_hours']} horas; audiencia {approved_rule['audience']}."
+        )
 
     try:
         r1 = upsert_curso(cursos, existing, match_by, ai_data, path, digest, cfg.groq_model, cfg.dry_run)
