@@ -222,3 +222,28 @@ No usar un semáforo único para mezclar aprobación académica y comercial: un 
 ## 12. Alcance de este documento
 
 Es una propuesta de modelo y contrato, basada en revisión estática de los repositorios. No es una migración aplicada. No modifica código, MongoDB, rutas, R2 ni producción. La implementación requiere pruebas unitarias/de integración y PR revisable independiente.
+
+
+## 13. Hallazgos adicionales confirmados en código (prioridad de implementación)
+
+| Prioridad | Archivo / consumidor | Hallazgo exacto | Corrección prevista |
+|---|---|---|---|
+| P0 | Backend `chatbot_v2.py`, `GET /api/cursos` | Consulta `find({})` sin filtro de publicación; cuando falta audiencia devuelve `["kids"]`; precio se serializa como texto si no es null. | Aplicar regla central de publicación y dejar audiencia/precio ausentes como pendientes. |
+| P0 | `src/Data/courseService.ts` | Si audiencia no existe o está vacía, usa tabla manual y luego `["kids"]`; `precio_desde` usa chequeo truthy, así que cero se interpreta como ausencia; si falta imagen deriva `imgKey` del slug. | Quitar fallbacks semánticos; preservar cero como valor explícito solo si está aprobado; preservar R2 key y reportar faltantes. |
+| P0 | `src/app/pages/CursoDetalle.tsx` | Si no encuentra precio en el texto, genera `schema.org Offer` con precio `1600`. | No generar `Offer`/precio hasta tener precio aprobado. |
+| P0 | `generate-sitemap.js` | Recorre todo lo devuelto por API; cuando falta audiencia usa tabla manual y termina asignando `ninos`; genera URLs/HTML para cada registro. | Generar solo cursos publicados e indexables con audiencia y slug aprobados. |
+| P1 | `chatbot_v2.py`, consultas de intención | Las consultas de cursos, modalidad, edad y duración consultan Mongo directamente con distintas proyecciones; no comparten filtro editorial. | Crear una única función de consulta/proyección que use catálogo elegible y campos canónicos. |
+| P1 | RAG `cargar_chunks_conocimiento()` | Filtra `publicable != false`, por lo que documentos sin el campo también entran al índice. | Usar estado explícito `published` y alinear publicación de conocimiento con la ficha de curso. |
+| P1 | Cloudflare Function `functions/cursos/[segmento]/[id].js` | Resuelve por id/slug y usa imagen R2; si falta imagen cae a imagen principal. | Resolver con slug único/alias y conservar imagen existente; marcar activo faltante en lugar de reemplazar silenciosamente. |
+| P2 | `src/app/pages/DebugCursos.tsx` | El panel permite editar precio, audiencias y campos digitales; PATCH se dirige por slug. | Convertirlo en mesa de revisión con aprobaciones separadas y mutaciones por `courseId`. |
+
+### Criterios de no regresión para el primer cambio de código
+
+1. Respuesta actual de `GET /api/cursos` conserva nombres y tipos de campos para clientes existentes.
+2. El filtro de publicación se introduce con modo de auditoría/preview primero; no ocultar cursos hasta tener inventario de producción y aprobación de la regla.
+3. No se aplican fallbacks de audiencia ni precio inventado en ningún consumidor.
+4. Un precio cero no se convierte automáticamente en “gratis” ni se descarta: su significado se revisa y aprueba.
+5. La ausencia de precio elimina el bloque `Offer` del JSON-LD; no se reemplaza por 1600.
+6. Las imágenes existentes conservan su clave exacta R2; el nuevo código no recalcula claves a partir del slug.
+7. Antes de activar el filtro de publicación, comparar conteos y slugs entre API actual y resultado propuesto en un reporte, sin mutar datos.
+8. El chatbot, sitemap, OG y detalle deben consumir la misma decisión de elegibilidad editorial.
