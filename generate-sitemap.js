@@ -23,7 +23,7 @@ async function generateSEOAssets() {
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
     
-    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
+    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/restart/adolescentes', '/restart/adultos', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
     staticRoutes.forEach(route => {
       xml += `  <url>\n    <loc>${BASE_URL}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
     });
@@ -51,6 +51,17 @@ async function generateSEOAssets() {
         path: 'apoyo-academico',
         title: 'Ayudantías, apoyo con tareas y regularización académica | GōkuLab',
         description: 'Apoyo académico para estudiantes: ayudantías, asistencia para tareas y regularización. Consulta opciones por materia, nivel y disponibilidad en GōkuLab.'
+      }
+      ,
+      {
+        path: 'restart/adolescentes',
+        title: 'ReStart para adolescentes | Retoma secundaria o preparatoria | GōkuLab',
+        description: 'Programa de reincorporación y acompañamiento educativo para adolescentes que interrumpieron secundaria o preparatoria o necesitan reconectar con el aprendizaje.'
+      },
+      {
+        path: 'restart/adultos',
+        title: 'ReStart Adultos | Retoma tus estudios y actualiza tus habilidades | GōkuLab',
+        description: 'ReStart Adultos acompaña a personas que desean concluir secundaria o preparatoria, recuperar conocimientos y actualizar sus habilidades digitales.'
       }
     ];
 
