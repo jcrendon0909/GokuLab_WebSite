@@ -818,6 +818,25 @@ def process_file(
         stats["omitidos"] += 1
         return
 
+    # Extraer y validar el documento antes de consultar cache o IA.
+    try:
+        text = extract_text(path)
+    except Exception as exc:  # noqa: BLE001
+        log_err(f"Error extrayendo {path.name}: {exc}")
+        stats["errores"] += 1
+        return
+    if len(text) < 50:
+        log_warn(f"{path.name} con muy poco texto ({len(text)} chars), omitido.")
+        stats["errores"] += 1
+        return
+    if len(text) > PROMPT_CHAR_LIMIT:
+        log_err(
+            f"{path.name} tiene {len(text)} caracteres y supera el límite seguro "
+            f"de {PROMPT_CHAR_LIMIT}; no se truncará ni procesará."
+        )
+        stats["errores"] += 1
+        return
+
     # Cache -> Groq
     ai_data = read_cache(cfg, digest)
     if ai_data:
@@ -826,16 +845,6 @@ def process_file(
     else:
         if groq_client is None:
             log_err("No hay GROQ_API_KEY_1 ni cache para este archivo.")
-            stats["errores"] += 1
-            return
-        try:
-            text = extract_text(path)
-        except Exception as exc:  # noqa: BLE001
-            log_err(f"Error extrayendo {path.name}: {exc}")
-            stats["errores"] += 1
-            return
-        if len(text) < 50:
-            log_warn(f"{path.name} con muy poco texto ({len(text)} chars), omitido.")
             stats["errores"] += 1
             return
         try:
