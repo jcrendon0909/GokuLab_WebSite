@@ -6,6 +6,7 @@ on:
       - audit/catalogo-39-cursos-y-reglas
     paths:
       - "docs/design-thinking/preview-run-trigger-v2.txt"
+      - "docs/design-thinking/preview-run-trigger-v3.txt"
   workflow_dispatch:
 
 permissions:
