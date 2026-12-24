@@ -153,10 +153,24 @@
     "digital": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["title", "description", "seo", "images", "videoUrl"],
+      "required": ["title", "description", "coursePageCopy", "seo", "images", "videoUrl"],
       "properties": {
         "title": { "type": ["string", "null"] },
         "description": { "type": ["string", "null"] },
+        "coursePageCopy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["headline", "subtitle", "description", "learningPoints", "intendedFor", "requirements", "differentiators"],
+          "properties": {
+            "headline": { "type": ["string", "null"] },
+            "subtitle": { "type": ["string", "null"] },
+            "description": { "type": ["string", "null"] },
+            "learningPoints": { "type": "array", "maxItems": 6, "items": { "type": "string" } },
+            "intendedFor": { "type": ["string", "null"] },
+            "requirements": { "type": "array", "items": { "type": "string" } },
+            "differentiators": { "type": "array", "maxItems": 3, "items": { "type": "string" } }
+          }
+        },
         "seo": {
           "type": "object",
           "additionalProperties": false,
