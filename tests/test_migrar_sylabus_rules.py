@@ -12,6 +12,7 @@ from migrar_sylabus import (
     build_user_prompt,
     should_process,
     resolve_execution_mode,
+    find_existing_course,
 )
 
 
@@ -141,6 +142,52 @@ class ExecutionModeSafetyTests(unittest.TestCase):
             resolve_execution_mode(Namespace(
                 apply_mongo=True, preview_json="./review", dry_run=False
             ))
+
+
+class FakeCursor:
+    def __init__(self, documents):
+        self.documents = documents
+
+    def limit(self, count):
+        self.documents = self.documents[:count]
+        return self
+
+    def __iter__(self):
+        return iter(self.documents)
+
+
+class FakeCourseCollection:
+    def __init__(self, documents):
+        self.documents = documents
+
+    def find(self, query):
+        key, expected = next(iter(query.items()))
+        def value_for(document):
+            if key.startswith("_meta."):
+                return (document.get("_meta") or {}).get(key.split(".", 1)[1])
+            return document.get(key)
+        return FakeCursor([d for d in self.documents if value_for(d) == expected])
+
+
+class CourseIdentitySafetyTests(unittest.TestCase):
+    def test_duplicate_slug_blocks_lookup(self):
+        docs = [
+            {"slug": "taller-gobernanza", "_meta": {"file_name": "gobernanza-60min.pdf"}},
+            {"slug": "taller-gobernanza", "_meta": {"file_name": "gobernanza-12-semanas.pdf"}},
+        ]
+        with self.assertRaisesRegex(ValueError, "más de un curso"):
+            find_existing_course(FakeCourseCollection(docs), "taller-gobernanza", "new-hash", "gobernanza-12-semanas.pdf")
+
+    def test_slug_owned_by_another_syllabus_blocks_upsert(self):
+        docs = [{"slug": "taller-gobernanza", "_meta": {"file_name": "gobernanza-60min.pdf", "hash": "hash-a"}}]
+        with self.assertRaisesRegex(ValueError, "pertenece a otro syllabus"):
+            find_existing_course(FakeCourseCollection(docs), "taller-gobernanza", "hash-b", "gobernanza-12-semanas.pdf")
+
+    def test_matching_source_file_allows_existing_course_match(self):
+        doc = {"slug": "taller-gobernanza", "_meta": {"file_name": "gobernanza-60min.pdf", "hash": "hash-a"}}
+        found, match_by = find_existing_course(FakeCourseCollection([doc]), "taller-gobernanza", "hash-b", "gobernanza-60min.pdf")
+        self.assertIs(found, doc)
+        self.assertEqual(match_by, "slug")
 
 if __name__ == "__main__":
     unittest.main()
