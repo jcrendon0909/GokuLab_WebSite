@@ -16,12 +16,16 @@ Instalación:
     GROQ_MODEL       (opcional, default: openai/gpt-oss-120b)
 
 Uso:
-    python migrar_sylabus.py                  # incremental
-    python migrar_sylabus.py --dry-run        # simula sin escribir
-    python migrar_sylabus.py --force          # reprocesa todo (usa cache si existe)
-    python migrar_sylabus.py --no-cache       # ignora cache (gasta tokens Groq)
-    python migrar_sylabus.py --file x.pdf     # solo un archivo
-    python migrar_sylabus.py --limit 3        # máximo N archivos
+    python migrar_sylabus.py                  # PREVIEW JSON (sin MongoDB)
+    python migrar_sylabus.py --preview-json ./previews
+                                                # PREVIEW en carpeta elegida
+    python migrar_sylabus.py --apply-mongo     # habilita explícitamente persistencia
+    python migrar_sylabus.py --apply-mongo --dry-run
+                                                # simula sin escribir en Mongo
+    python migrar_sylabus.py --force           # reprocesa (solo junto a --apply-mongo)
+    python migrar_sylabus.py --no-cache        # ignora cache local de IA
+    python migrar_sylabus.py --file x.pdf      # solo un archivo
+    python migrar_sylabus.py --limit 3         # máximo N archivos
 """
 
 from __future__ import annotations
@@ -109,14 +113,52 @@ def log_db(msg: str) -> None:   log(msg, C.BLUE, "🗄️ ")
 # --------------------------------------------------------------------------- #
 # Constantes
 # --------------------------------------------------------------------------- #
-PROMPT_VERSION = "v2-audiencias"
+PROMPT_VERSION = "v3-contenido-web-fiel"
+APPROVED_RULES_VERSION = "design-thinking-20-sessions-v1"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 DB_NAME = "chatbot_Goku_lab"
 COL_CURSOS = "cursos"
 COL_CONOCIMIENTO = "conocimiento"
 
-PROMPT_CHAR_LIMIT = 12_000
+PROMPT_CHAR_LIMIT = 20_000  # permite syllabus completos ya extraídos; nunca se truncan
 AUDIENCIAS_VALIDAS = ("kids", "teens", "adults", "company")
+
+# Reglas aprobadas por GōkuLab para esta familia concreta. Se aplican por
+# nombre exacto de archivo; nunca se generalizan a otros cursos.
+APPROVED_DESIGN_THINKING_RULES = {
+    "design-thinking-peques": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 90,
+        "total_hours": 30,
+        "age_range": "6 a 11 años",
+        "audience": "kids",
+    },
+    "design-thinking-adolecentes": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 90,
+        "total_hours": 30,
+        "age_range": "12 a 17 años",
+        "audience": "teens",
+    },
+    "design-thinking-adultos": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 150,
+        "total_hours": 50,
+        "age_range": "18 años en adelante",
+        "audience": "adults",
+    },
+    "design-thinking-empresas": {
+        "rule_id": "design-thinking-family-20-sessions-v1",
+        "session_count": 20,
+        "session_minutes": 180,
+        "total_hours": 60,
+        "age_range": None,
+        "audience": "company",
+    },
+}
 
 ORDEN_FIELD_BY_AUD = {
     "kids": "orden_kids",
@@ -253,10 +295,14 @@ def normalize_modules(v: Any) -> List[Dict[str, Any]]:
             item = {"titulo": item}
         if not isinstance(item, dict):
             continue
+        raw_lessons = item.get("lecciones")
+        if raw_lessons is None:
+            raw_lessons = item.get("lessons")
+        lessons = as_int(raw_lessons, 0) if raw_lessons is not None else None
         out.append({
             "id": as_text(item.get("id"), f"m{i}"),
-            "titulo": as_text(item.get("titulo") or item.get("title"), f"Módulo {i}"),
-            "lecciones": as_int(item.get("lecciones") or item.get("lessons"), 1),
+            "titulo": as_text(item.get("titulo") or item.get("title")) or None,
+            "lecciones": lessons if lessons and lessons > 0 else None,
             "temas": as_str_list(item.get("temas") or item.get("topics")),
         })
     return out
@@ -328,18 +374,27 @@ Enfócate en el VALOR para padres/alumnos (soft skills, transformación), no sol
 Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones) con esta forma:
 {{
   "nombreCurso": "string",
-  "descripcionCorta": "frase atractiva, máx. 15 palabras",
-  "edad_dirigida": "ej. '6 a 13 años'",
+  "descripcionCorta": "frase atractiva y concreta, máx. 15 palabras",
+  "contenidoWeb": {{
+    "titular": "promesa clara y atractiva, sin prometer resultados no sustentados",
+    "subtitulo": "explica qué hará el participante y por qué importa",
+    "descripcion": "descripción comercial clara de 80 a 130 palabras, basada exclusivamente en el sílabus",
+    "aprendizajes": ["entre 3 y 6 aprendizajes concretos que sí aparezcan o se desprendan directamente del sílabus"],
+    "paraQuien": "público descrito solo si el documento lo especifica; de lo contrario null",
+    "requisitos": ["requisitos explícitos; si no existen, array vacío"],
+    "diferenciadores": ["hasta 3 diferenciadores respaldados por el documento"]
+  }},
+  "edad_dirigida": "ej. '6 a 13 años' o null si no se especifica",
   "nivel": "Básico | Intermedio | Avanzado",
   "duracion": "ej. '36 lecciones (1 año)'",
   "modalidad": ["Presencial", "Online", "Híbrido"],
-  "precio_desde": 1600,
+  "precio_desde": null,
   "emoji": "un solo emoji representativo",
   "color": "#HEX recomendado",
   "techs": ["máx. 5 etiquetas técnicas/creativas"],
-  "targetAudience": ["kids", "teens", "adults", "company"],
-  "audiencia_principal": "kids | teens | adults | company",
-  "publicable": true,
+  "targetAudience": [],
+  "audiencia_principal": null,
+  "publicable": false,
   "valueProps": [
     {{"title": "Soft skill", "desc": "Beneficio para el padre", "icon": "emoji"}}
   ],
@@ -349,23 +404,34 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido (sin markdown, sin explicaciones)
   "resumen_rag": "3 oraciones para el chatbot: qué es, a quién va dirigido, qué soft skills desarrolla"
 }}
 
-REGLAS OBLIGATORIAS:
-1. "audiencia_principal": SOLO una de: "kids", "teens", "adults", "company".
-   - kids ≈ 5-12 años; teens ≈ 13-17; adults ≈ 18+; company = empresas, equipos, B2B, corporativo.
-   - Dedúcela del texto y las edades. NUNCA la dejes vacía.
-2. "targetAudience": array con TODAS las audiencias compatibles. Debe incluir siempre la principal.
-3. "techs": etiquetas cortas (ej. "Robótica", "Python", "Arte Digital").
-4. "valueProps": entre 3 y 4, cada uno con emoji en "icon".
-5. "modulos": respeta los del sílabus; si no los detalla, inventa una estructura lógica (mínimo 3).
-6. "resumen_rag": exactamente 3 oraciones claras.
-7. No contradigas el documento. No inventes precios si no aparecen (usa 1600 como placeholder).
+REGLAS DE FIDELIDAD Y CALIDAD:
+1. El sílabus es la única fuente de verdad académica. No inventes módulos, lecciones, temas, duración, edad, modalidad, requisitos, certificaciones, herramientas, resultados ni experiencia previa.
+2. Si un dato no aparece, usa null, [] o "No especificado" según el tipo. No lo deduzcas por el nombre del curso.
+3. "modulos": conserva el orden, títulos, temas y lecciones que existan en el documento. Si el sílabus no presenta módulos, devuelve [] y no diseñes un temario ficticio.
+4. La descripción debe ser persuasiva, humana y específica: explica qué es, qué hará el participante, qué contenidos aborda y qué utilidad práctica tiene. Evita clichés, exageraciones y promesas garantizadas.
+5. Diferencia claramente contenidos enseñados de beneficios potenciales. No conviertas una habilidad posible en un resultado garantizado.
+6. "contenidoWeb.descripcion" debe tener entre 80 y 130 palabras cuando el sílabus tenga información suficiente. Si no hay información suficiente, escribe una descripción más breve y fiel, sin rellenar.
+7. "aprendizajes" debe enumerar aprendizajes concretos presentes en el sílabus; no más de 6. "requisitos" solo requisitos expresos.
+8. "paraQuien" solo describe el público si el documento lo indica explícitamente; si no, null. No asignes audiencias ni edades por inferencia.
+9. "audiencia_principal" usa kids, teens, adults o company solo si está explícita y es inequívoca; en caso contrario null. "targetAudience" puede ser [].
+10. "precio_desde" siempre null. El precio es una decisión comercial humana, nunca una inferencia de IA.
+11. "publicable" siempre false. La IA nunca autoriza publicación.
+12. "valueProps": hasta 4 beneficios concretos, respaldados por el contenido. Si no hay evidencia suficiente, devuelve [].
+13. "resumen_rag": exactamente 3 oraciones si existe información suficiente; no añadas datos ausentes.
+14. "techs": solo tecnologías/herramientas que el sílabus mencione expresamente.
+15. Devuelve JSON válido y todos los campos del formato. No incluyas explicaciones fuera del JSON.
 """
 
 
 def build_user_prompt(text: str, filename: str) -> str:
+    if len(text) > PROMPT_CHAR_LIMIT:
+        raise ValueError(
+            f"El sílabus {filename} tiene {len(text)} caracteres y supera el límite "
+            f"seguro de {PROMPT_CHAR_LIMIT}. No se enviará truncado a Groq."
+        )
     return (
         f"Archivo: {filename}\n"
-        f"--- INICIO DEL SÍLABUS ---\n{text[:PROMPT_CHAR_LIMIT]}\n--- FIN DEL SÍLABUS ---\n"
+        f"--- INICIO DEL SÍLABUS ---\n{text}\n--- FIN DEL SÍLABUS ---\n"
         "Devuelve únicamente el JSON."
     )
 
@@ -470,6 +536,9 @@ class Config:
         self.use_cache: bool = not args.no_cache
         self.limit: Optional[int] = args.limit
         self.only_file: Optional[str] = args.file
+        self.preview_json_dir: Optional[Path] = (
+            Path(args.preview_json).expanduser() if args.preview_json else None
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -484,25 +553,47 @@ def get_collections(cfg: Config) -> Tuple[MongoClient, Collection, Collection]:
     cursos = db[COL_CURSOS]
     conocimiento = db[COL_CONOCIMIENTO]
 
-    try:
-        cursos.create_index([("slug", 1)], unique=True, name="uniq_slug")
-    except PyMongoError as exc:
-        log_warn(f"No se pudo crear índice único de slug: {exc}")
-    cursos.create_index([("_meta.hash", 1)], name="idx_meta_hash")
-    cursos.create_index([("_meta.file_name", 1)], name="idx_meta_file")
-    conocimiento.create_index([("tema", 1)], unique=True, name="uniq_tema")
-    conocimiento.create_index([("_meta.hash", 1)], name="idx_cono_meta_hash")
+    # Un dry-run debe ser estrictamente de solo lectura: crear índices también modifica Mongo.
+    if not cfg.dry_run:
+        try:
+            cursos.create_index([("slug", 1)], unique=True, name="uniq_slug")
+        except PyMongoError as exc:
+            log_warn(f"No se pudo crear índice único de slug: {exc}")
+        cursos.create_index([("_meta.hash", 1)], name="idx_meta_hash")
+        cursos.create_index([("_meta.file_name", 1)], name="idx_meta_file")
+        conocimiento.create_index([("tema", 1)], unique=True, name="uniq_tema")
+        conocimiento.create_index([("_meta.hash", 1)], name="idx_cono_meta_hash")
     return client, cursos, conocimiento
 
 
+def _find_unique_document(col: Collection, query: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
+    matches = list(col.find(query).limit(2))
+    if len(matches) > 1:
+        raise ValueError(f"Identidad ambigua: hay más de un curso con {label}. Se bloquea la migración.")
+    return matches[0] if matches else None
+
+
 def find_existing_course(col: Collection, slug: str, digest: str, filename: str) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    doc = col.find_one({"slug": slug})
+    # Un slug existente solo puede reutilizarse si coincide también el archivo o su hash.
+    # Evita actualizar arbitrariamente uno de los dos programas Gobernanza IA que comparten slug.
+    # El frontend normaliza los identificadores a minúsculas; por eso la identidad
+    # debe ser única también sin distinguir mayúsculas/minúsculas.
+    normalized_slug = re.compile(rf"^{re.escape(slug)}$", re.IGNORECASE)
+    doc = _find_unique_document(col, {"slug": normalized_slug}, f"slug '{slug}' (sin distinguir mayúsculas)")
     if doc:
-        return doc, "slug"
-    doc = col.find_one({"_meta.hash": digest})
+        meta = doc.get("_meta") or {}
+        if meta.get("hash") == digest or meta.get("file_name") == filename:
+            return doc, "slug"
+        raise ValueError(
+            f"El slug '{slug}' ya pertenece a otro syllabus "
+            f"({meta.get('file_name') or 'archivo de origen desconocido'}). "
+            "Asigna una identidad/slug independiente antes de migrar."
+        )
+
+    doc = _find_unique_document(col, {"_meta.hash": digest}, f"hash '{digest}'")
     if doc:
         return doc, "hash"
-    doc = col.find_one({"_meta.file_name": filename})
+    doc = _find_unique_document(col, {"_meta.file_name": filename}, f"archivo '{filename}'")
     if doc:
         return doc, "file_name"
     return None, None
@@ -524,10 +615,23 @@ def next_order(col: Collection, field: str) -> int:
 # --------------------------------------------------------------------------- #
 # Construcción de documentos
 # --------------------------------------------------------------------------- #
-def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
-    edad = as_text(ai.get("edad_dirigida"))
+def approved_design_thinking_rule(path: Path) -> Optional[Dict[str, Any]]:
+    """Devuelve solo una regla humana aprobada para los cuatro archivos exactos."""
+    rule = APPROVED_DESIGN_THINKING_RULES.get(path.stem.lower())
+    return dict(rule) if rule else None
 
-    audiencia = normalize_audiencia(ai.get("audiencia_principal"))
+
+def build_ai_fields(ai: Dict[str, Any], path: Path) -> Dict[str, Any]:
+    approved_rule = approved_design_thinking_rule(path)
+    edad = as_text(
+        approved_rule.get("age_range") if approved_rule
+        else ai.get("edad_dirigida")
+    )
+
+    audiencia = (
+        approved_rule["audience"] if approved_rule
+        else normalize_audiencia(ai.get("audiencia_principal"))
+    )
     if not audiencia:
         target_hint = as_str_list(ai.get("targetAudience"))
         for t in target_hint:
@@ -535,32 +639,174 @@ def build_ai_fields(ai: Dict[str, Any]) -> Dict[str, Any]:
             if a:
                 audiencia = a
                 break
-    if not audiencia:
-        audiencia = infer_audiencia_from_edad(edad) or "kids"
-
-    target: List[str] = []
-    for t in as_str_list(ai.get("targetAudience")):
-        a = normalize_audiencia(t)
-        if a and a not in target:
-            target.append(a)
-    if audiencia not in target:
-        target.insert(0, audiencia)
+    # No inferir ni asignar una audiencia por defecto: requiere evidencia explícita.
+    target: List[str] = [audiencia] if approved_rule and audiencia else []
+    if not approved_rule:
+        for t in as_str_list(ai.get("targetAudience")):
+            a = normalize_audiencia(t)
+            if a and a not in target:
+                target.append(a)
+        if audiencia and audiencia not in target:
+            target.insert(0, audiencia)
 
     # mapear 'modulos' (AI) -> 'modules' (Mongo)
     modulos = ai.get("modulos") if "modulos" in ai else ai.get("modules")
 
+    contenido_web = ai.get("contenidoWeb") if isinstance(ai.get("contenidoWeb"), dict) else {}
+    contenido_web_normalizado = {
+        "titular": as_text(contenido_web.get("titular")),
+        "subtitulo": as_text(contenido_web.get("subtitulo")),
+        "descripcion": as_text(contenido_web.get("descripcion")),
+        "aprendizajes": as_str_list(contenido_web.get("aprendizajes"))[:6],
+        "paraQuien": as_text(contenido_web.get("paraQuien")) or None,
+        "requisitos": as_str_list(contenido_web.get("requisitos")),
+        "diferenciadores": as_str_list(contenido_web.get("diferenciadores"))[:3],
+    }
+
     return {
         "nombreCurso": as_text(ai.get("nombreCurso")),
         "descripcionCorta": as_text(ai.get("descripcionCorta"))[:200],
+        "contenidoWeb": contenido_web_normalizado,
         "edad_dirigida": edad,
-        "nivel": as_text(ai.get("nivel"), "Básico"),
-        "duracion": as_text(ai.get("duracion"), "Por definir"),
-        "modalidad": as_str_list(ai.get("modalidad")) or ["Presencial"],
+        "nivel": as_text(ai.get("nivel")),
+        "duracion": (
+            f'{approved_rule["session_count"]} sesiones de '
+            f'{approved_rule["session_minutes"]} minutos ({approved_rule["total_hours"]} horas)'
+            if approved_rule else as_text(ai.get("duracion"))
+        ),
+        "normalizacion_aprobada": ({
+            "rule_id": approved_rule["rule_id"],
+            "status": "human_approved",
+            "session_count": approved_rule["session_count"],
+            "session_minutes": approved_rule["session_minutes"],
+            "total_hours": approved_rule["total_hours"],
+            "age_range": approved_rule["age_range"],
+            "audience": approved_rule["audience"],
+            "source_file": path.name,
+            "source_content_preserved": True,
+        } if approved_rule else None),
+        "modalidad": as_str_list(ai.get("modalidad")),
         "valueProps": normalize_value_props(ai.get("valueProps")),
         "modules": normalize_modules(modulos),
         "targetAudience": target,
         "audiencia_principal": audiencia,
     }
+
+
+
+def build_preview_document(
+    ai: Dict[str, Any],
+    path: Path,
+    digest: str,
+    model: str,
+    source_chars: int,
+) -> Dict[str, Any]:
+    """Construye una ficha JSON de revisión sin consultar ni escribir en MongoDB."""
+    course = {
+        **build_ai_fields(ai, path),
+        **build_deterministic_fields(path.stem),
+        **build_curated_defaults(ai),
+    }
+    course["precio_desde"] = None
+    course["publicable"] = False
+    missing = []
+    web = course["contenidoWeb"]
+    if not course["nombreCurso"]:
+        missing.append("nombreCurso")
+    if not web["titular"]:
+        missing.append("contenidoWeb.titular")
+    if not web["subtitulo"]:
+        missing.append("contenidoWeb.subtitulo")
+    if not web["descripcion"]:
+        missing.append("contenidoWeb.descripcion")
+    if not web["aprendizajes"]:
+        missing.append("contenidoWeb.aprendizajes")
+    if not course["modules"]:
+        missing.append("modules")
+    if not course["duracion"]:
+        missing.append("duracion")
+    if not course["audiencia_principal"]:
+        missing.append("audiencia_principal")
+
+    return {
+        "schemaVersion": "gokulab.course-preview.v1",
+        "status": "pending_human_review",
+        "source": {
+            "fileName": path.name,
+            "fileHash": digest,
+            "sourceCharacters": source_chars,
+            "promptVersion": PROMPT_VERSION,
+            "approvedRulesVersion": (
+                APPROVED_RULES_VERSION if approved_design_thinking_rule(path) else None
+            ),
+            "model": model if model else "cache",
+        },
+        "course": course,
+        "review": {
+            "humanApprovalRequired": True,
+            "missingOrIncompleteFields": missing,
+            "priceRequiresHumanDecision": True,
+            "publicationAuthorized": False,
+            "sourceSyllabusWasNotModified": True,
+            "notes": [],
+        },
+    }
+
+
+def write_preview_json(output_dir: Path, document: Dict[str, Any]) -> Path:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    slug = document["course"]["slug"]
+    destination = output_dir / f"{slug}.json"
+    temporary = destination.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(destination)
+    return destination
+
+
+def process_preview_file(
+    path: Path,
+    cfg: Config,
+    groq_client: Optional[Groq],
+    stats: Dict[str, int],
+) -> None:
+    """Extrae, genera y exporta una ficha; nunca crea conexiones Mongo."""
+    stats["total"] += 1
+    log_info(f"Previsualizando {paint(path.name, C.BOLD)}")
+    try:
+        digest = md5_of_file(path)
+        source = extract_text(path)
+        if len(source) < 50:
+            raise ValueError(f"Texto insuficiente ({len(source)} caracteres)")
+        if len(source) > PROMPT_CHAR_LIMIT:
+            raise ValueError(
+                f"Supera el límite seguro de {PROMPT_CHAR_LIMIT} caracteres; no se truncará."
+            )
+        ai_data = read_cache(cfg, digest)
+        if ai_data:
+            stats["cache_hits"] += 1
+            log_ai(f"Cache IA para {path.name}")
+        else:
+            if groq_client is None:
+                raise RuntimeError(
+                    "No hay cache para este archivo ni GROQ_API_KEY_1/GROQ_API_KEY. "
+                    "No se intentó conectar a MongoDB."
+                )
+            ai_data = call_groq(groq_client, cfg.groq_model, source, path.name)
+            write_cache(cfg, digest, ai_data)
+            stats["groq_calls"] += 1
+
+        document = build_preview_document(
+            ai_data, path, digest, cfg.groq_model, len(source)
+        )
+        destination = write_preview_json(cfg.preview_json_dir, document)
+        log_ok(f"JSON generado: {destination}")
+        stats["generados"] += 1
+    except Exception as exc:  # noqa: BLE001
+        log_err(f"No se pudo generar preview para {path.name}: {exc}")
+        stats["errores"] += 1
 
 
 def build_deterministic_fields(slug: str) -> Dict[str, Any]:
@@ -577,13 +823,13 @@ def build_deterministic_fields(slug: str) -> Dict[str, Any]:
 
 def build_curated_defaults(ai: Dict[str, Any]) -> Dict[str, Any]:
     return {
-        "precio_desde": as_number(ai.get("precio_desde"), DEFAULT_PRICE),
-        "publicable": as_bool(ai.get("publicable"), True),
+        "precio_desde": None,
+        "publicable": False,
         "videoUrl": "",
         "color": as_text(ai.get("color")) or DEFAULT_COLOR,
         "emoji": as_text(ai.get("emoji")) or DEFAULT_EMOJI,
         "is_express": False,
-        "techs": as_str_list(ai.get("techs")) or DEFAULT_TECHS,
+        "techs": as_str_list(ai.get("techs")),
     }
 
 
@@ -595,6 +841,9 @@ def build_meta(path: Path, digest: str, model: str) -> Dict[str, Any]:
         "size_bytes": st.st_size,
         "mtime": datetime.fromtimestamp(st.st_mtime, tz=timezone.utc),
         "prompt_version": PROMPT_VERSION,
+        "approved_rules_version": (
+            APPROVED_RULES_VERSION if approved_design_thinking_rule(path) else None
+        ),
         "model": model,
         "migrated_at": utcnow(),
     }
@@ -616,7 +865,9 @@ def build_missing_curated(existing: Dict[str, Any], ai: Dict[str, Any], target: 
 # --------------------------------------------------------------------------- #
 # ¿Procesar o saltar?
 # --------------------------------------------------------------------------- #
-def should_process(existing: Optional[Dict[str, Any]], digest: str, force: bool) -> Tuple[bool, str]:
+def should_process(
+    existing: Optional[Dict[str, Any]], digest: str, force: bool, path: Path
+) -> Tuple[bool, str]:
     if force:
         return True, "force"
     if not existing:
@@ -626,6 +877,8 @@ def should_process(existing: Optional[Dict[str, Any]], digest: str, force: bool)
         return True, "hash_cambiado"
     if meta.get("prompt_version") != PROMPT_VERSION:
         return True, "prompt_actualizado"
+    if approved_design_thinking_rule(path) and meta.get("approved_rules_version") != APPROVED_RULES_VERSION:
+        return True, "reglas_aprobadas_actualizadas"
     if not existing.get("audiencia_principal"):
         return True, "campo_faltante"
     # Si falta algún orden correspondiente a targetAudience, reprocesar para rellenarlo
@@ -650,7 +903,10 @@ def upsert_curso(
     dry_run: bool,
 ) -> str:
     slug = path.stem  # filename es la fuente de verdad del slug
-    ai_fields = build_ai_fields(ai_data)
+    ai_fields = build_ai_fields(ai_data, path)
+    # La normalización aprobada se registra aparte; no altera el syllabus ni los módulos.
+    if ai_fields.get("normalizacion_aprobada") is None:
+        ai_fields.pop("normalizacion_aprobada", None)
     det_fields = build_deterministic_fields(slug)
     meta = build_meta(path, digest, model)
 
@@ -659,10 +915,18 @@ def upsert_curso(
         renamed = existing.get("slug") != slug
         old_slug = existing.get("slug")
 
-        # Construir $set (AI + deterministas + meta)
-        update_set: Dict[str, Any] = {**ai_fields, **det_fields, "_meta": meta, "updatedAt": utcnow()}
-        # Rellenar curados faltantes (orden incluido) sin pisar existentes
+        # En registros existentes, la IA solo puede completar campos realmente vacíos.
+        # Nunca sustituye valores ya presentes: protege curaduría y correcciones humanas.
+        update_set: Dict[str, Any] = {
+            key: value for key, value in {**ai_fields, **det_fields}.items()
+            if key not in existing or existing.get(key) in (None, "", [], {})
+        }
         update_set.update(build_missing_curated(existing, ai_data, ai_fields["targetAudience"], col))
+        # Registrar la regla aprobada solo si aún no existe; no sobrescribir curaduría previa.
+        if ai_fields.get("normalizacion_aprobada") and not existing.get("normalizacion_aprobada"):
+            update_set["normalizacion_aprobada"] = ai_fields["normalizacion_aprobada"]
+        update_set["_meta"] = meta
+        update_set["updatedAt"] = utcnow()
 
         if dry_run:
             return f"[DRY-RUN] actualizar {slug} (match: {match_by}{', rename: ' + old_slug + '→' + slug if renamed else ''})"
@@ -723,12 +987,20 @@ def upsert_conocimiento(
     }
 
     if existing:
+        # El contenido RAG existente puede contener curaduría humana: solo completar vacíos.
+        safe_fields = {
+            key: value for key, value in fields.items()
+            if key not in existing or existing.get(key) in (None, "", [])
+        }
+        safe_fields["_meta"] = fields["_meta"]
+        safe_fields["updatedAt"] = fields["updatedAt"]
         if dry_run:
-            return f"[DRY-RUN] actualizar conocimiento {tema}"
-        col.update_one({"_id": existing["_id"]}, {"$set": fields})
-        return f"conocimiento actualizado {tema}"
+            return f"[DRY-RUN] completar conocimiento {tema}"
+        if safe_fields:
+            col.update_one({"_id": existing["_id"]}, {"$set": safe_fields})
+        return f"conocimiento revisado {tema}"
     else:
-        full_doc = {**fields, "publicable": True, "createdAt": utcnow()}
+        full_doc = {**fields, "publicable": False, "createdAt": utcnow()}
         if dry_run:
             return f"[DRY-RUN] insertar conocimiento {tema}"
         col.insert_one(full_doc)
@@ -758,15 +1030,38 @@ def process_file(
 
     try:
         existing, match_by = find_existing_course(cursos, path.stem, digest, path.name)
+    except ValueError as exc:
+        log_err(f"Identidad de curso ambigua para {path.name}: {exc}")
+        stats["errores"] += 1
+        return
     except PyMongoError as exc:
         log_err(f"Mongo no responde buscando {path.name}: {exc}")
         stats["errores"] += 1
         return
 
-    needs, reason = should_process(existing, digest, cfg.force)
+    needs, reason = should_process(existing, digest, cfg.force, path)
     if not needs:
         log_skip(f"{path.name} sin cambios (hash {digest[:8]}) — omitido")
         stats["omitidos"] += 1
+        return
+
+    # Extraer y validar el documento antes de consultar cache o IA.
+    try:
+        text = extract_text(path)
+    except Exception as exc:  # noqa: BLE001
+        log_err(f"Error extrayendo {path.name}: {exc}")
+        stats["errores"] += 1
+        return
+    if len(text) < 50:
+        log_warn(f"{path.name} con muy poco texto ({len(text)} chars), omitido.")
+        stats["errores"] += 1
+        return
+    if len(text) > PROMPT_CHAR_LIMIT:
+        log_err(
+            f"{path.name} tiene {len(text)} caracteres y supera el límite seguro "
+            f"de {PROMPT_CHAR_LIMIT}; no se truncará ni procesará."
+        )
+        stats["errores"] += 1
         return
 
     # Cache -> Groq
@@ -780,16 +1075,6 @@ def process_file(
             stats["errores"] += 1
             return
         try:
-            text = extract_text(path)
-        except Exception as exc:  # noqa: BLE001
-            log_err(f"Error extrayendo {path.name}: {exc}")
-            stats["errores"] += 1
-            return
-        if len(text) < 50:
-            log_warn(f"{path.name} con muy poco texto ({len(text)} chars), omitido.")
-            stats["errores"] += 1
-            return
-        try:
             ai_data = call_groq(groq_client, cfg.groq_model, text, path.name)
             write_cache(cfg, digest, ai_data)
             stats["groq_calls"] += 1
@@ -797,6 +1082,13 @@ def process_file(
             log_err(f"Groq falló para {path.name}: {exc}")
             stats["errores"] += 1
             return
+
+    approved_rule = approved_design_thinking_rule(path)
+    if approved_rule:
+        log_info(
+            f"Regla humana aplicada a propuesta: {approved_rule['session_count']} sesiones, "
+            f"{approved_rule['total_hours']} horas; audiencia {approved_rule['audience']}."
+        )
 
     try:
         r1 = upsert_curso(cursos, existing, match_by, ai_data, path, digest, cfg.groq_model, cfg.dry_run)
@@ -826,9 +1118,17 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--folder", help="Carpeta con los sílabus (default: sylabus_pdfs)")
     p.add_argument("--file", help="Procesar solo este archivo (nombre exacto)")
     p.add_argument("--force", action="store_true", help="Reprocesar aunque el hash no cambie")
-    p.add_argument("--dry-run", action="store_true", help="No escribe en Mongo, solo simula")
+    p.add_argument("--dry-run", action="store_true", help="Con --apply-mongo, simula sin escribir en Mongo")
+    p.add_argument(
+        "--apply-mongo", action="store_true",
+        help="Habilita explícitamente la conexión y persistencia en MongoDB; sin esta bandera solo genera previews",
+    )
     p.add_argument("--no-cache", action="store_true", help="Ignora la cache local de IA")
     p.add_argument("--limit", type=int, help="Procesar como máximo N archivos")
+    p.add_argument(
+        "--preview-json", metavar="DIRECTORIO",
+        help="Genera fichas JSON para revisión humana sin conectar a MongoDB",
+    )
     return p.parse_args()
 
 
@@ -847,9 +1147,26 @@ def collect_files(cfg: Config) -> List[Path]:
     return files
 
 
+def resolve_execution_mode(args: argparse.Namespace) -> Tuple[str, Optional[Path]]:
+    """La persistencia en Mongo requiere opt-in explícito; el modo predeterminado es preview."""
+    if args.apply_mongo and args.preview_json:
+        raise ValueError("--apply-mongo y --preview-json son modos excluyentes.")
+    if args.dry_run and not args.apply_mongo:
+        raise ValueError("--dry-run requiere --apply-mongo; sin esa bandera se genera preview.")
+    if args.apply_mongo:
+        return "mongo", None
+    return "preview", Path(args.preview_json).expanduser() if args.preview_json else Path("previews_sylabus")
+
+
 def main() -> None:
     args = parse_args()
     cfg = Config(args)
+    try:
+        mode, preview_dir = resolve_execution_mode(args)
+    except ValueError as exc:
+        raise SystemExit(f"Error de configuración: {exc}")
+    if mode == "preview":
+        cfg.preview_json_dir = preview_dir
 
     print(paint("\n╔══════════════════════════════════════════════╗", C.MAGENTA))
     print(paint("║  GōkuLab · Migrador incremental de sílabus  ║", C.MAGENTA))
@@ -870,6 +1187,23 @@ def main() -> None:
     if cfg.limit:
         files = files[: cfg.limit]
     log_info(f"Archivos encontrados: {len(files)}\n")
+
+    if cfg.preview_json_dir is not None:
+        log_warn("MODO PREVIEW JSON: no se conectará a MongoDB ni se escribirán datos.")
+        stats = {"total": 0, "generados": 0, "errores": 0, "groq_calls": 0, "cache_hits": 0}
+        started = time.time()
+        for path in files:
+            process_preview_file(path, cfg, groq_client, stats)
+        print()
+        log_info(f"Previsualización finalizada en {time.time() - started:.1f}s")
+        print(f"   Archivos procesados : {stats['total']}")
+        print(f"   JSON generados      : {stats['generados']}")
+        print(f"   Cache hits          : {stats['cache_hits']}")
+        print(f"   Llamadas a Groq     : {stats['groq_calls']}")
+        print(f"   Errores             : {stats['errores']}")
+        if stats["errores"]:
+            raise SystemExit(1)
+        return
 
     try:
         mongo_client, cursos, conocimiento = get_collections(cfg)

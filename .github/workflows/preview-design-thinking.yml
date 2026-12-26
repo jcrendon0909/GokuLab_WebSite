@@ -1,0 +1,34 @@
+name: Generate Design Thinking course previews
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate preview builder
+        run: python -m py_compile scripts/build_design_thinking_previews.py
+
+      - name: Generate four JSON previews from the consolidated syllabus
+        run: python scripts/build_design_thinking_previews.py --source docs/design-thinking/20-sesiones-consolidadas-borrador.md --output artifacts/design-thinking
+
+      - name: Upload JSON previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: gokulab-design-thinking-course-previews
+          path: artifacts/design-thinking/*.json
+          if-no-files-found: error
+          retention-days: 14

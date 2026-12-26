@@ -1,0 +1,103 @@
+name: Extract all syllabus sources for catalog audit
+
+on:
+  push:
+    branches:
+      - audit/catalogo-39-cursos-y-reglas
+    paths:
+      - ".github/workflows/extract-syllabus-text.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install document readers
+        run: python -m pip install --disable-pip-version-check pypdf==5.1.0 python-docx==1.1.2
+      - name: Extract every syllabus PDF and original DOCX
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from pypdf import PdfReader
+          from docx import Document
+          import json
+
+          NL = chr(10)
+          root = Path("sylabus_pdfs")
+          out = Path("syllabus-text-all")
+          out.mkdir(exist_ok=True)
+          report = []
+
+          for path in sorted(root.rglob("*.pdf")):
+              reader = PdfReader(str(path))
+              pages = []
+              empty_pages = []
+              for number, page in enumerate(reader.pages, start=1):
+                  extracted = page.extract_text() or ""
+                  if not extracted.strip():
+                      empty_pages.append(number)
+                  pages.append(f"{NL}{NL}===== PÁGINA {number} ====={NL}{NL}" + extracted)
+              extracted_text = "".join(pages).strip()
+              target = out / (path.stem + ".txt")
+              target.write_text(extracted_text + NL, encoding="utf-8")
+              report.append({
+                  "file": path.as_posix(),
+                  "format": "pdf",
+                  "pages": len(reader.pages),
+                  "characters": len(extracted_text),
+                  "empty_pages": empty_pages,
+                  "text_file": str(target),
+                  "review_required": bool(empty_pages) or len(extracted_text) < 500,
+              })
+
+          for path in sorted(root.rglob("*.docx")):
+              doc = Document(str(path))
+              blocks = []
+              for paragraph in doc.paragraphs:
+                  value = paragraph.text.strip()
+                  if value:
+                      blocks.append(value)
+              for table_index, table in enumerate(doc.tables, start=1):
+                  blocks.append(f"===== TABLA {table_index} =====")
+                  for row in table.rows:
+                      blocks.append(" | ".join(cell.text.replace(NL, " / ").strip() for cell in row.cells))
+              extracted_text = NL.join(blocks).strip()
+              target = out / (path.stem + "-original.txt")
+              target.write_text(extracted_text + NL, encoding="utf-8")
+              report.append({
+                  "file": path.as_posix(),
+                  "format": "docx",
+                  "paragraphs": len(doc.paragraphs),
+                  "tables": len(doc.tables),
+                  "characters": len(extracted_text),
+                  "text_file": str(target),
+                  "review_required": len(extracted_text) < 500,
+              })
+
+          (out / "extraction-report.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + NL,
+              encoding="utf-8",
+          )
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          if not report:
+              raise SystemExit("No se encontraron syllabus PDF/DOCX.")
+          PY
+      - name: Upload extracted syllabus text
+        uses: actions/upload-artifact@v4
+        with:
+          name: gokulab-all-syllabus-text
+          path: syllabus-text-all/
+          if-no-files-found: error
+          retention-days: 7
