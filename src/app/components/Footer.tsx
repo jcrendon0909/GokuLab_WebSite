@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Instagram, Youtube, Mail, Phone, MapPin, Facebook, MessageCircle } from "lucide-react";
+import { Instagram, Youtube, Mail, Phone, MapPin, Facebook, MessageCircle, CalendarDays } from "lucide-react";
 import { useTheme } from "next-themes";
 import logoGoku from "../../assets/logo.png";
 
@@ -47,9 +47,9 @@ export function Footer() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-bold"
               style={{
-                background: "#25D366",
+                background: "linear-gradient(135deg, #00C9FF, #7C3AED)",
                 transition: "all 0.2s ease",
-                boxShadow: "0 4px 20px rgba(37,211,102,0.3)",
+                boxShadow: "0 4px 20px rgba(0,201,255,0.25)",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "scale(1.03)";
@@ -58,7 +58,7 @@ export function Footer() {
                 e.currentTarget.style.transform = "scale(1)";
               }}
             >
-              <MessageCircle size={20} />
+              <CalendarDays size={20} />
               Agendar clase muestra o visita
             </a>
             <Link
