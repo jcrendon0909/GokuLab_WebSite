@@ -1,6 +1,7 @@
 import unittest
 from argparse import Namespace
 from pathlib import Path
+import re
 
 from migrar_sylabus import (
     APPROVED_RULES_VERSION,
@@ -166,7 +167,11 @@ class FakeCourseCollection:
             if key.startswith("_meta."):
                 return (document.get("_meta") or {}).get(key.split(".", 1)[1])
             return document.get(key)
-        return FakeCursor([d for d in self.documents if value_for(d) == expected])
+        if isinstance(expected, re.Pattern):
+            matches = [d for d in self.documents if isinstance(value_for(d), str) and expected.fullmatch(value_for(d))]
+        else:
+            matches = [d for d in self.documents if value_for(d) == expected]
+        return FakeCursor(matches)
 
 
 class CourseIdentitySafetyTests(unittest.TestCase):
@@ -177,6 +182,20 @@ class CourseIdentitySafetyTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(ValueError, "más de un curso"):
             find_existing_course(FakeCourseCollection(docs), "taller-gobernanza", "new-hash", "gobernanza-12-semanas.pdf")
+
+
+    def test_case_insensitive_duplicate_slug_blocks_lookup(self):
+        docs = [
+            {"slug": "taller-gobernanza-IA-ciberseguridad", "_meta": {"file_name": "gobernanza-60min.pdf"}},
+            {"slug": "taller-gobernanza-ia-ciberseguridad", "_meta": {"file_name": "gobernanza-12-semanas.pdf"}},
+        ]
+        with self.assertRaisesRegex(ValueError, "más de un curso"):
+            find_existing_course(
+                FakeCourseCollection(docs),
+                "taller-gobernanza-ia-ciberseguridad",
+                "new-hash",
+                "gobernanza-12-semanas.pdf",
+            )
 
     def test_slug_owned_by_another_syllabus_blocks_upsert(self):
         docs = [{"slug": "taller-gobernanza", "_meta": {"file_name": "gobernanza-60min.pdf", "hash": "hash-a"}}]
