@@ -77,7 +77,7 @@ export function Home() {
                   <ArrowRight size={20} />
                 </Link>
                 <a
-                  href="https://tinyurl.com/AgendarCitaGokulab"
+                  href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Broyf7qeeDcsD7VXMCW3GyUFD8xP-BjEG2YvwupZ8Px2OMMYyxlhlgT0fif2Oh0LbvuiB2EXd"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-colors text-lg backdrop-blur-md"
