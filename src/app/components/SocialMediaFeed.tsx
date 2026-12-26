@@ -103,6 +103,21 @@ export function SocialMediaFeed() {
 
   return (
     <div className="relative py-10 w-full">
+      <div className="relative z-10 mb-8 flex flex-wrap justify-center gap-3">
+        {socialProfiles.map(({ name, href, Icon }) => (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visitar GōkuLab en ${name}`}
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-white hover:bg-white/20 transition-colors"
+          >
+            <Icon size={18} />
+            <span className="font-semibold">{name}</span>
+          </a>
+        ))}
+      </div>
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00C9FF] rounded-full blur-[128px] opacity-20 animate-pulse" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#7C3AED] rounded-full blur-[128px] opacity-20 animate-pulse" />
 

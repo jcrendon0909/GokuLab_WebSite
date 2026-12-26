@@ -117,19 +117,20 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-white/50 hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-gray-700 dark:text-white/80 hover:text-gray-950 dark:hover:text-white transition-colors"
                   style={{
-                    background: "rgba(255,255,255,0.06)",
+                    background: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)",
                     transition: "all 0.2s ease",
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(0,201,255,0.15)";
+                    e.currentTarget.style.background = isDark ? "rgba(0,201,255,0.18)" : "rgba(0,120,160,0.12)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "rgba(255,255,255,0.06)";
+                    e.currentTarget.style.background = isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)";
                   }}
                 >
                   <Icon size={16} />
+                  <span className="text-xs font-semibold">{label}</span>
                 </a>
               ))}
             </div>
