@@ -74,4 +74,4 @@
 
 ## Alcance de esta fase
 
-Esta auditoría documenta requisitos y riesgos. No cambia el script, no ejecuta migraciones, no crea ni actualiza documentos en MongoDB y no despliega servicios. La implementación técnica se realizará en una fase posterior, con pruebas y revisión en PR separado.
+Esta auditoría documenta requisitos y riesgos. No cambia el script, no ejecuta migraciones, no crea ni actualiza documentos en MongoDB y no despliega servicios. La implementación técnica se realizará en una fase posterior, con pruebas y revisión en PR separado. En la versión actual del migrador, el modo predeterminado ya es preview sin Mongo; cualquier acceso a Mongo requiere `--apply-mongo` explícito. Esta bandera es una barrera técnica, no sustituye la aprobación humana del contenido.
