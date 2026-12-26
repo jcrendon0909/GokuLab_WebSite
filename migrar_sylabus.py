@@ -566,14 +566,31 @@ def get_collections(cfg: Config) -> Tuple[MongoClient, Collection, Collection]:
     return client, cursos, conocimiento
 
 
+def _find_unique_document(col: Collection, query: Dict[str, Any], label: str) -> Optional[Dict[str, Any]]:
+    matches = list(col.find(query).limit(2))
+    if len(matches) > 1:
+        raise ValueError(f"Identidad ambigua: hay más de un curso con {label}. Se bloquea la migración.")
+    return matches[0] if matches else None
+
+
 def find_existing_course(col: Collection, slug: str, digest: str, filename: str) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    doc = col.find_one({"slug": slug})
+    # Un slug existente solo puede reutilizarse si coincide también el archivo o su hash.
+    # Evita actualizar arbitrariamente uno de los dos programas Gobernanza IA que comparten slug.
+    doc = _find_unique_document(col, {"slug": slug}, f"slug '{slug}'")
     if doc:
-        return doc, "slug"
-    doc = col.find_one({"_meta.hash": digest})
+        meta = doc.get("_meta") or {}
+        if meta.get("hash") == digest or meta.get("file_name") == filename:
+            return doc, "slug"
+        raise ValueError(
+            f"El slug '{slug}' ya pertenece a otro syllabus "
+            f"({meta.get('file_name') or 'archivo de origen desconocido'}). "
+            "Asigna una identidad/slug independiente antes de migrar."
+        )
+
+    doc = _find_unique_document(col, {"_meta.hash": digest}, f"hash '{digest}'")
     if doc:
         return doc, "hash"
-    doc = col.find_one({"_meta.file_name": filename})
+    doc = _find_unique_document(col, {"_meta.file_name": filename}, f"archivo '{filename}'")
     if doc:
         return doc, "file_name"
     return None, None
@@ -1010,6 +1027,10 @@ def process_file(
 
     try:
         existing, match_by = find_existing_course(cursos, path.stem, digest, path.name)
+    except ValueError as exc:
+        log_err(f"Identidad de curso ambigua para {path.name}: {exc}")
+        stats["errores"] += 1
+        return
     except PyMongoError as exc:
         log_err(f"Mongo no responde buscando {path.name}: {exc}")
         stats["errores"] += 1
