@@ -35,8 +35,7 @@ const rutas: Record<string, RutaConfig> = {
   preparatoriaAdolescentes: {
     title: "ReStart Preparatoria para adolescentes | GōkuLab",
     description: "Acompañamiento para adolescentes que desean retomar o concluir preparatoria. Diagnóstico académico, plan individual y seguimiento.",
-    audience: "Adolescentes",
-    level: "Preparatoria",
+      level: "Preparatoria",
     stage: "Adolescentes",
     headline: "Construye tu siguiente etapa: preparatoria.",
     intro: "Una ruta para adolescentes que pausaron la preparatoria, necesitan recuperar confianza académica o buscan una estrategia para continuar sus estudios.",
@@ -45,8 +44,7 @@ const rutas: Record<string, RutaConfig> = {
   preparatoriaAdultos: {
     title: "ReStart Preparatoria para adultos | GōkuLab",
     description: "Acompañamiento para personas adultas que desean retomar o concluir preparatoria. Diagnóstico, plan individual y orientación sobre opciones oficiales.",
-    audience: "Adultos",
-    level: "Preparatoria",
+      level: "Preparatoria",
     stage: "Adultos",
     headline: "Retoma la preparatoria. Abre nuevas posibilidades.",
     intro: "Una ruta para personas adultas que desean concluir la preparatoria y compatibilizar el estudio con sus responsabilidades personales y laborales.",
