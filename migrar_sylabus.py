@@ -16,12 +16,16 @@ Instalación:
     GROQ_MODEL       (opcional, default: openai/gpt-oss-120b)
 
 Uso:
-    python migrar_sylabus.py                  # incremental
-    python migrar_sylabus.py --dry-run        # simula sin escribir
-    python migrar_sylabus.py --force          # reprocesa todo (usa cache si existe)
-    python migrar_sylabus.py --no-cache       # ignora cache (gasta tokens Groq)
-    python migrar_sylabus.py --file x.pdf     # solo un archivo
-    python migrar_sylabus.py --limit 3        # máximo N archivos
+    python migrar_sylabus.py                  # PREVIEW JSON (sin MongoDB)
+    python migrar_sylabus.py --preview-json ./previews
+                                                # PREVIEW en carpeta elegida
+    python migrar_sylabus.py --apply-mongo     # habilita explícitamente persistencia
+    python migrar_sylabus.py --apply-mongo --dry-run
+                                                # simula sin escribir en Mongo
+    python migrar_sylabus.py --force           # reprocesa (solo junto a --apply-mongo)
+    python migrar_sylabus.py --no-cache        # ignora cache local de IA
+    python migrar_sylabus.py --file x.pdf      # solo un archivo
+    python migrar_sylabus.py --limit 3         # máximo N archivos
 """
 
 from __future__ import annotations
@@ -1090,7 +1094,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--folder", help="Carpeta con los sílabus (default: sylabus_pdfs)")
     p.add_argument("--file", help="Procesar solo este archivo (nombre exacto)")
     p.add_argument("--force", action="store_true", help="Reprocesar aunque el hash no cambie")
-    p.add_argument("--dry-run", action="store_true", help="No escribe en Mongo, solo simula")
+    p.add_argument("--dry-run", action="store_true", help="Con --apply-mongo, simula sin escribir en Mongo")
+    p.add_argument(
+        "--apply-mongo", action="store_true",
+        help="Habilita explícitamente la conexión y persistencia en MongoDB; sin esta bandera solo genera previews",
+    )
     p.add_argument("--no-cache", action="store_true", help="Ignora la cache local de IA")
     p.add_argument("--limit", type=int, help="Procesar como máximo N archivos")
     p.add_argument(
@@ -1115,9 +1123,26 @@ def collect_files(cfg: Config) -> List[Path]:
     return files
 
 
+def resolve_execution_mode(args: argparse.Namespace) -> Tuple[str, Optional[Path]]:
+    """La persistencia en Mongo requiere opt-in explícito; el modo predeterminado es preview."""
+    if args.apply_mongo and args.preview_json:
+        raise ValueError("--apply-mongo y --preview-json son modos excluyentes.")
+    if args.dry_run and not args.apply_mongo:
+        raise ValueError("--dry-run requiere --apply-mongo; sin esa bandera se genera preview.")
+    if args.apply_mongo:
+        return "mongo", None
+    return "preview", Path(args.preview_json).expanduser() if args.preview_json else Path("previews_sylabus")
+
+
 def main() -> None:
     args = parse_args()
     cfg = Config(args)
+    try:
+        mode, preview_dir = resolve_execution_mode(args)
+    except ValueError as exc:
+        raise SystemExit(f"Error de configuración: {exc}")
+    if mode == "preview":
+        cfg.preview_json_dir = preview_dir
 
     print(paint("\n╔══════════════════════════════════════════════╗", C.MAGENTA))
     print(paint("║  GōkuLab · Migrador incremental de sílabus  ║", C.MAGENTA))
