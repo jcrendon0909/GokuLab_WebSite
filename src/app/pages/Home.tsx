@@ -5,7 +5,7 @@ import { SocialMediaFeed } from "../components/SocialMediaFeed";
 import { SEO } from "../components/SEO";
 import { HOME_IMAGES, GALERIA_HOME_IMAGES } from "../../Data/images";
 import {
-  ArrowRight, MessageCircle, Sparkles, Play, Code2, Rocket, ShieldCheck, Globe, Compass, BookOpenCheck, GraduationCap
+  ArrowRight, MessageCircle, CalendarDays, Sparkles, Play, Code2, Rocket, ShieldCheck, Globe, Compass, BookOpenCheck, GraduationCap
 } from "lucide-react";
 
 export function Home() {
@@ -21,7 +21,7 @@ export function Home() {
           "name": "GōkuLab",
           "url": "https://gokulab.mx",
           "logo": "https://media.gokulab.mx/Galery/algorithmics-logo.png",
-          "description": "Espacio educativo donde niñas, niños, jóvenes y adultos descubren la tecnología como herramienta para imaginar, crear y transformar su realidad.",
+          "description": "Ecosistema de transformación humana que desarrolla creatividad, innovación y capacidades en personas y organizaciones; la tecnología es una herramienta al servicio de las personas.",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Av. Adolfo López Mateos 201-418, Sta Cruz Acatlán",
@@ -82,7 +82,7 @@ export function Home() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-colors text-lg backdrop-blur-md"
                 >
-                  <MessageCircle size={20} className="text-[#00C9FF]" />
+                  <CalendarDays size={20} className="text-[#00C9FF]" />
                   Agenda una clase muestra o visita
                 </a>
                 <a
