@@ -16,9 +16,9 @@ The website must sell outcomes and ongoing learning relationships, not merely li
 
 ## Commercial architecture
 
-1. **Membresías / suscripciones** — recurring relationship and continuous access to a learning pathway. Do not publish prices, included hours, cancellation terms, guarantees or benefits until confirmed against the actual commercial offer.
+1. **Membresías / suscripciones** — strategic concept for a recurring learning relationship. The commercial offer is not yet defined; do not publish prices, included hours, cancellation terms, guarantees or benefits until confirmed. Courses and workshops retain their own commercial conditions.
 2. **Rutas de aprendizaje** — children, adolescents, adults and organizations, powered by the existing dynamic course catalog.
-3. **ReStart** — a dedicated educational re-engagement program for adolescents and adults who interrupted upper-secondary or higher education. The exact program scope, pathway, prerequisites, delivery and any relationship to SEP/accredited providers must be transcribed from the approved Sylabius before publication. GōkuLab must not imply that it itself issues official SEP certificates or credentials unless that is explicitly documented.
+3. **ReStart** — four independent routes: secundaria para adolescentes, secundaria para adultos, preparatoria para adolescentes y preparatoria para adultos. Every route includes diagnosis, an individual plan, academic support, personal development and follow-up. Do not impose a universal duration: the plan depends on prior studies, individual needs and the applicable official accreditation pathway. GōkuLab accompanies and guides; it does not issue official SEP/INEA certificates or accredit studies.
 4. **Acompañamiento académico** — homework assistance, tutoring and subject regularization. Subject coverage, ages, modality, schedule, group/individual format and prices must come from the approved operational offer; no invented commitments.
 5. **Programas para empresas** — capability development and learning programs. Keep BehaviorLab's consulting/governance positioning distinct to avoid SEO cannibalization.
 
@@ -43,6 +43,10 @@ Core landing pages:
 - /cursos/adultos
 - /cursos/empresas
 - /restart
+- /restart/secundaria/adolescentes
+- /restart/secundaria/adultos
+- /restart/preparatoria/adolescentes
+- /restart/preparatoria/adultos
 - /apoyo-academico
 - /regularizacion
 - /ayudantias
@@ -120,8 +124,7 @@ The repo already references R2 through `https://media.gokulab.mx/`; this does no
 
 ## Blocking facts to validate before public claims
 
-- Exact ReStart curriculum and conditions from the approved Sylabius.
-- Which levels of upper-secondary / higher education are covered and the actual academic pathway / partner, if any.
+- The official accreditation options, current requirements and institutions applicable to each ReStart case. The four GōkuLab support routes are already defined; duration is individualized.
 - Academic-support subjects, ages, modality, availability and service model.
 - Membership tiers, included services, renewal/cancellation, price and payment flow.
 - Which services are available online nationwide versus in-person at existing locations.
