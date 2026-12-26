@@ -4,7 +4,7 @@ import { SEO } from "../components/SEO";
 import { AnimatedSection } from "../components/AnimatedSection";
 
 const WHATSAPP = "https://wa.me/5612668168?text=Hola%2C%20quiero%20consultar%20grupos%2C%20horarios%20y%20disponibilidad%20de%20apoyo%20acad%C3%A9mico.";
-const APPOINTMENT_URL = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0Broyf7qeeDcsD7VXMCW3GyUFD8xP-BjEG2YvwupZ8Px2OMMYyxlhlgT0fif2Oh0LbvuiB2EXd";
+const APPOINTMENT_URL = "https://tinyurl.com/AgendarCitaGokulab";
 
 const services = [
   { icon: BookOpen, title: "Ayudantías y apoyo con tareas", text: "Acompañamiento para comprender los temas, organizar el trabajo escolar y avanzar con mayor autonomía." },
