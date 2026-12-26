@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, Compass, MessageCircle, Sparkles, Users, Lightbulb, Rocket } from "lucide-react";
+import { ArrowRight, Compass, MessageCircle, Users, Lightbulb, Rocket } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { AnimatedSection } from "../components/AnimatedSection";
 
