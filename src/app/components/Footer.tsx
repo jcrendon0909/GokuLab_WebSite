@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Instagram, Youtube, Mail, Phone, MapPin, Facebook, MessageCircle, CalendarDays } from "lucide-react";
+import { Instagram, Linkedin, Mail, Phone, MapPin, Facebook, MessageCircle, CalendarDays } from "lucide-react";
 import { useTheme } from "next-themes";
 import logoGoku from "../../assets/logo.png";
 
@@ -106,15 +106,17 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { Icon: Instagram, href: "https://www.instagram.com/goku_lab/" },
-                { Icon: Facebook, href: "https://www.facebook.com/GokuLabMx/" },
-                { Icon: Youtube, href: "#" },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/gokulab_mx/" },
+                { Icon: Facebook, label: "Facebook", href: "https://www.facebook.com/GokuLabMexico" },
+                { Icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/company/gokulab/" },
+              ].map(({ Icon, label, href }) => (
                 <a
-                  key={i}
+                  key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
                   className="w-9 h-9 rounded-xl flex items-center justify-center text-white/50 hover:text-white"
                   style={{
                     background: "rgba(255,255,255,0.06)",

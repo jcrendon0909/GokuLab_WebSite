@@ -1,11 +1,41 @@
 import { useState, useEffect } from "react";
 import { AnimatedSection } from "./AnimatedSection";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 
 interface FacebookPost {
   id: string;
   message?: string;
   full_picture?: string;
   permalink_url?: string;
+}
+
+const socialProfiles = [
+  { name: "Facebook", href: "https://www.facebook.com/GokuLabMexico", Icon: Facebook },
+  { name: "Instagram", href: "https://www.instagram.com/gokulab_mx/", Icon: Instagram },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/gokulab/", Icon: Linkedin },
+];
+
+function SocialProfilesFallback({ message }: { message: string }) {
+  return (
+    <div className="text-center py-10 text-gray-400">
+      <p className="mb-5">{message}</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        {socialProfiles.map(({ name, href, Icon }) => (
+          <a
+            key={name}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visitar GōkuLab en ${name}`}
+            className="inline-flex items-center gap-2 rounded-xl px-4 py-3 bg-white/10 text-white hover:bg-white/20 transition-colors"
+          >
+            <Icon size={18} />
+            <span>{name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function SocialMediaFeed() {
@@ -64,20 +94,11 @@ export function SocialMediaFeed() {
   }
 
   if (error) {
-    return (
-      <div className="text-center py-10 text-red-500 bg-red-50 dark:bg-red-900/10 rounded-xl max-w-lg mx-auto">
-        <p className="font-bold">⚠️ Error al cargar el feed</p>
-        <p className="text-sm">{error}</p>
-      </div>
-    );
+    return <SocialProfilesFallback message="No pudimos cargar las publicaciones automáticamente. Sigue nuestras cuentas oficiales." />;
   }
 
   if (posts.length === 0) {
-    return (
-      <div className="text-center py-10 text-gray-500">
-        No hay publicaciones recientes con imágenes.
-      </div>
-    );
+    return <SocialProfilesFallback message="Conoce nuestras actividades y novedades en las redes oficiales de GōkuLab." />;
   }
 
   return (

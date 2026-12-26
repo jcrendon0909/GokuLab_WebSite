@@ -9,6 +9,9 @@ on:
       - main
     paths:
       - "src/app/pages/Contacto.tsx"
+      - "src/app/components/Footer.tsx"
+      - "src/app/components/SocialMediaFeed.tsx"
+      - "index.html"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/validate-contact-pr.yml"
