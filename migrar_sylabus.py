@@ -576,7 +576,10 @@ def _find_unique_document(col: Collection, query: Dict[str, Any], label: str) ->
 def find_existing_course(col: Collection, slug: str, digest: str, filename: str) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     # Un slug existente solo puede reutilizarse si coincide también el archivo o su hash.
     # Evita actualizar arbitrariamente uno de los dos programas Gobernanza IA que comparten slug.
-    doc = _find_unique_document(col, {"slug": slug}, f"slug '{slug}'")
+    # El frontend normaliza los identificadores a minúsculas; por eso la identidad
+    # debe ser única también sin distinguir mayúsculas/minúsculas.
+    normalized_slug = re.compile(rf"^{re.escape(slug)}$", re.IGNORECASE)
+    doc = _find_unique_document(col, {"slug": normalized_slug}, f"slug '{slug}' (sin distinguir mayúsculas)")
     if doc:
         meta = doc.get("_meta") or {}
         if meta.get("hash") == digest or meta.get("file_name") == filename:
