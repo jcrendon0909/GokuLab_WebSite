@@ -67,7 +67,7 @@ Estas 20 sesiones son una decisión particular de esta familia, no una regla gen
 
 ## 5. Orden de remediación recomendado
 
-1. **Identidad:** separar Gobernanza IA 60 min y 12 semanas con slugs únicos; revisar posible duplicidad de Administración de Proyectos.
+1. **Identidad:** separar Gobernanza IA 60 min y 12 semanas; los slugs actuales difieren solo por capitalización y `idCurso` está duplicado. Confirmar reglas de normalización/lookup en API, MongoDB y chatbot antes de definir nuevos IDs/URLs. Revisar posible duplicidad de Administración de Proyectos.
 2. **Correcciones respaldadas:** IA Zero to Hero (25–55 años, 54 h), Design Thinking en el Aula (docentes/adultos; edad sin dato), Ciber Seguridad Niños (audiencia kids), Programación Visual Avanzada (36 lecciones).
 3. **Datos no demostrados:** Prompt Engineering, Diseño 2D a 3D, Robótica y Creadores Digitales 32 sesiones; obtener aprobación o syllabus faltante.
 4. **Variantes:** Unity, Roblox, Video-blogging, MathXplorer y ReStart; modelar versiones/rutas en vez de aplanarlas en una sola duración.
