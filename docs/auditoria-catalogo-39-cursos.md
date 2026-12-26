@@ -19,7 +19,7 @@
 - Registros: **39**.
 - Distribución de precio actual (no equivale a clasificación comercial): `0`: 1; `1600`: 26; `1800`: 8; `2000`: 3; `2500`: 1.
 - Los 39 registros del snapshot aparecen con `publicable: true`; esto no se interpreta como autorización de publicación ni se cambia en esta auditoría.
-- Hay una colisión de slug en `taller-gobernanza-IA-ciberseguridad`: taller de 60 minutos y programa corporativo de 12 semanas.
+- Hay una colisión de identidad de slug al normalizar a minúsculas: `taller-gobernanza-IA-ciberseguridad` (60 minutos) y `taller-gobernanza-ia-ciberseguridad` (12 semanas). Aunque difieren en mayúsculas/minúsculas, el frontend normaliza ambos identificadores a minúsculas y puede resolverlos como la misma ruta.
 - Se detectaron campos de edad/audiencia que requieren validación humana, además de discrepancias entre duración, sesiones, módulos y lecciones.
 
 ## Matriz de los 39 registros
@@ -89,7 +89,7 @@ Los dos registros actuales son antecedentes. No borrarlos ni modificarlos durant
 
 ## Secuencia de resolución
 
-1. Resolver identidad y slugs duplicados sin tocar datos productivos.
+1. Resolver identidad y slugs duplicados, incluyendo colisiones sin distinguir mayúsculas/minúsculas, sin tocar datos productivos.
 2. Validar con criterio académico las duraciones, sesiones, módulos y lecciones.
 3. Validar edad y audiencias objetivo, especialmente los casos señalados.
 4. Aprobar tipo de oferta (recurrente, taller, programa corporativo u otra) por curso.
@@ -104,3 +104,37 @@ Los dos registros actuales son antecedentes. No borrarlos ni modificarlos durant
 - No se ha ejecutado el proceso de migración.
 - No se ha cambiado el catálogo publicado ni desplegado nada.
 - Cualquier cambio de código se hará en una rama y PR; cualquier escritura de datos o despliegue requiere autorización expresa.
+
+
+## Hallazgos adicionales de integración confirmados en código
+
+**Revisión estática:** `src/Data/courseService.ts` y `src/Data/images.ts` en `main`. No se hicieron llamadas de escritura ni cambios en producción.
+
+### 1. Normalización de audiencia en frontend — riesgo alto
+`courseService.ts` convierte el id/slug a minúsculas y, si `targetAudience` falta o está vacío, aplica una tabla de fallback y finalmente `["kids"]`. Esto contradice la regla aprobada de no inventar audiencia. El registro `taller-design-thinking` tiene `targetAudience: []` y `audiencia_principal: adults`, además de edad `6 a 1 años`. No corregirlo automáticamente: necesita resolución académica/comercial humana.
+
+### 2. Precio cero y defaults — riesgo alto
+`courseService.ts` evalúa `precio_desde` mediante una condición truthy. Un cero se transforma en ausencia de precio, aunque no se debe interpretar automáticamente como gratis ni como inválido. El mapper también asigna tecnologías genéricas cuando faltan. Debe preservar el dato original y dejar la decisión comercial como pendiente, sin fabricar información.
+
+### 3. Identidad de Gobernanza IA — riesgo alto
+Los dos registros del snapshot tienen slugs que solo difieren por capitalización: `taller-gobernanza-IA-ciberseguridad` y `taller-gobernanza-ia-ciberseguridad`. `courseService.ts` normaliza ambos a minúsculas para búsqueda. El migrador de esta rama ya bloquea coincidencias duplicadas sin distinguir mayúsculas/minúsculas y exige que archivo/hash coincidan para reutilizar una identidad. Los slugs finales independientes siguen pendientes de aprobación humana.
+
+### 4. Claves R2 — discrepancia entre fuentes, existencia no verificada
+`courseService.ts` prioriza `imgKey` / `imagen_key` de Mongo y solo deriva `<slug>.jpg` si faltan. `src/Data/images.ts` conserva un mapa alterno `CURSOS` con algunas claves distintas a las declaradas en el JSON. Ejemplos:
+- `taller-design-thinking`: JSON `trabajo-en-equipo1.jpg`; el mapa alterno no incluye este curso.
+- `taller-gobernanza-IA-ciberseguridad`: JSON `gobernanza_ciberseguridad.jpg`; el mapa alterno usa `capacitacion-orporativa.jpeg`.
+- `taller-creatividad`: JSON `taller-creatividad.jpg`; coincide con el mapa alterno.
+
+Esto confirma una divergencia de configuración, **no** que un objeto R2 esté roto. No se ha verificado existencia HTTP de los objetos ni el inventario del bucket. No cambiar ni renombrar claves; primero generar una matriz slug → clave Mongo → clave fallback → resultado de verificación R2.
+
+### 5. Conteos y revisión de datos
+- Los 39 registros del archivo tienen claves de imagen declaradas; eso no confirma que los objetos existan en R2.
+- La colisión de Gobernanza IA debe contarse después de normalizar slug a minúsculas, no solo con comparación exacta.
+- No se debe convertir automáticamente ningún registro con `publicable: true` en publicado definitivo sin revisar su oferta, precio, audiencia, identidad y activos.
+
+## Cambios técnicos incorporados en esta rama
+- Migrador en modo preview por defecto; Mongo requiere `--apply-mongo` explícito.
+- `--apply-mongo --dry-run` permite simulación sin escritura.
+- La búsqueda de identidad bloquea slugs ambiguos y colisiones sin distinguir mayúsculas/minúsculas.
+- Las pruebas incluyen modo preview, opt-in de Mongo y colisiones de identidad.
+- CI del commit anterior de modo preview pasó; las pruebas del último cambio de colisión case-insensitive están pendientes de ejecución al actualizarse esta rama.
