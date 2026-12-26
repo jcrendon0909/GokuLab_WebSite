@@ -131,10 +131,10 @@
           "current": "taller-gobernanza-IA-ciberseguridad",
           "proposed": "taller-gobernanza-ia-ciberseguridad-60-min",
           "status": "identity_proposal",
-          "evidence": "Original PDF describes a standalone 60-minute session for IT and cybersecurity leaders."
+          "evidence": "The 60-minute record currently uses `taller-gobernanza-IA-ciberseguridad`; the 12-week record uses `taller-gobernanza-ia-ciberseguridad`. They differ only by case, while both records share the same exact idCurso. Original PDF describes a standalone 60-minute session for IT and cybersecurity leaders."
         },
         "corporate12weekSlug": {
-          "current": "taller-gobernanza-IA-ciberseguridad",
+          "current": "taller-gobernanza-ia-ciberseguridad",
           "proposed": "programa-gobernanza-ia-ciberseguridad-12-semanas",
           "status": "identity_proposal",
           "evidence": "DOCX describes a distinct corporate program: 12 weekly classes of 90 minutes, 18 hours total."
