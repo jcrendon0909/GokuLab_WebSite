@@ -32,7 +32,7 @@ export function Footer() {
             className="text-white dark:text-white light:text-gray-900 mb-4 transition-colors duration-300"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", fontWeight: 800 }}
           >
-            ¿Listo para desbloquear el{" "}
+            ¿Listo para crear tu siguiente{" "}
             <span
               style={{
                 background: "linear-gradient(90deg, #00C9FF, #7C3AED)",
@@ -40,7 +40,7 @@ export function Footer() {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              superpoder
+              posibilidad
             </span>{" "}
             de la tecnología?
           </h2>
@@ -48,11 +48,11 @@ export function Footer() {
             className="text-white/60 dark:text-white/60 light:text-gray-600 mb-8 transition-colors duration-300"
             style={{ fontSize: "1.1rem" }}
           >
-            Agenda una masterclass gratuita y descubre el camino perfecto para ti.
+            Agenda una clase muestra, visita o conversación de orientación para conocer la ruta adecuada.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href=" https://tinyurl.com/AgendarCitaGokulab"
+              href="https://tinyurl.com/AgendarCitaGokulab"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-bold"
@@ -69,7 +69,7 @@ export function Footer() {
               }}
             >
               <MessageCircle size={20} />
-              Agendar tu cita hoy
+              Agendar clase muestra o visita
             </a>
             <Link
               to="/cursos"
