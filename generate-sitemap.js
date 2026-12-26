@@ -23,7 +23,7 @@ async function generateSEOAssets() {
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
     
-    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/restart/adolescentes', '/restart/adultos', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
+    const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/restart/secundaria/adolescentes', '/restart/secundaria/adultos', '/restart/preparatoria/adolescentes', '/restart/preparatoria/adultos', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
     staticRoutes.forEach(route => {
       xml += `  <url>\n    <loc>${BASE_URL}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
     });
@@ -54,14 +54,24 @@ async function generateSEOAssets() {
       }
       ,
       {
-        path: 'restart/adolescentes',
-        title: 'ReStart para adolescentes | Retoma secundaria o preparatoria | GōkuLab',
-        description: 'Programa de reincorporación y acompañamiento educativo para adolescentes que interrumpieron secundaria o preparatoria o necesitan reconectar con el aprendizaje.'
+        path: 'restart/secundaria/adolescentes',
+        title: 'ReStart Secundaria para adolescentes | GōkuLab',
+        description: 'Acompañamiento individual para adolescentes que desean retomar o concluir secundaria. Diagnóstico, plan de aprendizaje y orientación sobre opciones oficiales.'
       },
       {
-        path: 'restart/adultos',
-        title: 'ReStart Adultos | Retoma tus estudios y actualiza tus habilidades | GōkuLab',
-        description: 'ReStart Adultos acompaña a personas que desean concluir secundaria o preparatoria, recuperar conocimientos y actualizar sus habilidades digitales.'
+        path: 'restart/secundaria/adultos',
+        title: 'ReStart Secundaria para adultos | GōkuLab',
+        description: 'Acompañamiento para personas adultas que desean retomar o concluir secundaria. Diagnóstico, plan individual y orientación sobre alternativas oficiales.'
+      },
+      {
+        path: 'restart/preparatoria/adolescentes',
+        title: 'ReStart Preparatoria para adolescentes | GōkuLab',
+        description: 'Acompañamiento para adolescentes que desean retomar o concluir preparatoria. Diagnóstico académico, plan individual y seguimiento.'
+      },
+      {
+        path: 'restart/preparatoria/adultos',
+        title: 'ReStart Preparatoria para adultos | GōkuLab',
+        description: 'Acompañamiento para personas adultas que desean retomar o concluir preparatoria. Diagnóstico, plan individual y orientación sobre opciones oficiales.'
       }
     ];
 
