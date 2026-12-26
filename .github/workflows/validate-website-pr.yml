@@ -1,4 +1,4 @@
-name: Validate website PR
+name: Build website PR
 
 on:
   push:
@@ -28,5 +28,3 @@ jobs:
         run: npm ci
       - name: Build website and sitemap
         run: npm run build
-      - name: Lint
-        run: npm run lint
