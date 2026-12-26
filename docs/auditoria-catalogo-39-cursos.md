@@ -137,4 +137,4 @@ Esto confirma una divergencia de configuración, **no** que un objeto R2 esté r
 - `--apply-mongo --dry-run` permite simulación sin escritura.
 - La búsqueda de identidad bloquea slugs ambiguos y colisiones sin distinguir mayúsculas/minúsculas.
 - Las pruebas incluyen modo preview, opt-in de Mongo y colisiones de identidad.
-- CI del commit anterior de modo preview pasó; las pruebas del último cambio de colisión case-insensitive están pendientes de ejecución al actualizarse esta rama.
+- CI del commit `faedbeafb3da8632d54e2778767b5b825ea94c60` pasó: compilación del migrador y 18 pruebas unitarias aprobadas, incluida la colisión de slugs sin distinguir mayúsculas/minúsculas. La actualización documental posterior no cambia código.
