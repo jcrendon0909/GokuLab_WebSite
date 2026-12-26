@@ -73,3 +73,7 @@
 - **Bloque E — integración:** solo tras aprobación, preparar cambios en una rama/PR y revisar impacto en API, catálogo, chatbot, sitemap y SEO.
 
 **Límites de esta entrega:** no se modificó el JSON fuente, MongoDB, R2, API, frontend ni producción. Solo se incorpora esta matriz documental a la rama de auditoría.
+
+## Evidencia documental complementaria
+
+Se contrastaron los registros con 22 PDF y 35 DOCX extraídos de `sylabus_pdfs/`. La revisión identificó correcciones respaldadas por fuente y variantes/ofertas sin registro propio. Consulta el [cruce completo de syllabus y discrepancias](evidencia-syllabus-y-discrepancias.md), que documenta hallazgos por curso, fuentes huérfanas, discrepancias y el orden de remediación. Esta evidencia no autoriza escrituras en MongoDB ni publicación.
