@@ -34,6 +34,7 @@ jobs:
           from docx import Document
           import json
 
+          NL = chr(10)
           root = Path("sylabus_pdfs")
           out = Path("syllabus-text-all")
           out.mkdir(exist_ok=True)
@@ -47,10 +48,10 @@ jobs:
                   extracted = page.extract_text() or ""
                   if not extracted.strip():
                       empty_pages.append(number)
-                  pages.append(f"\\n\\n===== PÁGINA {number} =====\\n\\n" + extracted)
+                  pages.append(f"{NL}{NL}===== PÁGINA {number} ====={NL}{NL}" + extracted)
               extracted_text = "".join(pages).strip()
               target = out / (path.stem + ".txt")
-              target.write_text(extracted_text + "\\n", encoding="utf-8")
+              target.write_text(extracted_text + NL, encoding="utf-8")
               report.append({
                   "file": path.as_posix(),
                   "format": "pdf",
@@ -71,10 +72,10 @@ jobs:
               for table_index, table in enumerate(doc.tables, start=1):
                   blocks.append(f"===== TABLA {table_index} =====")
                   for row in table.rows:
-                      blocks.append(" | ".join(cell.text.replace("\\n", " / ").strip() for cell in row.cells))
-              extracted_text = "\\n".join(blocks).strip()
+                      blocks.append(" | ".join(cell.text.replace(NL, " / ").strip() for cell in row.cells))
+              extracted_text = NL.join(blocks).strip()
               target = out / (path.stem + "-original.txt")
-              target.write_text(extracted_text + "\\n", encoding="utf-8")
+              target.write_text(extracted_text + NL, encoding="utf-8")
               report.append({
                   "file": path.as_posix(),
                   "format": "docx",
@@ -86,7 +87,7 @@ jobs:
               })
 
           (out / "extraction-report.json").write_text(
-              json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(report, ensure_ascii=False, indent=2) + NL,
               encoding="utf-8",
           )
           print(json.dumps(report, ensure_ascii=False, indent=2))
