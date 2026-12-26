@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Instagram, Youtube, Mail, Phone, MapPin, Facebook, MessageCircle } from "lucide-react";
+import { Instagram, Youtube, Mail, Phone, MapPin, Facebook, MessageCircle, CalendarDays } from "lucide-react";
 import { useTheme } from "next-themes";
 import logoGoku from "../../assets/logo.png";
 
@@ -32,34 +32,24 @@ export function Footer() {
             className="text-white dark:text-white light:text-gray-900 mb-4 transition-colors duration-300"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", fontWeight: 800 }}
           >
-            ¿Listo para desbloquear el{" "}
-            <span
-              style={{
-                background: "linear-gradient(90deg, #00C9FF, #7C3AED)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              superpoder
-            </span>{" "}
-            de la tecnología?
+            ¿Listo para transformar tus ideas en posibilidades?
           </h2>
           <p
             className="text-white/60 dark:text-white/60 light:text-gray-600 mb-8 transition-colors duration-300"
             style={{ fontSize: "1.1rem" }}
           >
-            Agenda una masterclass gratuita y descubre el camino perfecto para ti.
+            Agenda una clase muestra, visita o conversación de orientación para conocer la ruta adecuada.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href=" https://tinyurl.com/AgendarCitaGokulab"
+              href="https://tinyurl.com/AgendarCitaGokulab"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-white font-bold"
               style={{
-                background: "#25D366",
+                background: "linear-gradient(135deg, #00C9FF, #7C3AED)",
                 transition: "all 0.2s ease",
-                boxShadow: "0 4px 20px rgba(37,211,102,0.3)",
+                boxShadow: "0 4px 20px rgba(0,201,255,0.25)",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "scale(1.03)";
@@ -68,8 +58,8 @@ export function Footer() {
                 e.currentTarget.style.transform = "scale(1)";
               }}
             >
-              <MessageCircle size={20} />
-              Agendar tu cita hoy
+              <CalendarDays size={20} />
+              Agendar clase muestra o visita
             </a>
             <Link
               to="/cursos"
@@ -112,8 +102,7 @@ export function Footer() {
               </Link>
             </div>
             <p className="text-white/50 dark:text-white/50 light:text-gray-600 text-sm leading-relaxed mb-5 transition-colors duration-300">
-              Academia tecnológica para niñas, niños, adolescentes, adultos y empresas.
-              Creemos en superpoderes para un superfuturo.
+              Transformamos personas y organizaciones para desarrollar mentes creativas. Educación, innovación y tecnología al servicio de las personas.
             </p>
             <div className="flex gap-3">
               {[
@@ -156,7 +145,7 @@ export function Footer() {
               {[
                 { label: "Niñas, niños y adolescentes", href: "/cursos/ninos" },
                 { label: "Para adultos", href: "/cursos/adultos" },
-                { label: "Para empresas y gobierno", href: "/capacitaciones" },
+                { label: "Para empresas y gobierno", href: "/cursos/empresas" },
               ].map((item) => (
                 <Link
                   key={item.href + item.label}
@@ -184,7 +173,10 @@ export function Footer() {
                 { label: "Metodología", href: "/metodologia" },
                 { label: "Diagnóstico", href: "/test" },
                 { label: "Eventos", href: "/eventos" },
-                { label: "Apoyos", href: "/becas" },
+                { label: "Membresías", href: "/membresias" },
+                { label: "GōkuLab ReStart", href: "/restart" },
+                { label: "Ayudantías y regularización", href: "/apoyo-academico" },
+                { label: "Apoyos y becas", href: "/becas" },
                 { label: "Contacto", href: "/contacto" },
                 { label: "Sistema de gestión académica", href: "https://Horarios.gokulab.mx" },
                 { label: "Test de inteligencias múltiples y emprendimiento", href: "https://test.gokulab.mx" },
