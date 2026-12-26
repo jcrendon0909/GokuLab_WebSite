@@ -13,23 +13,36 @@ type NavLink = {
 
 const navLinks: NavLink[] = [
   { labelKey: "nav.home", href: "/", label: "Inicio" },
-  { labelKey: "nav.about", href: "/nosotros", label: "Nosotros" },
-  { labelKey: "nav.memberships", href: "/membresias", label: "Membresías" },
-  { labelKey: "nav.restart", href: "/restart", label: "ReStart" },
-  { labelKey: "nav.academic", href: "/apoyo-academico", label: "Apoyo académico" },
   {
-    labelKey: "nav.courses",
+    labelKey: "nav.explore",
     href: "/cursos",
-    label: "Cursos",
+    label: "Explora",
     dropdown: [
-      { label: "🧒 Niñas, niños y adolescentes", href: "/cursos/ninos" },
-      { label: "👨‍💼 Para adultos", href: "/cursos/adultos" },
-      { label: "🏢 Empresas y gobierno", href: "/cursos/empresas" }, // 🔥 FIX: Ahora apunta a GōkuLab
+      { label: "Todos los cursos", href: "/cursos" },
+      { label: "Niñas y niños", href: "/cursos/ninos" },
+      { label: "Adolescentes", href: "/cursos/adolescentes" },
+      { label: "Adultos", href: "/cursos/adultos" },
+      { label: "Empresas", href: "/cursos/empresas" },
+      { label: "Diagnóstico", href: "/test" },
     ],
   },
-  { labelKey: "nav.methodology", href: "/metodologia", label: "Metodología" },
+  {
+    labelKey: "nav.transformation",
+    href: "/metodologia",
+    label: "Transformación",
+    dropdown: [
+      { label: "Metodología", href: "/metodologia" },
+      { label: "ReStart: cuatro rutas", href: "/restart" },
+      { label: "Secundaria adolescentes", href: "/restart/secundaria/adolescentes" },
+      { label: "Secundaria adultos", href: "/restart/secundaria/adultos" },
+      { label: "Preparatoria adolescentes", href: "/restart/preparatoria/adolescentes" },
+      { label: "Preparatoria adultos", href: "/restart/preparatoria/adultos" },
+      { label: "Apoyo académico", href: "/apoyo-academico" },
+      { label: "Aprendizaje continuo", href: "/membresias" },
+    ],
+  },
   { labelKey: "nav.events", href: "/eventos", label: "Eventos" },
-  { labelKey: "nav.support", href: "/becas", label: "Apoyos" },
+  { labelKey: "nav.about", href: "/nosotros", label: "Nosotros" },
   { labelKey: "nav.contact", href: "/contacto", label: "Contacto" },
 ];
 
@@ -206,7 +219,7 @@ export function Header() {
             borderTop: "1px solid rgba(0,0,0,0.1)",
           }}
         >
-          <div className="px-4 py-4 flex flex-col gap-1">
+          <div className="px-4 py-4 flex flex-col gap-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
             {navLinks.map((link) => (
               <div key={link.href}>
                 <Link
@@ -238,12 +251,17 @@ export function Header() {
                 )}
               </div>
             ))}
-            <Link
-              to="/contacto"
+            <a
+              href="https://tinyurl.com/AgendarCitaGokulab"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-2 text-center px-5 py-3 rounded-xl text-white font-semibold"
               style={{ background: "linear-gradient(135deg, #00C9FF, #7C3AED)" }}
             >
-              Agendar masterclass gratuita
+              Agendar clase muestra o visita
+            </a>
+            <Link to="/contacto" className="text-center px-5 py-3 rounded-xl text-gray-700 border border-gray-200 font-semibold">
+              Hablar con un asesor
             </Link>
           </div>
         </div>
