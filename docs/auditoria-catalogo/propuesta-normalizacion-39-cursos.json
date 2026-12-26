@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "documentType": "catalog-normalization-proposal",
+  "repository": "jcrendon0909/GokuLab_WebSite",
+  "sourceBranch": "main",
+  "sourceFile": "chatbot_Goku_lab.cursos.json",
+  "sourceFileSha": "47881d656c2c89ba9049e2ffa0a6f3861408b46f",
+  "createdFrom": "22 PDF and 35 DOCX syllabus sources extracted on 2026-12-26",
+  "status": "review_only",
+  "migrationAllowed": false,
+  "mongoWriteAllowed": false,
+  "publicationAllowed": false,
+  "rules": [
+    "This file is a proposal only; never import it directly.",
+    "Human-approved decisions are preserved and outrank conflicting legacy source files.",
+    "Unknown values remain null or pending; do not infer missing data.",
+    "Prices and publication state are not approved by syllabus evidence.",
+    "Do not change R2 keys or public URLs as a side effect of normalization."
+  ],
+  "proposals": [
+    {
+      "course": "Creadores Digitales Integrales: El Arte Detrás del Código",
+      "currentSlug": "taller-creatividad",
+      "fields": {
+        "duracion": {
+          "current": "4 sesiones (6 horas)",
+          "proposed": "32 sesiones",
+          "status": "approved_human_override",
+          "evidence": "Decision explicitly approved by GōkuLab; the located PDF is an older 4-session community workshop and does not substantiate the 32-session syllabus."
+        },
+        "offerType": {
+          "current": null,
+          "proposed": "recurring_candidate",
+          "status": "approved_candidate_not_final",
+          "evidence": "Human correction identifies it as a recurring-course candidate; confirm billing cadence and syllabus before commercial publication."
+        },
+        "price": {
+          "current": 0,
+          "proposed": null,
+          "status": "pending",
+          "evidence": "Do not interpret legacy zero as free."
+        }
+      },
+      "blockingItems": ["Obtain or approve the complete 32-session syllabus.", "Approve price and monthly billing."]
+    },
+    {
+      "course": "Transforma tu Trabajo: Crea Retos Mágicos con IA",
+      "currentSlug": "taller-prompt-engeneering",
+      "fields": {
+        "nombreCurso": {
+          "current": "Transforma tu Trabajo: Crea Retos Mágicos con IA",
+          "proposed": "Transforma tu Clase: Crea retos que encienden la imaginación e incentiven la creatividad",
+          "status": "source_mismatch_pending_human_confirmation",
+          "evidence": "The PDF source uses the proposed classroom-focused title and is directed to teachers."
+        },
+        "targetAudience": {
+          "current": ["adults", "teens"],
+          "proposed": ["adults"],
+          "status": "source_backed_pending_confirmation",
+          "evidence": "The source is for teachers/educators; no teen audience is documented."
+        },
+        "duracion": {
+          "current": "6 sesiones (3 horas)",
+          "proposed": null,
+          "status": "unsupported_by_source",
+          "evidence": "The PDF does not specify session count or total duration."
+        },
+        "edad_dirigida": {
+          "current": "Adultos (18‑45 años)",
+          "proposed": null,
+          "status": "unsupported_by_source",
+          "evidence": "The PDF identifies teachers but gives no age range."
+        }
+      },
+      "blockingItems": ["Confirm whether the intended offer is the classroom workshop in the PDF or a separate workplace course."]
+    },
+    {
+      "course": "Design Thinking en el Aula",
+      "currentSlug": "taller-design-thinking",
+      "fields": {
+        "duracion": {
+          "current": "2 sesiones (4 horas)",
+          "proposed": "2 sesiones (4 horas)",
+          "status": "source_confirmed",
+          "evidence": "The PDF states a two-session workshop."
+        },
+        "targetAudience": {
+          "current": [],
+          "proposed": ["adults"],
+          "status": "source_backed_pending_confirmation",
+          "evidence": "The workshop is for teachers/educators."
+        },
+        "edad_dirigida": {
+          "current": "6 a 1 años",
+          "proposed": null,
+          "status": "invalid_current_value",
+          "evidence": "The source contains no participant age range."
+        }
+      },
+      "blockingItems": ["Verify usage rights/provenance because the PDF identifies an external author/specialist."]
+    },
+    {
+      "course": "IA Zero to Hero",
+      "currentSlug": "inteligencia-artificial-adultos",
+      "fields": {
+        "edad_dirigida": {
+          "current": "13 a 18 años",
+          "proposed": "25 a 55 años",
+          "status": "source_confirmed",
+          "evidence": "The DOCX identifies professionals aged 25–55, entrepreneurs, executives and other adults."
+        },
+        "duracion": {
+          "current": "36 lecciones (6 meses)",
+          "proposed": "36 lecciones (54 horas)",
+          "status": "source_confirmed",
+          "evidence": "The DOCX states 36 lessons and 54 hours."
+        },
+        "targetAudience": {
+          "current": ["adults"],
+          "proposed": ["adults"],
+          "status": "confirmed"
+        }
+      },
+      "blockingItems": ["Approve the corrected age and duration for the catalog."]
+    },
+    {
+      "courseFamily": "Gobernanza de IA para Ciberseguridad",
+      "currentSlug": "taller-gobernanza-IA-ciberseguridad",
+      "fields": {
+        "workshop60minSlug": {
+          "current": "taller-gobernanza-IA-ciberseguridad",
+          "proposed": "taller-gobernanza-ia-ciberseguridad-60-min",
+          "status": "identity_proposal",
+          "evidence": "Original PDF describes a standalone 60-minute session for IT and cybersecurity leaders."
+        },
+        "corporate12weekSlug": {
+          "current": "taller-gobernanza-IA-ciberseguridad",
+          "proposed": "programa-gobernanza-ia-ciberseguridad-12-semanas",
+          "status": "identity_proposal",
+          "evidence": "DOCX describes a distinct corporate program: 12 weekly classes of 90 minutes, 18 hours total."
+        },
+        "corporateTargetAudience": {
+          "current": ["company", "adults"],
+          "proposed": ["company"],
+          "status": "source_backed_pending_confirmation",
+          "evidence": "The 12-week version is specifically the corporate track; the source separately defines an adult track."
+        },
+        "adult8weekTrack": {
+          "current": null,
+          "proposed": "ia-segura-para-adultos-8-semanas",
+          "status": "new_offer_candidate_not_approved",
+          "evidence": "The same DOCX describes a separate adult course: 8 weeks, 8 classes of 90 minutes, 12 hours."
+        }
+      },
+      "blockingItems": ["Approve the two proposed slugs before changing records or URLs.", "Decide whether to add the 8-week adult offer."]
+    },
+    {
+      "course": "Pequeños Guardianes Digitales",
+      "currentSlug": "Ciber Seguridad Ninos",
+      "fields": {
+        "targetAudience": {
+          "current": ["kids", "adults"],
+          "proposed": ["kids"],
+          "status": "source_backed_pending_confirmation",
+          "evidence": "The syllabus is for children aged 5–13; adult presence is a supervision requirement, not a learner audience."
+        }
+      },
+      "blockingItems": ["Confirm whether adults are ever enrolled as co-participants."]
+    },
+    {
+      "course": "Programación Visual Avanzada",
+      "currentSlug": "programacion-visual-avanzada",
+      "fields": {
+        "duracion": {
+          "current": "30 lecciones (6 meses)",
+          "proposed": "36 lecciones",
+          "status": "source_confirmed_pending_human_approval",
+          "evidence": "The DOCX module totals are 8 + 8 + 6 + 10 + 4 project lessons."
+        }
+      },
+      "blockingItems": ["Confirm calendar duration and age range before applying."]
+    },
+    {
+      "course": "Administración de Proyectos",
+      "currentSlug": "adminitracion-de-proyectos",
+      "fields": {
+        "duracion": {
+          "current": "5 sesiones (40 horas)",
+          "proposed": "6 sesiones (24 horas)",
+          "status": "source_conflict_and_possible_duplicate",
+          "evidence": "Syllabus.docx describes a six-session, 24-hour program for professionals; another catalog entry, Equipos que Entregan, has the same duration and a similar corporate scope."
+        }
+      },
+      "blockingItems": ["Resolve whether this is a duplicate of Equipos que Entregan before changing duration, audience or identity."]
+    },
+    {
+      "course": "Curso Básico de Robótica",
+      "currentSlug": "robotica-principiantes",
+      "fields": {
+        "duracion": {
+          "current": "42 lecciones (1 año)",
+          "proposed": null,
+          "status": "requires_level_based_model",
+          "evidence": "The DOCX describes three independently selectable levels totaling 13.5 h, 15 h and 12–15 h, with possible extra classes."
+        }
+      },
+      "blockingItems": ["Represent the three levels and their duration separately; do not convert hours to lesson count."]
+    },
+    {
+      "course": "Next Gen Creators — Creación de Videos y Contenido",
+      "currentSlug": "video-blogging",
+      "fields": {
+        "duracion": {
+          "current": "5 módulos (40-64 horas)",
+          "proposed": null,
+          "status": "requires_variant_model",
+          "evidence": "The DOCX defines 20, 24, 28 or 32 lessons of 90 minutes; modules 4 and 5 vary by version."
+        }
+      },
+      "blockingItems": ["Choose the commercial version or represent all four versions explicitly."]
+    },
+    {
+      "course": "Diseño de Videojuegos en Unity",
+      "currentSlug": "diseno-videojuegos-unity",
+      "fields": {
+        "duracion": {
+          "current": "32 lecciones (64 horas)",
+          "proposed": null,
+          "status": "requires_variant_model",
+          "evidence": "The DOCX defines 20, 24, 28 or 32 lessons plus graduation."
+        }
+      },
+      "blockingItems": ["Confirm which versions are currently offered and distinguish academic hours from clock hours."]
+    },
+    {
+      "course": "Diseño de Videojuegos con Roblox",
+      "currentSlug": "diseno-videojuegos-roblox",
+      "fields": {
+        "duracion": {
+          "current": "20‑32 lecciones (1 año)",
+          "proposed": null,
+          "status": "requires_variant_model",
+          "evidence": "The DOCX defines 20, 24, 28 or 32 lessons plus final presentation."
+        }
+      },
+      "blockingItems": ["Represent the available versions and graduation/presentation lesson."]
+    },
+    {
+      "course": "MathXplorer Kids",
+      "currentSlug": "regularizacion-matematicas",
+      "fields": {
+        "duracion": {
+          "current": "12 meses (1 año)",
+          "proposed": null,
+          "status": "requires_level_based_model",
+          "evidence": "The DOCX defines three age-based levels with their own 10–12 month reference durations."
+        }
+      },
+      "blockingItems": ["Represent level-based duration and age ranges without implying all three levels are a single 12-month course."]
+    },
+    {
+      "course": "Mini Innovators",
+      "currentSlug": "design-thinking-peques",
+      "fields": {
+        "duracion": {
+          "current": "20 sesiones (30 horas)",
+          "proposed": "20 sesiones de 90 minutos (30 horas)",
+          "status": "approved_human_override"
+        },
+        "edad_dirigida": {
+          "current": "6 a 11 años",
+          "proposed": "6 a 11 años",
+          "status": "approved_human_override",
+          "evidence": "Human-approved age prevails over a conflicting 7–11 profile table in the source."
+        }
+      }
+    },
+    {
+      "course": "Teen Innovators Lab",
+      "currentSlug": "design-thinking-adolecentes",
+      "fields": {
+        "duracion": {
+          "current": "12-20 sesiones (18-30 h)",
+          "proposed": "20 sesiones de 90 minutos (30 horas)",
+          "status": "approved_human_override"
+        }
+      },
+      "blockingItems": ["Confirm external jurors/mentors before promising them in public copy."]
+    },
+    {
+      "course": "Rediseña tu Camino",
+      "currentSlug": "design-thinking-adultos",
+      "fields": {
+        "duracion": {
+          "current": "8-12 sesiones (20-30 horas)",
+          "proposed": "20 sesiones de 150 minutos (50 horas)",
+          "status": "approved_human_override",
+          "evidence": "The 20-session consolidation is a human-approved expansion of the original 8/10/12-session versions."
+        }
+      },
+      "blockingItems": ["Confirm expanded scope and commercial quote before offering."]
+    },
+    {
+      "course": "Innovation Sprint",
+      "currentSlug": "design-thinking-empresas",
+      "fields": {
+        "duracion": {
+          "current": "6-20 sesiones (18-60 horas)",
+          "proposed": "20 sesiones de 180 minutos (60 horas)",
+          "status": "approved_human_override",
+          "evidence": "The source already defines a 20-session/60-hour Transformación version."
+        }
+      },
+      "blockingItems": ["Agree number of challenges, internal facilitators and implementation coaching with each client."]
+    }
+  ],
+  "unmatchedSourceOffers": [
+    {
+      "name": "Diseño Gráfico Profesional para adultos",
+      "source": "diseno-grafico-adultos.docx",
+      "duration": "10 módulos / 80 horas",
+      "status": "candidate_not_in_catalog",
+      "action": "Do not create a record until commercial approval."
+    },
+    {
+      "name": "Desarrollo de Proyectos de Software e IA",
+      "source": "Syllabus.docx",
+      "duration": "8 sesiones / 24 horas",
+      "audience": ["teens", "adults"],
+      "status": "candidate_not_in_catalog",
+      "action": "Confirm whether this is a separate offer or an existing course variant."
+    },
+    {
+      "name": "IA segura para adultos con inquietudes",
+      "source": "taller-gobernanza-ia-ciberseguridad.docx",
+      "duration": "8 semanas / 12 horas",
+      "status": "candidate_not_in_catalog",
+      "action": "Do not create a record until approved."
+    }
+  ],
+  "notAuthorized": [
+    "Updating chatbot_Goku_lab.cursos.json",
+    "Writing to MongoDB",
+    "Changing API/frontend/chatbot behavior",
+    "Changing or deleting R2 objects",
+    "Changing public slugs, URLs or SEO canonicals",
+    "Publishing or deploying"
+  ]
+}
