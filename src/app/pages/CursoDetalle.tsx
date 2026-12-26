@@ -99,7 +99,7 @@ export function CursoDetalle() {
   const canonicalUrl = `https://gokulab.mx/cursos/${getAudienceSegment()}/${course.id}`;
   
   const priceMatch = course.price.match(/\$([0-9,]+)/);
-  const schemaPrice = priceMatch ? priceMatch[1].replace(/,/g, '') : "1600";
+  const schemaPrice = priceMatch ? priceMatch[1].replace(/,/g, '') : null;
 
   return (
     <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
@@ -117,7 +117,7 @@ export function CursoDetalle() {
           "provider": { "@type": "Organization", "name": "GōkuLab", "sameAs": "https://gokulab.mx" },
           "educationalLevel": course.level,
           "audience": { "@type": "EducationalAudience", "educationalRole": "student", "audienceType": course.targetAudience.join(", ") },
-          "offers": { "@type": "Offer", "category": "Paid", "price": schemaPrice, "priceCurrency": "MXN", "availability": "https://schema.org/InStock" }
+          ...(schemaPrice ? { "offers": { "@type": "Offer", "category": "Paid", "price": schemaPrice, "priceCurrency": "MXN", "availability": "https://schema.org/InStock" } } : {})
         }}
       />
       
@@ -163,6 +163,7 @@ export function CursoDetalle() {
               <div>
                 <p className="text-xs text-gray-500 font-bold uppercase tracking-wider mb-1">Inversión</p>
                 <p className="text-3xl font-black text-white">{course.price}</p>
+                <Link to="/membresias" className="mt-2 inline-flex text-sm font-bold text-[#00C9FF] hover:underline">Conoce el modelo de aprendizaje</Link>
               </div>
             </div>
           </AnimatedSection>
@@ -231,9 +232,9 @@ export function CursoDetalle() {
       <section className="py-32 px-4 text-center relative overflow-hidden bg-[#0A0F1E]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent pointer-events-none" />
         <AnimatedSection className="relative z-10 max-w-3xl mx-auto">
-          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">¿Listo para ver a tu hijo <span style={{ color: course.color }}>crear</span> su propio futuro?</h2>
-          <p className="text-xl text-gray-400 mb-12">Agenda una clase muestra gratuita. Sin compromiso, solo diversión y tecnología.</p>
-          <a href={`https://wa.me/5612668168?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-12 py-5 rounded-full text-black font-black text-xl transition-transform hover:scale-105 shadow-xl" style={{ background: `linear-gradient(135deg, ${course.color}, #ffffff)` }}><MessageCircle size={24} /> Agendar Masterclass Gratuita</a>
+          <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">¿Listo para <span style={{ color: course.color }}>crear</span> tu futuro?</h2>
+          <p className="text-xl text-gray-400 mb-12">Conoce el programa, resuelve tus dudas y descubre cómo comenzar tu ruta de aprendizaje en GōkuLab.</p>
+          <a href={`https://wa.me/5612668168?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-12 py-5 rounded-full text-black font-black text-xl transition-transform hover:scale-105 shadow-xl" style={{ background: `linear-gradient(135deg, ${course.color}, #ffffff)` }}><MessageCircle size={24} /> Solicitar información del curso</a>
         </AnimatedSection>
       </section>
     </div>
