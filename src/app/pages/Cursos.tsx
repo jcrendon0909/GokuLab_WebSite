@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { AnimatedSection } from "../components/AnimatedSection";
+import { SEO } from "../components/SEO";
 import { AudienceTabs } from "../components/AudienceTabs";
 import { useTheme } from "next-themes";
 import { Clock, Users, Monitor, MessageCircle, Filter, ArrowRight } from "lucide-react";
@@ -65,6 +66,7 @@ export function Cursos() {
 
   return (
     <div className="bg-white dark:bg-[#0A0F1E] transition-colors duration-300 min-h-screen">
+      <SEO title={`${config.title} | GōkuLab`} description={`${config.desc} Explora experiencias de aprendizaje para desarrollar creatividad, pensamiento y capacidades tecnológicas.`} />
       
       {/* VISTA 1: HUB DE AUDIENCIAS (Si entran a /cursos) */}
       {isHub && (
