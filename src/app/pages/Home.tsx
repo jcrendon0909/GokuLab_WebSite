@@ -13,8 +13,8 @@ export function Home() {
     <>
       {/* SEO ESPECÍFICO DE LA HOME (INTACTO) */}
       <SEO 
-        title="Juega, Aprende y Emprende"
-        description="Academia de tecnología para niños, jóvenes y adultos. Aprende programación, robótica, IA y diseño con proyectos reales y expertos de la industria."
+        title="Transformación humana | De doers a creadores | GōkuLab"
+        description="Transformamos personas y organizaciones para construir un México creador. Educación, creatividad, innovación y tecnología al servicio de las personas."
         schema={{
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
@@ -77,13 +77,21 @@ export function Home() {
                   <ArrowRight size={20} />
                 </Link>
                 <a
-                  href="https://wa.me/5612668168?text=Hola,%20quiero%20agendar%20una%20masterclass%20gratuita"
+                  href="https://tinyurl.com/AgendarCitaGokulab"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-full hover:bg-white/10 transition-colors text-lg backdrop-blur-md"
                 >
                   <MessageCircle size={20} className="text-[#00C9FF]" />
-                  Agenda una masterclass gratuita
+                  Agenda una clase muestra o visita
+                </a>
+                <a
+                  href="https://wa.me/5612668168?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20G%C5%8DkuLab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 px-6 py-4 text-white/75 font-bold rounded-full hover:bg-white/5 transition-colors text-base"
+                >
+                  Habla con un asesor
                 </a>
               </div>
             </AnimatedSection>
