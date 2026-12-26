@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, BookOpenCheck, GraduationCap, Users, MessageCircle } from "lucide-react";
+import { ArrowRight, BookOpenCheck, MessageCircle } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { AnimatedSection } from "../components/AnimatedSection";
 
