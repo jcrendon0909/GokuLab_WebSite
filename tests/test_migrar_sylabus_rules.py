@@ -1,4 +1,5 @@
 import unittest
+from argparse import Namespace
 from pathlib import Path
 
 from migrar_sylabus import (
@@ -10,6 +11,7 @@ from migrar_sylabus import (
     build_preview_document,
     build_user_prompt,
     should_process,
+    resolve_execution_mode,
 )
 
 
@@ -104,6 +106,41 @@ class ApprovedDesignThinkingRulesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_user_prompt("x" * (PROMPT_CHAR_LIMIT + 1), "too-large.pdf")
 
+
+
+class ExecutionModeSafetyTests(unittest.TestCase):
+    def test_default_mode_is_preview_without_mongo(self):
+        mode, output = resolve_execution_mode(Namespace(
+            apply_mongo=False, preview_json=None, dry_run=False
+        ))
+        self.assertEqual(mode, "preview")
+        self.assertEqual(output, Path("previews_sylabus"))
+
+    def test_explicit_preview_directory_is_respected(self):
+        mode, output = resolve_execution_mode(Namespace(
+            apply_mongo=False, preview_json="./review", dry_run=False
+        ))
+        self.assertEqual(mode, "preview")
+        self.assertEqual(output, Path("./review"))
+
+    def test_mongo_requires_explicit_opt_in(self):
+        mode, output = resolve_execution_mode(Namespace(
+            apply_mongo=True, preview_json=None, dry_run=False
+        ))
+        self.assertEqual(mode, "mongo")
+        self.assertIsNone(output)
+
+    def test_dry_run_requires_mongo_opt_in(self):
+        with self.assertRaises(ValueError):
+            resolve_execution_mode(Namespace(
+                apply_mongo=False, preview_json=None, dry_run=True
+            ))
+
+    def test_preview_and_mongo_modes_are_mutually_exclusive(self):
+        with self.assertRaises(ValueError):
+            resolve_execution_mode(Namespace(
+                apply_mongo=True, preview_json="./review", dry_run=False
+            ))
 
 if __name__ == "__main__":
     unittest.main()
