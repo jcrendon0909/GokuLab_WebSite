@@ -77,3 +77,8 @@
 ## Evidencia documental complementaria
 
 Se contrastaron los registros con 22 PDF y 35 DOCX extraídos de `sylabus_pdfs/`. La revisión identificó correcciones respaldadas por fuente y variantes/ofertas sin registro propio. Consulta el [cruce completo de syllabus y discrepancias](evidencia-syllabus-y-discrepancias.md), que documenta hallazgos por curso, fuentes huérfanas, discrepancias y el orden de remediación. Esta evidencia no autoriza escrituras en MongoDB ni publicación.
+
+
+## Propuesta de normalización
+
+La propuesta máquina-legible, con 17 decisiones/correcciones propuestas y 3 ofertas fuente sin registro propio, está en [`propuesta-normalizacion-39-cursos.json`](propuesta-normalizacion-39-cursos.json). Es solo una vista previa: `migrationAllowed=false`, `mongoWriteAllowed=false` y `publicationAllowed=false`. No debe importarse directamente.
