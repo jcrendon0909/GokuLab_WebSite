@@ -39,8 +39,8 @@ async function generateSEOAssets() {
     const landingPages = [
       {
         path: 'membresias',
-        title: 'Membresías y suscripciones de aprendizaje continuo | GōkuLab',
-        description: 'Conoce las opciones de membresía GōkuLab para desarrollar creatividad, pensamiento y capacidades tecnológicas a través de rutas de aprendizaje.'
+        title: 'Aprendizaje continuo y membresías | GōkuLab',
+        description: 'Explora los programas y rutas de aprendizaje continuo de GōkuLab. Conoce los cursos disponibles y consulta con nuestro equipo las opciones vigentes.'
       },
       {
         path: 'restart',
