@@ -1,12 +1,11 @@
 import { Link } from "react-router";
-import { ArrowRight, BookOpenCheck, Compass, GraduationCap, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Compass, MessageCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { AnimatedSection } from "../components/AnimatedSection";
 
 type RutaConfig = {
   title: string;
   description: string;
-  audience: string;
   level: "Secundaria" | "Preparatoria";
   stage: "Adolescentes" | "Adultos";
   headline: string;
@@ -18,7 +17,6 @@ const rutas: Record<string, RutaConfig> = {
   secundariaAdolescentes: {
     title: "ReStart Secundaria para adolescentes | GōkuLab",
     description: "Acompañamiento individual para adolescentes que desean retomar o concluir secundaria. Diagnóstico, plan de aprendizaje y orientación sobre opciones oficiales.",
-    audience: "Adolescentes",
     level: "Secundaria",
     stage: "Adolescentes",
     headline: "Recupera tu camino en secundaria.",
@@ -28,7 +26,6 @@ const rutas: Record<string, RutaConfig> = {
   secundariaAdultos: {
     title: "ReStart Secundaria para adultos | GōkuLab",
     description: "Acompañamiento para personas adultas que desean retomar o concluir secundaria. Diagnóstico, plan individual y orientación sobre alternativas oficiales.",
-    audience: "Adultos",
     level: "Secundaria",
     stage: "Adultos",
     headline: "Tu secundaria sigue siendo una meta posible.",
@@ -70,7 +67,6 @@ function RutaReStart({ ruta }: { ruta: RutaConfig }) {
           "@context": "https://schema.org",
           "@type": "EducationalOccupationalProgram",
           "name": ruta.title,
-          "educationalProgramMode": "Acompañamiento y orientación",
           "provider": { "@type": "Organization", "name": "GōkuLab", "url": "https://gokulab.mx" }
         }}
       />
