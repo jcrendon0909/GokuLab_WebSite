@@ -32,17 +32,7 @@ export function Footer() {
             className="text-white dark:text-white light:text-gray-900 mb-4 transition-colors duration-300"
             style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", fontWeight: 800 }}
           >
-            ¿Listo para crear tu siguiente{" "}
-            <span
-              style={{
-                background: "linear-gradient(90deg, #00C9FF, #7C3AED)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              posibilidad
-            </span>{" "}
-            de la tecnología?
+            ¿Listo para transformar tus ideas en posibilidades?
           </h2>
           <p
             className="text-white/60 dark:text-white/60 light:text-gray-600 mb-8 transition-colors duration-300"
