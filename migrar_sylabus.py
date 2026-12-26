@@ -19,7 +19,8 @@ Uso:
     python migrar_sylabus.py                  # PREVIEW JSON (sin MongoDB)
     python migrar_sylabus.py --preview-json ./previews
                                                 # PREVIEW en carpeta elegida
-    python migrar_sylabus.py --apply-mongo     # habilita explícitamente persistencia
+    python migrar_sylabus.py --apply-mongo --file x.pdf --confirm-mongo-write
+                                                # escribe un único syllabus tras confirmación explícita
     python migrar_sylabus.py --apply-mongo --dry-run
                                                 # simula sin escribir en Mongo
     python migrar_sylabus.py --force           # reprocesa (solo junto a --apply-mongo)
@@ -170,9 +171,6 @@ ORDEN_FIELD_BY_AUD = {
 DEFAULT_COLOR = "#00C9FF"
 DEFAULT_EMOJI = "🚀"
 DEFAULT_TECHS = ["Tecnología", "Creatividad"]
-DEFAULT_PRICE = 1600
-
-
 # --------------------------------------------------------------------------- #
 # Helpers
 # --------------------------------------------------------------------------- #
@@ -1121,7 +1119,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true", help="Con --apply-mongo, simula sin escribir en Mongo")
     p.add_argument(
         "--apply-mongo", action="store_true",
-        help="Habilita explícitamente la conexión y persistencia en MongoDB; sin esta bandera solo genera previews",
+        help="Habilita la conexión a MongoDB; las escrituras requieren confirmación adicional y un único --file",
+    )
+    p.add_argument(
+        "--confirm-mongo-write", action="store_true",
+        help="Confirma escrituras reales; requiere --apply-mongo y --file con un único syllabus",
     )
     p.add_argument("--no-cache", action="store_true", help="Ignora la cache local de IA")
     p.add_argument("--limit", type=int, help="Procesar como máximo N archivos")
@@ -1153,6 +1155,13 @@ def resolve_execution_mode(args: argparse.Namespace) -> Tuple[str, Optional[Path
         raise ValueError("--apply-mongo y --preview-json son modos excluyentes.")
     if args.dry_run and not args.apply_mongo:
         raise ValueError("--dry-run requiere --apply-mongo; sin esa bandera se genera preview.")
+    if args.confirm_mongo_write and not args.apply_mongo:
+        raise ValueError("--confirm-mongo-write requiere --apply-mongo.")
+    if args.apply_mongo and not args.dry_run:
+        if not args.confirm_mongo_write:
+            raise ValueError("Las escrituras requieren --confirm-mongo-write.")
+        if not args.file:
+            raise ValueError("Las escrituras requieren --file para limitarse a un único syllabus.")
     if args.apply_mongo:
         return "mongo", None
     return "preview", Path(args.preview_json).expanduser() if args.preview_json else Path("previews_sylabus")
