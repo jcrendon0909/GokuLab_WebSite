@@ -12,7 +12,7 @@ const SEDES = [
     nombre: "Sede Naucalpan (Plaza San Mateo)",
     direccion: "Av. Adolfo López Mateos 201-418, MZ 001, Sta Cruz Acatlán, 53150 Naucalpan de Juárez, Méx.",
     referencias: "A un costado de Sodimac, arriba de Cinemex y Toks.",
-    horarios: "Lunes a Viernes: 9:00 AM - 7:00 PM\nSábados: 9:00 AM - 2:00 PM",
+    horarios: "Lunes: 10:00 AM - 7:00 PM\nMartes: 10:00 AM - 6:00 PM\nMiércoles: 10:00 AM - 8:00 PM\nJueves: 10:00 AM - 3:00 PM\nSábados: 10:00 AM - 1:00 PM",
     mapSrc: "https://www.google.com/maps?q=Av.+Adolfo+L%C3%B3pez+Mateos+201-418,+Sta+Cruz+Acatl%C3%A1n,+53150+Naucalpan+de+Ju%C3%A1rez,+M%C3%A9x.&output=embed"
   },
   {
@@ -128,7 +128,7 @@ export function Contacto() {
           <div className="grid sm:grid-cols-3 gap-6">
             {[
               { icon: MessageCircle, title: "WhatsApp", desc: "Respuesta inmediata", link: "https://wa.me/5612668168", color: "#25D366" },
-              { icon: Phone, title: "Llamar", desc: "Lun a Vie (9am - 7pm)", link: "tel:+525612668168", color: "#00C9FF" },
+              { icon: Phone, title: "Llamar", desc: "Consulta horarios de atención", link: "tel:+525612668168", color: "#00C9FF" },
               { icon: Mail, title: "Correo", desc: "Información detallada", link: "mailto:contacto@gokulab.mx", color: "#7C3AED" }
             ].map((item, i) => (
               <AnimatedSection key={i} delay={i * 100}>
