@@ -188,7 +188,7 @@ async function generateSEOAssets() {
       if (/<link rel="canonical" href=".*?" \/>/.test(courseHtml)) {
         courseHtml = courseHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${courseUrl}" />`);
       } else {
-        courseHtml = courseHtml.replace('</head>', `  <link rel="canonical" href="${courseUrl}" />\\n</head>`);
+        courseHtml = courseHtml.replace('</head>', `  <link rel="canonical" href="${courseUrl}" />\n</head>`);
       }
 
       const schemaCourse = `
