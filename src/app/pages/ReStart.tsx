@@ -6,10 +6,10 @@ import { AnimatedSection } from "../components/AnimatedSection";
 const WHATSAPP = "https://wa.me/5612668168?text=Hola%2C%20quiero%20orientaci%C3%B3n%20sobre%20G%C5%8DkuLab%20ReStart.";
 
 const rutas = [
-  { title: "Secundaria para adolescentes", detail: "Para jóvenes que desean retomar o concluir secundaria.", href: "/restart/secundaria/adolescentes", audience: "ADOLESCENTES" },
-  { title: "Preparatoria para adolescentes", detail: "Para jóvenes que desean retomar o concluir preparatoria.", href: "/restart/preparatoria/adolescentes", audience: "ADOLESCENTES" },
+  { title: "Secundaria para adolescentes", detail: "Para adolescentes de 15 años en adelante que desean retomar o concluir secundaria.", href: "/restart/secundaria/adolescentes", audience: "ADOLESCENTES" },
+  { title: "Preparatoria para adolescentes", detail: "Para adolescentes que concluyeron secundaria y desean retomar o concluir preparatoria.", href: "/restart/preparatoria/adolescentes", audience: "ADOLESCENTES" },
   { title: "Secundaria para adultos", detail: "Para personas adultas que quieren retomar o concluir secundaria.", href: "/restart/secundaria/adultos", audience: "ADULTOS" },
-  { title: "Preparatoria para adultos", detail: "Para personas adultas que quieren retomar o concluir preparatoria.", href: "/restart/preparatoria/adultos", audience: "ADULTOS" },
+  { title: "Preparatoria para adultos", detail: "Para personas adultas que concluyeron secundaria y quieren retomar o concluir preparatoria.", href: "/restart/preparatoria/adultos", audience: "ADULTOS" },
 ];
 
 export function ReStart() {
