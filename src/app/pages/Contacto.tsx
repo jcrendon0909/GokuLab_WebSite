@@ -62,10 +62,10 @@ export function Contacto() {
 
   return (
     <>
-      {/* 🔥 SEO LOCAL: Schema para Google Maps y Búsquedas Locales */}
+      {/* SEO LOCAL: Schema para Google Maps y Búsquedas Locales */}
       <SEO 
         title="Contacto y Ubicaciones | GōkuLab Naucalpan y Ezequiel Montes"
-        description="Visítanos en nuestra sede de Naucalpan (Plaza San Mateo) o en Ezequiel Montes, Querétaro. Agenda una clase muestra gratuita."
+        description="Visítanos en Plaza San Mateo, Santa Cruz Acatlán, Naucalpan, o en Ezequiel Montes, Querétaro. Agenda una clase muestra gratuita."
         url="https://gokulab.mx/contacto"
         schema={{
           "@context": "https://schema.org",
@@ -120,6 +120,16 @@ export function Contacto() {
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">
                 ¿Dudas sobre cursos, costos o empresas? Escríbenos y un asesor humano (o Gōku) te responderá en minutos.
               </p>
+            </AnimatedSection>
+          </div>
+        </section>
+
+        <section className="py-10 px-4 border-y border-white/10 bg-white/[0.03]">
+          <div className="max-w-5xl mx-auto">
+            <AnimatedSection>
+              <h2 className="text-2xl md:text-3xl font-black mb-4 text-white">Visita GōkuLab en Santa Cruz Acatlán, Naucalpan</h2>
+              <p className="text-white/70 leading-relaxed mb-3">Nuestra sede principal se encuentra en Plaza San Mateo, sobre Av. Adolfo López Mateos, en Santa Cruz Acatlán, Naucalpan de Juárez, Estado de México. Es el punto de atención de GōkuLab para conocer nuestros programas de tecnología, creatividad e innovación.</p>
+              <p className="text-white/70 leading-relaxed">También recibimos consultas de familias y organizaciones de zonas cercanas del Valle de México. Si buscas cursos de programación, robótica o desarrollo de habilidades digitales, contáctanos para confirmar el programa, la disponibilidad y la sede más conveniente. Contamos además con un centro en Ezequiel Montes, Querétaro.</p>
             </AnimatedSection>
           </div>
         </section>
