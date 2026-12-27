@@ -10,7 +10,8 @@ const AUDIENCIA_POR_ID = {
   "diseno-videojuegos-roblox": "adolescentes", "diseno-videojuejos-lua-roblox": "adolescentes", "diseno-videojuegos-unity": "adolescentes",
   "python-pro": "adolescentes", "python-start-avanzado": "adolescentes", "diseno-2d-y-3d": "adolescentes", "taller_impresion-3d": "adolescentes", "video-blogging": "adolescentes",
   "taller-prompt-engeneering": "adultos", "inteligencia-artificial-adultos": "adultos", "alfabetizacion-digital": "adultos", "adminitracion-de-proyectos": "adultos",
-  "taller-gobernanza-ia-ciberseguridad": "empresas", "taller-resolucion-de-conflictos": "empresas", "taller-design-thinking": "empresas"
+  "taller-gobernanza-ia-ciberseguridad-60-min": "empresas", "programa-gobernanza-ia-ciberseguridad-12-semanas": "empresas",
+  "taller-resolucion-de-conflictos": "empresas", "taller-design-thinking": "empresas"
 };
 
 async function generateSEOAssets() {
@@ -182,6 +183,13 @@ async function generateSEOAssets() {
       courseHtml = courseHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${courseTitle.replace(/"/g, '&quot;')} | GōkuLab" />`);
       courseHtml = courseHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${courseDesc.replace(/"/g, '&quot;')}" />`);
       courseHtml = courseHtml.replace(/<meta name="twitter:image" content=".*?" \/>/, `<meta name="twitter:image" content="${imgUrl}" />`);
+
+      // Emit the canonical URL in static HTML, not only after React hydrates.
+      if (/<link rel="canonical" href=".*?" \/>/.test(courseHtml)) {
+        courseHtml = courseHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${courseUrl}" />`);
+      } else {
+        courseHtml = courseHtml.replace('</head>', `  <link rel="canonical" href="${courseUrl}" />\\n</head>`);
+      }
 
       const schemaCourse = `
       <script type="application/ld+json">
