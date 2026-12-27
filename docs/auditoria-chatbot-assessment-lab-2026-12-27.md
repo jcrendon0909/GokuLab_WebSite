@@ -5,39 +5,34 @@ Evolucionar los activos existentes de GōkuLab sin rehacerlos ni romper el catá
 
 ## 1. Chatbot GōkuLab
 
-### Arquitectura observada
-- El sitio abre `https://chat.gokulab.mx` desde `src/app/components/FloatingCTA.tsx`.
-- El servicio conversacional está desplegado por separado en Render: `https://chatbot-gokulab-valeria.onrender.com`.
-- Repositorio del chatbot: `ValeriaDeita/chatbot_gokulab_valeria`.
-- Backend Flask; modelo de intención TF-IDF/SVC; Groq para generación; MongoDB Atlas para conversaciones y datos; PDF como fuente RAG.
-- El chatbot actual construye conocimiento desde las colecciones `cursos`, `horarios` y `datos_generales`, además de `gokulab_info.pdf`.
+### Repositorio correcto y arquitectura observada
+- Repositorio operativo compartido por el usuario: `jcrendon0909/AgenteVirtual_Gokulab`.
+- Backend Flask desplegado en Render: `https://chatbot-gokulab-valeria.onrender.com`.
+- Base de datos MongoDB Atlas, base `chatbot_Goku_lab`.
+- Clasificador TF-IDF/SVC, Groq para generación y RAG TF-IDF sobre la colección `conocimiento`.
+- El sitio principal abre el chatbot en `https://chat.gokulab.mx`.
+- Existe otro repositorio histórico/copia de trabajo bajo `ValeriaDeita/chatbot_gokulab_valeria`; no debe tratarse como fuente de verdad sin confirmar su relación de despliegue.
 
-### Hallazgo principal: syllabus no conectado al RAG
-El migrador actual de syllabus escribe documentos en `chatbot_Goku_lab.conocimiento` con esta estructura:
-- `tema`
-- `palabras_clave`
-- `contenido` (resumen RAG)
-- `publicable` (por defecto `false`)
+### Hallazgo principal: el RAG de syllabus ya existe
+El backend operativo sí carga documentos desde `chatbot_Goku_lab.conocimiento`, indexando `tema`, `palabras_clave` y `contenido`. El filtro actual es `publicable != false`; los documentos creados por el migrador con `publicable: false` quedan fuera. Las preguntas se atienden con contexto híbrido, pero el listado directo de cursos puede prevalecer cuando el clasificador detecta `Consultar_Cursos` y no encuentra una palabra que fuerce RAG.
 
-El backend del chatbot no consulta esa colección. Por lo tanto, aunque los syllabi ya se hayan procesado en Mongo, el motor RAG no los está incorporando. Además, el RAG solo se activa cuando el clasificador devuelve `Desconocido`; una pregunta sobre contenidos que el clasificador asigne a cursos, duración u otra intención conocida puede evitar la recuperación del syllabus.
-
-### Trabajo propuesto
-1. Incorporar a RAG exclusivamente documentos de `conocimiento` con `publicable: true`.
-2. Excluir del contexto los cursos marcados explícitamente como `publicable: false`.
-3. Enrutar consultas sobre temarios, módulos, sesiones, aprendizajes y proyectos al RAG de syllabus, conservando las consultas de precio/horarios en sus fuentes estructuradas.
-4. Mejorar respuestas con enlaces a la ficha oficial del curso, CTA a clase muestra/WhatsApp y medición de eventos.
-5. Alinear la base de datos consultada por el chatbot con el catálogo vigente; evitar mantener dos versiones divergentes de cursos.
-6. Incorporar pruebas de preguntas frecuentes por audiencia y curso, respuestas sin evidencia, cursos no publicados y consultas comerciales.
+### Mejora preparada
+- PR #2: [Chatbot: priorizar RAG para preguntas sobre syllabi](https://github.com/jcrendon0909/AgenteVirtual_Gokulab/pull/2)
+- Añade vocabulario de syllabus/temario, aprendizajes, módulos, sesiones, objetivos y competencias a la lista que fuerza RAG.
+- Mantiene el filtro de publicación y el esquema Mongo actual.
+- Es draft y no está fusionado ni desplegado.
+- Antes de merge: probar `/test-rag?q=...` con preguntas reales y confirmar que los syllabi que deben responder estén marcados `publicable: true`.
 
 ### Seguridad y operación por corregir
-- El backend utiliza `CORS(app)` sin una lista de orígenes permitidos.
-- Las rutas `/retrain`, `/retrain-rag` y `/chunks-mongo` aparecen sin autenticación. La última expone el contenido de los chunks.
-- El endpoint `/chat` acepta un identificador de usuario enviado por el cliente; debe sustituirse por un identificador de sesión no suplantable y aplicar límites de uso.
-- Se persiste texto de conversaciones; falta una política visible de privacidad, retención y eliminación.
-- La carga de RAG se hace al iniciar el proceso y requiere reconstrucción explícita cuando cambia el contenido.
+- `CORS(app)` está abierto a todos los orígenes; restringirlo a dominios oficiales y entornos necesarios.
+- Los endpoints administrativos `/retrain`, `/retrain-rag`, `/test-groq`, `/list-models` y `/test-rag` usan `ADMIN_TOKEN`; verificar que esté configurado y que la comparación del token sea constante en tiempo.
+- `/chat` acepta `numero` desde el cliente; el identificador no debe considerarse autenticación. Añadir límites por IP/sesión y proteger contra abuso.
+- Se almacenan conversaciones en Mongo; falta revisar aviso de privacidad, retención y eliminación.
+- El índice RAG se construye al iniciar y se refresca mediante `/retrain-rag`; documentar y monitorear el refresco tras publicar syllabi.
+- Revisar la configuración de webhooks Meta/Kommo y secretos sin exponer valores.
 
-### Restricción de repositorio
-Se intentó preparar una rama de implementación en el repositorio del chatbot, pero GitHub rechazó la creación por permisos de integración. No se modificó ese repositorio ni se desplegó nada. La integración debe ejecutarse por un colaborador con permisos de escritura o mediante un repositorio/flujo autorizado.
+### Siguiente paso de calidad
+Probar una matriz de preguntas por curso y audiencia: qué aprenderá, módulos, proyectos, duración, edad, modalidad, precio, clase muestra, y preguntas sin evidencia. El bot debe enlazar a la ficha oficial, responder “no tengo ese dato” cuando falte evidencia y ofrecer WhatsApp/clase muestra sin presionar.
 
 ## 2. Assessment Lab
 
