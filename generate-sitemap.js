@@ -173,7 +173,7 @@ async function generateSEOAssets() {
       const governanceSeoOverrides = {
         "robotica-principiantes": {
           title: "Robótica para Niños y Adolescentes (8-16 años)",
-          description: "Programa presencial de 42 lecciones para edades de 8 a 16 años. Construye robots, explora sensores y actuadores y aprende programación por bloques y Python."
+          description: "Programa presencial para niñas, niños y adolescentes de 8 a 16 años. Construye robots, explora sensores y actuadores y aprende programación por bloques y Python."
         },
         "programa-gobernanza-ia-ciberseguridad-12-semanas": {
           title: "Gobernanza de IA y Ciberseguridad: Programa 12 semanas",
