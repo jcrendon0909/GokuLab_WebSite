@@ -3,6 +3,7 @@ import path from 'path';
 
 const API_URL = 'https://agentevirtual-gokulab.onrender.com/api/cursos';
 const BASE_URL = 'https://gokulab.mx';
+const LEGACY_RESTART_IDS = new Set(["gokulab-restart", "gokulab-restart-adultos"]);
 
 const AUDIENCIA_POR_ID = {
   "programacion-visual": "ninos", "robotica-principiantes": "ninos", "taller-creatividad": "ninos", "regularizacion-matematicas": "ninos",
@@ -158,8 +159,7 @@ async function generateSEOAssets() {
       // ReStart now has four canonical audience/level routes under /restart.
       // Retire the two legacy course records from public SEO output without deleting
       // or modifying their source records in the course catalog or MongoDB.
-      const legacyReStartIds = new Set(["gokulab-restart", "gokulab-restart-adultos"]);
-      if (legacyReStartIds.has(courseId)) {
+      if (LEGACY_RESTART_IDS.has(courseId)) {
         console.log(`Ficha legacy de ReStart excluida del sitemap: ${courseId}`);
         return;
       }
