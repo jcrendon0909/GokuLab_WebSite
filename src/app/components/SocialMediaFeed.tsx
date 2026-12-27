@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { AnimatedSection } from "./AnimatedSection";
-import { Facebook, Instagram, Linkedin } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Music2, Youtube } from "lucide-react";
 
 interface FacebookPost {
   id: string;
@@ -13,6 +13,8 @@ const socialProfiles = [
   { name: "Facebook", href: "https://www.facebook.com/GokuLabMexico", Icon: Facebook },
   { name: "Instagram", href: "https://www.instagram.com/gokulab_mx/", Icon: Instagram },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/gokulab/", Icon: Linkedin },
+  { name: "TikTok", href: "https://www.tiktok.com/@gku.lab", Icon: Music2 },
+  { name: "YouTube — Claudia", href: "https://www.youtube.com/@Flechadoradelaluna", Icon: Youtube },
 ];
 
 function SocialProfilesFallback({ message }: { message: string }) {
@@ -56,7 +58,7 @@ export function SocialMediaFeed() {
         }
 
         const pageId = "me"; 
-        const url = `https://graph.facebook.com/v19.0/${pageId}/posts?fields=id,message,full_picture,permalink_url&limit=6&access_token=${token}`;
+        const url = `https://graph.facebook.com/v27.0/${pageId}/posts?fields=id,message,full_picture,permalink_url&limit=6&access_token=${token}`;
 
         const response = await fetch(url);
         
