@@ -21,14 +21,14 @@ Todas conservan el proceso de diagnóstico, plan individual, acompañamiento aca
 - La inscripción, evaluación, acreditación y certificado corresponden a SEP, INEA o a la institución oficial autorizada.
 - No inventar materias, módulos, requisitos o equivalencias que no estén respaldados por el syllabus o por la institución oficial.
 
-## 2. Opciones oficiales que deben revisarse en el diagnóstico
+## 2. Criterios de elegibilidad y opciones oficiales que deben revisarse en el diagnóstico
 
 ### Secundaria
 
 **AprendeINEA**
 - La plataforma oficial informa que atiende a personas en rezago educativo que no cuentan con certificado escolarizado del nivel que buscan acreditar.
-- Para registrarse y estudiar primaria o secundaria en esta plataforma se requieren **15 años cumplidos o más**, CURP y correo electrónico válido.
-- Por lo tanto, no se debe presentar AprendeINEA como la ruta automática para adolescentes de 13 o 14 años. En esos casos primero debe revisarse la continuidad o reincorporación en el sistema escolar correspondiente y la alternativa oficial aplicable.
+- Para registrarse y estudiar primaria o secundaria en esta plataforma se requieren **15 años cumplidos o más**, CURP y correo electrónico válido. La política operativa aprobada de GōkuLab para ReStart Secundaria también fija 15 años como edad mínima, tanto para adolescentes como para adultos.
+- Por lo tanto, ReStart Secundaria no admite menores de 15 años. En esos casos se canaliza a regularización o acompañamiento escolar fuera de ReStart y se revisa la continuidad en el sistema escolar correspondiente.
 
 Fuentes:
 - https://aprendeinea.inea.gob.mx/conoce_los_requisitos.html
@@ -36,6 +36,8 @@ Fuentes:
 - https://edomex.inea.gob.mx/secundaria.html
 
 ### Preparatoria
+
+La ruta ReStart Preparatoria atiende adolescentes y adultos sin exclusión por edad. Para ingresar a una modalidad oficial se requiere haber concluido secundaria y cumplir los requisitos específicos de la institución y convocatoria vigentes.
 
 **Prepa en Línea-SEP**
 - La SEP informa que el servicio está abierto a personas mexicanas sin límite de edad, siempre que hayan concluido secundaria y cuenten con el certificado o resolución de equivalencia; para personas extranjeras aplican requisitos de estancia legal y CURP.
