@@ -25,7 +25,7 @@ async function generateSEOAssets() {
     
     const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/restart/secundaria/adolescentes', '/restart/secundaria/adultos', '/restart/preparatoria/adolescentes', '/restart/preparatoria/adultos', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
     staticRoutes.forEach(route => {
-      const canonicalRoute = route === '/' ? '/' : `${route.replace(/\\/+$/, '')}/`;
+      const canonicalRoute = route === '/' ? '/' : route.replace(/\/+$/, '') + '/';
       xml += `  <url>\n    <loc>${BASE_URL}${canonicalRoute}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
     });
 
@@ -80,7 +80,7 @@ async function generateSEOAssets() {
       let pageHtml = baseHtml;
       const safeTitle = page.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const safeDescription = page.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      const canonicalUrl = `${BASE_URL}/${page.path.replace(/^\\/+|\\/+$/g, '')}/`;
+      const canonicalUrl = BASE_URL + '/' + page.path.replace(/^\/+|\/+$/g, '') + '/';
 
       pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`);
       pageHtml = pageHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDescription}" />`);
