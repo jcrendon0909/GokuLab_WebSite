@@ -31,7 +31,7 @@ export function CursosEmpresas() {
 
   return (
     <>
-      <SEO title="Capacitación Tecnológica para Empresas | GōkuLab B2B" description="Transforma tu equipo con nuestros programas corporativos en Inteligencia Artificial, Ciberseguridad y Liderazgo Digital." url="https://gokulab.mx/cursos/empresas" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos corporativos en GōkuLab", "description": "Programas de capacitación tecnológica para empresas y organizaciones." }} />
+      <SEO title="Capacitación Tecnológica para Empresas | GōkuLab B2B" description="Programas para empresas en inteligencia artificial, gobernanza, ciberseguridad y habilidades digitales. Desarrolla capacidades prácticas para aplicar la tecnología con criterio y seguridad." url="https://gokulab.mx/cursos/empresas" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos corporativos en GōkuLab", "description": "Programas de capacitación tecnológica para empresas y organizaciones." }} />
       <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#10B981] selection:text-white">
         <div className="pt-20"><AudienceTabs active="empresas" /></div>
         <section className="pt-16 pb-16 px-4 relative overflow-hidden">
@@ -67,6 +67,20 @@ export function CursosEmpresas() {
                 </AnimatedSection>
               ))}
             </div>
+          </div>
+        </section>
+        <section className="px-4 py-16 border-t border-white/5">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-black mb-5 text-center">Desarrollo de capacidades digitales para empresas</h2>
+            <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-4">
+              La transformación tecnológica comienza cuando las personas pueden comprender y aplicar nuevas herramientas en su trabajo. En GōkuLab diseñamos experiencias de aprendizaje para que los equipos desarrollen capacidades digitales y conviertan el conocimiento en acciones concretas.
+            </p>
+            <p className="text-gray-400 leading-relaxed mb-4">
+              Nuestra oferta corporativa incluye programas de inteligencia artificial, gobernanza de IA, ciberseguridad y habilidades digitales. Los contenidos y el formato se alinean con los objetivos de cada organización, desde sesiones ejecutivas hasta programas de varias semanas.
+            </p>
+            <p className="text-gray-400 leading-relaxed">
+              El enfoque combina comprensión, práctica y criterio: identificar oportunidades de uso, reconocer riesgos y fortalecer la capacidad de los equipos para incorporar tecnología de manera responsable. Explora los programas disponibles y conversa con nosotros sobre las necesidades de tu organización.
+            </p>
           </div>
         </section>
         <section className="py-20 px-4 text-center border-t border-white/5 bg-[#0A0F1E]">
