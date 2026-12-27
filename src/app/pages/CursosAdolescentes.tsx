@@ -31,7 +31,7 @@ export function CursosAdolescentes() {
 
   return (
     <>
-      <SEO title="Cursos de Programación y Videojuegos para Adolescentes | GōkuLab" description="Deja que tus hijos creen sus propios videojuegos, apps e IA. Prepáralos para la universidad con nuestros cursos para adolescentes de 12 a 17 años." url="https://gokulab.mx/cursos/adolescentes" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para adolescentes en GōkuLab", "description": "Lista de cursos de tecnología y programación para jóvenes de 12 a 17 años." }} />
+      <SEO title="Cursos de Programación y Videojuegos para Adolescentes | GōkuLab" description="Cursos para adolescentes de 12 a 17 años que quieren crear videojuegos, aprender programación y desarrollar proyectos digitales con creatividad y pensamiento lógico." url="https://gokulab.mx/cursos/adolescentes" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para adolescentes en GōkuLab", "description": "Lista de cursos de tecnología y programación para jóvenes de 12 a 17 años." }} />
       <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#7C3AED] selection:text-white">
         <div className="pt-20"><AudienceTabs active="adolescentes" /></div>
         <section className="pt-16 pb-16 px-4 relative overflow-hidden">
@@ -40,6 +40,17 @@ export function CursosAdolescentes() {
               <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">¡Domina el <span className="text-[#7C3AED]">Futuro!</span></h1>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">Deja de solo jugar y empieza a crear. Aprende a programar los videojuegos que amas, diseña tu propio contenido y prepárate para la universidad. 🚀👾</p>
             </AnimatedSection>
+          </div>
+        </section>
+        <section className="px-4 pb-12">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-2xl md:text-3xl font-black mb-4 text-white">Cursos de programación para adolescentes de 12 a 17 años</h2>
+            <p className="text-base md:text-lg text-gray-300 leading-relaxed mb-4">
+              En GōkuLab, los adolescentes pasan de consumir tecnología a crear con ella. A través de experiencias de programación, creación de videojuegos y diseño digital, desarrollan ideas propias y aprenden a convertirlas en proyectos.
+            </p>
+            <p className="text-base text-gray-400 leading-relaxed">
+              Según el programa, pueden explorar lógica de programación, Python, diseño 2D y 3D y herramientas digitales. El objetivo es fortalecer el pensamiento analítico, la creatividad y la capacidad de resolver problemas mientras construyen.
+            </p>
           </div>
         </section>
         <section className="py-6 px-4 sticky top-20 z-40 transition-colors duration-300 bg-[#050A14]/95 backdrop-blur-md border-b border-white/10">
