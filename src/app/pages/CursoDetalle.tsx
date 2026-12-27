@@ -97,6 +97,18 @@ export function CursoDetalle() {
     return "ninos";
   };
   const canonicalUrl = `https://gokulab.mx/cursos/${getAudienceSegment()}/${course.id}`;
+  const governanceSeo = {
+    "programa-gobernanza-ia-ciberseguridad-12-semanas": {
+      title: "Gobernanza de IA y Ciberseguridad: Programa 12 semanas | GōkuLab",
+      description: "Programa de 12 semanas para desarrollar criterios de gobernanza de IA y ciberseguridad en organizaciones. Conoce el alcance y el temario."
+    },
+    "taller-gobernanza-ia-ciberseguridad-60-min": {
+      title: "Taller de Gobernanza de IA y Ciberseguridad | GōkuLab",
+      description: "Taller ejecutivo de 60 minutos para introducir la gobernanza de IA y ciberseguridad en organizaciones. Conoce el enfoque y sus objetivos."
+    }
+  }[course.id];
+  const seoTitle = governanceSeo?.title || `${course.title} | Cursos GōkuLab`;
+  const seoDescription = governanceSeo?.description || `${course.subtitle} Dirigido a ${course.age}. Nivel ${course.level}. Modalidad ${course.modality}.`;
   
   const priceMatch = course.price.match(/\$([0-9,]+)/);
   const schemaPrice = priceMatch ? priceMatch[1].replace(/,/g, '') : null;
@@ -104,8 +116,8 @@ export function CursoDetalle() {
   return (
     <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
       <SEO 
-        title={`${course.title} | Cursos GōkuLab`}
-        description={`${course.subtitle} Dirigido a ${course.age}. Nivel ${course.level}. Modalidad ${course.modality}.`}
+        title={seoTitle}
+        description={seoDescription}
         image={courseImg}
         url={canonicalUrl}
         type="article"
