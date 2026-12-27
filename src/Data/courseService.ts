@@ -10,7 +10,8 @@ const AUDIENCIA_FALLBACK: Record<string, string[]> = {
   "python-pro": ["teens"], "python-start-avanzado": ["teens"], "diseno-2d-y-3d": ["teens"],
   "taller_impresion-3d": ["teens"], "video-blogging": ["teens"],
   "taller-prompt-engeneering": ["adults"], "inteligencia-artificial-adultos": ["adults"], "alfabetizacion-digital": ["adults"],
-  "adminitracion-de-proyectos": ["adults", "company"], "taller-gobernanza-ia-ciberseguridad": ["company", "adults"],
+  "adminitracion-de-proyectos": ["adults", "company"], "taller-gobernanza-ia-ciberseguridad-60-min": ["company", "adults"],
+  "programa-gobernanza-ia-ciberseguridad-12-semanas": ["company", "adults"],
   "taller-resolucion-de-conflictos": ["company", "adults"], "taller-design-thinking": ["company", "adults"]
 };
 
