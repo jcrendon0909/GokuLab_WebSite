@@ -56,7 +56,7 @@ export function SocialMediaFeed() {
         }
 
         const pageId = "me"; 
-        const url = `https://graph.facebook.com/v19.0/${pageId}/posts?fields=id,message,full_picture,permalink_url&limit=6&access_token=${token}`;
+        const url = `https://graph.facebook.com/v27.0/${pageId}/posts?fields=id,message,full_picture,permalink_url&limit=6&access_token=${token}`;
 
         const response = await fetch(url);
         
