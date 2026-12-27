@@ -131,29 +131,38 @@ async function generateSEOAssets() {
     });
 
     cursos.forEach(curso => {
-      let segment = curso.audiencia_principal;
-      
-      if (!segment) {
-        const idLower = (curso.id || "").toLowerCase();
-        segment = AUDIENCIA_POR_ID[idLower];
-        if (!segment) {
-          const audience = curso.targetAudience || curso.audiencia || [];
-          if (Array.isArray(audience) && audience.length > 0) {
-            if (audience.includes("company")) segment = "empresas";
-            else if (audience.includes("adults")) segment = "adultos";
-            else if (audience.includes("teens")) segment = "adolescentes";
-            else segment = "ninos";
-          } else { segment = "ninos"; }
-        }
+      const courseId = String(curso.id || curso.slug || "").trim().toLowerCase();
+      if (!courseId) {
+        console.warn("Curso omitido del sitemap: no tiene id ni slug.", curso);
+        return;
       }
 
-      const courseUrl = `${BASE_URL}/cursos/${segment}/${curso.id}/`;
+      const audience = (curso.targetAudience || curso.audiencia || []).map(value => String(value).toLowerCase());
+      const primaryAudience = String(curso.audiencia_principal || "").toLowerCase();
+      const rawSegment = primaryAudience || AUDIENCIA_POR_ID[courseId] || "";
+      const segmentMap = {
+        kids: "ninos", ninos: "ninos", niños: "ninos",
+        teens: "adolescentes", adolescentes: "adolescentes",
+        adults: "adultos", adulto: "adultos", adultos: "adultos",
+        company: "empresas", empresas: "empresas"
+      };
+      let segment = segmentMap[rawSegment];
+      if (!segment) {
+        if (audience.includes("kids")) segment = "ninos";
+        else if (audience.includes("teens")) segment = "adolescentes";
+        else if (audience.includes("adults")) segment = "adultos";
+        else if (audience.includes("company")) segment = "empresas";
+        else segment = "ninos";
+      }
+
+      const courseUrl = `${BASE_URL}/cursos/${segment}/${courseId}/`;
       xml += `  <url>\n    <loc>${courseUrl}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
 
-      const imgUrl = curso.imgKey ? `https://media.gokulab.mx/Galery/${curso.imgKey}` : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
-      const courseTitle = curso.title || "Curso en GōkuLab";
-      const courseDesc = curso.subtitle || "Descubre nuestros cursos de tecnología.";
-      
+      const imgKey = curso.imgKey || curso.imagen_key;
+      const imgUrl = imgKey ? `https://media.gokulab.mx/Galery/${imgKey}` : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
+      const courseTitle = curso.title || curso.nombreCurso || "Curso en GōkuLab";
+      const courseDesc = curso.subtitle || curso.descripcionCorta || "Descubre nuestros programas de creatividad y tecnología.";
+
       let courseHtml = baseHtml;
       courseHtml = courseHtml.replace(/<title>.*?<\/title>/, `<title>${courseTitle} | GōkuLab</title>`);
       courseHtml = courseHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${courseDesc.replace(/"/g, '&quot;')}" />`);
@@ -178,7 +187,7 @@ async function generateSEOAssets() {
       `;
       courseHtml = courseHtml.replace('</head>', `${schemaCourse}\n</head>`);
 
-      const courseDir = path.join(distDir, 'cursos', segment, curso.id);
+      const courseDir = path.join(distDir, 'cursos', segment, courseId);
       if (!fs.existsSync(courseDir)) fs.mkdirSync(courseDir, { recursive: true });
       fs.writeFileSync(path.join(courseDir, 'index.html'), courseHtml);
     });
