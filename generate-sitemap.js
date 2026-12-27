@@ -39,6 +39,36 @@ async function generateSEOAssets() {
     // presentes desde la respuesta inicial, no depender exclusivamente de React.
     const landingPages = [
       {
+        path: 'cursos',
+        title: 'Programas de aprendizaje y cursos para crear | GōkuLab',
+        description: 'Explora programas para niñas, niños, adolescentes, adultos y empresas. En GōkuLab desarrollamos creatividad, pensamiento y capacidades para transformar ideas en proyectos.'
+      },
+      {
+        path: 'nosotros',
+        title: 'Quiénes somos | Transformación humana y creatividad | GōkuLab',
+        description: 'Conoce a GōkuLab: una comunidad que integra educación, creatividad, innovación y tecnología para transformar personas y organizaciones.'
+      },
+      {
+        path: 'becas',
+        title: 'Becas y apoyos educativos | Abriendo Caminos Digitales | GōkuLab',
+        description: 'Conoce los apoyos y beneficios de GōkuLab para acercar oportunidades de aprendizaje, creatividad y desarrollo digital a más personas.'
+      },
+      {
+        path: 'test',
+        title: 'Encuentra tu ruta de aprendizaje | Orientación GōkuLab',
+        description: 'Responde unas preguntas sobre tus intereses y objetivos para explorar programas de GōkuLab para niños, adolescentes, adultos y empresas.'
+      },
+      {
+        path: 'contacto',
+        title: 'Contacto y ubicaciones | GōkuLab Naucalpan y Querétaro',
+        description: 'Visita GōkuLab en Santa Cruz Acatlán, Naucalpan, o en Ezequiel Montes, Querétaro. Solicita información y agenda una clase muestra o una reunión.'
+      },
+      {
+        path: 'cursos/empresas',
+        title: 'Desarrollo de capacidades y transformación para empresas | GōkuLab',
+        description: 'Impulsa las capacidades de tu organización con programas de inteligencia artificial, habilidades digitales, liderazgo, innovación y transformación humana.'
+      },
+      {
         path: 'membresias',
         title: 'Aprendizaje continuo y membresías | GōkuLab',
         description: 'Explora los programas y rutas de aprendizaje continuo de GōkuLab. Conoce los cursos disponibles y consulta con nuestro equipo las opciones vigentes.'
@@ -155,15 +185,25 @@ async function generateSEOAssets() {
 
     // Generar HTML para las categorías
     const categorias = [
-      { slug: 'ninos', title: 'Cursos para Niños' },
-      { slug: 'adolescentes', title: 'Cursos para Adolescentes' },
-      { slug: 'adultos', title: 'Cursos para Adultos' },
-      { slug: 'empresas', title: 'Cursos para Empresas' }
+      { slug: 'ninos', title: 'Programas de creatividad, programación y robótica para niños', description: 'Experiencias para niñas y niños de 5 a 11 años que desarrollan pensamiento lógico, creatividad y resolución de problemas mediante programación, robótica y proyectos.' },
+      { slug: 'adolescentes', title: 'Programación, videojuegos y creación digital para adolescentes', description: 'Programas para adolescentes de 12 a 17 años: crea videojuegos, aprende programación y desarrolla habilidades para convertir tus ideas en proyectos.' },
+      { slug: 'adultos', title: 'Tecnología, inteligencia artificial y habilidades digitales para adultos', description: 'Actualiza tus habilidades con programas para adultos en inteligencia artificial, herramientas digitales, programación, liderazgo y desarrollo profesional.' },
+      { slug: 'empresas', title: 'Desarrollo de capacidades y transformación para empresas', description: 'Programas para organizaciones en inteligencia artificial, ciberseguridad, liderazgo, innovación y desarrollo de capacidades humanas y digitales.' }
     ];
     categorias.forEach(cat => {
       let catHtml = baseHtml;
-      catHtml = catHtml.replace(/<title>.*?<\/title>/, `<title>${cat.title} | GōkuLab</title>`);
-      catHtml = catHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${cat.title} | GōkuLab" />`);
+      const safeTitle = cat.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const safeDescription = cat.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const canonicalUrl = `${BASE_URL}/cursos/${cat.slug}/`;
+      catHtml = catHtml.replace(/<title>.*?<\/title>/, `<title>${safeTitle} | GōkuLab</title>`);
+      catHtml = catHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDescription}" />`);
+      catHtml = catHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${safeTitle} | GōkuLab" />`);
+      catHtml = catHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${safeDescription}" />`);
+      if (/<link rel="canonical" href=".*?" \/>/.test(catHtml)) {
+        catHtml = catHtml.replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${canonicalUrl}" />`);
+      } else {
+        catHtml = catHtml.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
+      }
       const catDir = path.join(distDir, 'cursos', cat.slug);
       if (!fs.existsSync(catDir)) fs.mkdirSync(catDir, { recursive: true });
       fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
