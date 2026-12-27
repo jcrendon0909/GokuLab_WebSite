@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { AnimatedSection } from "../components/AnimatedSection";
+import { SEO } from "../components/SEO";
 import { 
   HeartHandshake, ArrowRight, MessageCircle, ShieldCheck, Users, 
   GraduationCap, Sparkles, CheckCircle2, Star, Compass
@@ -31,6 +32,7 @@ export function Becas() {
 
   return (
     <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
+      <SEO title="Becas y apoyos educativos | Abriendo Caminos Digitales | GōkuLab" description="Conoce los apoyos y beneficios de GōkuLab para acercar oportunidades de aprendizaje, creatividad y desarrollo digital a más personas." />
       
       {/* 1. HERO */}
       <section className="pt-32 pb-20 px-4 relative overflow-hidden">

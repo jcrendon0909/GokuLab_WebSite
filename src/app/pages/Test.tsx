@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { AnimatedSection } from "../components/AnimatedSection";
+import { SEO } from "../components/SEO";
 import { ArrowRight, RotateCcw, MessageCircle, CheckCircle, ChevronLeft } from "lucide-react";
 import { fetchAllCourses } from "../../Data/courseService";
 import { CourseData } from "../../Data/courses";
@@ -243,6 +244,7 @@ export function TestPage() {
 
   return (
     <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
+      <SEO title="Encuentra tu curso ideal | Recomendador GōkuLab" description="Responde unas preguntas y recibe una recomendación de aprendizaje según tus intereses, experiencia y objetivos. Para personas y empresas." />
       <section className="pt-32 pb-12 px-4 relative overflow-hidden">
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <AnimatedSection>

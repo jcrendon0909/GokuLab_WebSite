@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { AnimatedSection } from "../components/AnimatedSection";
+import { SEO } from "../components/SEO";
 import { 
   ArrowRight, GraduationCap, Users, Briefcase, FileText, Linkedin, Mail, 
   Palette, Compass, HeartHandshake, Heart, Gamepad2, ShieldCheck, Lightbulb, Globe 
@@ -63,6 +64,7 @@ const VALORES = [
 export function Nosotros() {
   return (
     <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
+      <SEO title="Quiénes somos | Transformación humana | GōkuLab" description="Conoce a GōkuLab: una comunidad que integra educación, creatividad, innovación y tecnología para transformar personas y organizaciones." />
       
       {/* 1. HERO */}
       <section className="pt-32 pb-20 px-4 relative overflow-hidden">
