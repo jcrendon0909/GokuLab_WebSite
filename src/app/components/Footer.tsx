@@ -106,7 +106,7 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/gokulab_mx/" },
+                { Icon: Instagram, label: "Instagram", href: "https://www.instagram.com/goku_lab/" },
                 { Icon: Facebook, label: "Facebook", href: "https://www.facebook.com/GokuLabMexico" },
                 { Icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/company/gokulab/" },
               ].map(({ Icon, label, href }) => (
