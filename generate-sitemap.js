@@ -130,6 +130,8 @@ async function generateSEOAssets() {
       fs.writeFileSync(path.join(pageDir, 'index.html'), pageHtml);
     });
 
+    const emittedCourseUrls = new Set();
+
     cursos.forEach(curso => {
       const courseId = String(curso.id || curso.slug || "").trim().toLowerCase();
       if (!courseId) {
@@ -155,7 +157,14 @@ async function generateSEOAssets() {
         else segment = "ninos";
       }
 
-      const courseUrl = `${BASE_URL}/cursos/${segment}/${courseId}/`;
+      // Encode the course ID as one URL path segment and avoid duplicate sitemap entries.
+      const encodedCourseId = encodeURIComponent(courseId);
+      const courseUrl = `${BASE_URL}/cursos/${segment}/${encodedCourseId}/`;
+      if (emittedCourseUrls.has(courseUrl)) {
+        console.warn(`Curso duplicado omitido del sitemap: ${courseUrl}`);
+        return;
+      }
+      emittedCourseUrls.add(courseUrl);
       xml += `  <url>\n    <loc>${courseUrl}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
 
       const imgKey = curso.imgKey || curso.imagen_key;
