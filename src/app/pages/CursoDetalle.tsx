@@ -250,13 +250,13 @@ export function CursoDetalle() {
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-black mb-5 text-center">Curso de robótica para niños y adolescentes de 8 a 16 años</h2>
             <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-4">
-              En este programa presencial, niñas, niños y adolescentes exploran cómo funcionan los robots y aprenden a construir y programar sus propios proyectos. La experiencia conecta mecánica, electrónica y pensamiento computacional mediante retos prácticos.
+              En este programa presencial, niñas, niños y adolescentes de 8 a 16 años exploran cómo funcionan los robots y desarrollan proyectos propios mediante retos prácticos de construcción y programación.
             </p>
             <p className="text-gray-400 leading-relaxed mb-4">
-              El recorrido comienza con mecánica básica, sensores, actuadores y la construcción de un vehículo autónomo. Después incorpora programación por bloques, lógica condicional y desafíos como resolver un laberinto o diseñar un robot de Sumo.
+              Sus tres niveles independientes y progresivos abordan mecánica básica, sensores y actuadores, construcción de un vehículo autónomo, programación por bloques y lógica condicional. Entre los retos se encuentran resolver un laberinto y diseñar un robot de Sumo.
             </p>
             <p className="text-gray-400 leading-relaxed">
-              En una etapa posterior, los participantes se acercan a Python, transmisiones mecánicas y una misión de rescate con robot. Cada reto impulsa la creatividad tecnológica, el trabajo en equipo y la resolución de problemas.
+              También se trabajan programación con Python, transmisiones mecánicas y una misión de rescate con robot. Las actividades fortalecen la creatividad tecnológica, el trabajo en equipo y la resolución de problemas.
             </p>
           </div>
         </section>
