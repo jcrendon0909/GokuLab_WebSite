@@ -98,6 +98,10 @@ export function CursoDetalle() {
   };
   const canonicalUrl = `https://gokulab.mx/cursos/${getAudienceSegment()}/${course.id}`;
   const governanceSeo = {
+    "robotica-principiantes": {
+      title: "Robótica para Niños y Adolescentes (8-16 años) | GōkuLab",
+      description: "Programa presencial de 42 lecciones para edades de 8 a 16 años. Construye robots, explora sensores y actuadores y aprende programación por bloques y Python."
+    },
     "programa-gobernanza-ia-ciberseguridad-12-semanas": {
       title: "Gobernanza de IA y Ciberseguridad: Programa 12 semanas | GōkuLab",
       description: "Programa de 12 semanas para desarrollar criterios de gobernanza de IA y ciberseguridad en organizaciones. Conoce el alcance y el temario."
