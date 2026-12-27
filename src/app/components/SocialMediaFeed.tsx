@@ -10,8 +10,8 @@ interface FacebookPost {
 }
 
 const socialProfiles = [
-  { name: "Facebook", href: "https://www.facebook.com/GokuLabMexico", Icon: Facebook },
-  { name: "Instagram", href: "https://www.instagram.com/gokulab_mx/", Icon: Instagram },
+  { name: "Facebook", href: "https://www.facebook.com/GokuLabMx", Icon: Facebook },
+  { name: "Instagram", href: "https://www.instagram.com/goku_lab/", Icon: Instagram },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/gokulab/", Icon: Linkedin },
   { name: "TikTok", href: "https://www.tiktok.com/@gku.lab", Icon: Music2 },
   { name: "YouTube — Claudia", href: "https://www.youtube.com/@Flechadoradelaluna", Icon: Youtube },
