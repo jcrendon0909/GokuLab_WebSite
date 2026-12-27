@@ -11,6 +11,12 @@ interface SEOProps {
 
 export function SEO({ title, description, image, url, type = "website", schema }: SEOProps) {
   useEffect(() => {
+    const canonicalUrl = (() => {
+      const candidate = new URL(url || window.location.href.split('?')[0]);
+      if (!candidate.pathname.endsWith('/')) candidate.pathname += '/';
+      return candidate.toString();
+    })();
+
     // 1. Actualizar Title
     document.title = title;
 
@@ -33,7 +39,7 @@ export function SEO({ title, description, image, url, type = "website", schema }
     updateMeta("og:description", "property", description);
     updateMeta("og:type", "property", type);
     if (image) updateMeta("og:image", "property", image);
-    if (url) updateMeta("og:url", "property", url);
+    updateMeta("og:url", "property", canonicalUrl);
 
     // Twitter Card
     updateMeta("twitter:card", "name", "summary_large_image");
@@ -48,7 +54,7 @@ export function SEO({ title, description, image, url, type = "website", schema }
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", url || window.location.href.split('?')[0]);
+    canonical.setAttribute("href", canonicalUrl);
 
     // 4. Schema.org (JSON-LD)
     let scriptSchema = document.querySelector('script[id="dynamic-schema"]');

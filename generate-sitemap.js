@@ -25,7 +25,8 @@ async function generateSEOAssets() {
     
     const staticRoutes = ['/', '/nosotros', '/cursos', '/cursos/ninos', '/cursos/adolescentes', '/cursos/adultos', '/cursos/empresas', '/membresias', '/restart', '/restart/secundaria/adolescentes', '/restart/secundaria/adultos', '/restart/preparatoria/adolescentes', '/restart/preparatoria/adultos', '/apoyo-academico', '/contacto', '/test', '/eventos', '/becas'];
     staticRoutes.forEach(route => {
-      xml += `  <url>\n    <loc>${BASE_URL}${route}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+      const canonicalRoute = route === '/' ? '/' : route.replace(/\/+$/, '') + '/';
+      xml += `  <url>\n    <loc>${BASE_URL}${canonicalRoute}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
     });
 
     const distDir = path.join(process.cwd(), 'dist');
@@ -79,7 +80,7 @@ async function generateSEOAssets() {
       let pageHtml = baseHtml;
       const safeTitle = page.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const safeDescription = page.description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      const canonicalUrl = `${BASE_URL}/${page.path}`;
+      const canonicalUrl = BASE_URL + '/' + page.path.replace(/^\/+|\/+$/g, '') + '/';
 
       pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`);
       pageHtml = pageHtml.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${safeDescription}" />`);
@@ -116,7 +117,8 @@ async function generateSEOAssets() {
         }
       }
 
-      xml += `  <url>\n    <loc>${BASE_URL}/cursos/${segment}/${curso.id}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
+      const courseUrl = `${BASE_URL}/cursos/${segment}/${curso.id}/`;
+      xml += `  <url>\n    <loc>${courseUrl}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
 
       const imgUrl = curso.imgKey ? `https://media.gokulab.mx/Galery/${curso.imgKey}` : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
       const courseTitle = curso.title || "Curso en GōkuLab";
@@ -128,7 +130,7 @@ async function generateSEOAssets() {
       courseHtml = courseHtml.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${courseTitle.replace(/"/g, '&quot;')} | GōkuLab" />`);
       courseHtml = courseHtml.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${courseDesc.replace(/"/g, '&quot;')}" />`);
       courseHtml = courseHtml.replace(/<meta property="og:image" content=".*?" \/>/, `<meta property="og:image" content="${imgUrl}" />`);
-      courseHtml = courseHtml.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${BASE_URL}/cursos/${segment}/${curso.id}" />`);
+      courseHtml = courseHtml.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${courseUrl}" />`);
       courseHtml = courseHtml.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${courseTitle.replace(/"/g, '&quot;')} | GōkuLab" />`);
       courseHtml = courseHtml.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${courseDesc.replace(/"/g, '&quot;')}" />`);
       courseHtml = courseHtml.replace(/<meta name="twitter:image" content=".*?" \/>/, `<meta name="twitter:image" content="${imgUrl}" />`);
