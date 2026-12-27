@@ -45,6 +45,26 @@ async function generateSEOAssets() {
         description: 'Explora programas para niñas, niños, adolescentes, adultos y empresas. En GōkuLab desarrollamos creatividad, pensamiento y capacidades para transformar ideas en proyectos.'
       },
       {
+        path: 'cursos/ninos',
+        title: 'Cursos de Programación y Robótica para Niños en Naucalpan | GōkuLab',
+        description: 'Cursos para niñas y niños: programación, robótica, videojuegos y diseño. Aprendizaje creativo y práctico en GōkuLab Naucalpan y Ezequiel Montes, Querétaro.'
+      },
+      {
+        path: 'cursos/adolescentes',
+        title: 'Cursos de Programación y Videojuegos para Adolescentes | GōkuLab',
+        description: 'Cursos para adolescentes de 12 a 17 años que quieren crear videojuegos, aprender programación y desarrollar proyectos digitales con creatividad y pensamiento lógico.'
+      },
+      {
+        path: 'cursos/adultos',
+        title: 'Cursos de Tecnología e IA para Adultos y Profesionales | GōkuLab',
+        description: 'Cursos de tecnología para adultos y profesionales: inteligencia artificial, programación, habilidades digitales y herramientas para impulsar proyectos y actualizar tu perfil.'
+      },
+      {
+        path: 'cursos/empresas',
+        title: 'Capacitación Empresarial en IA, Gobernanza y Ciberseguridad | GōkuLab',
+        description: 'Capacitación para empresas en inteligencia artificial, gobernanza de IA, ciberseguridad y habilidades digitales. Programas ejecutivos para organizaciones en Naucalpan y el Valle de México.'
+      },
+      {
         path: 'nosotros',
         title: 'Quiénes somos | Transformación humana y creatividad | GōkuLab',
         description: 'Conoce a GōkuLab: una comunidad que integra educación, creatividad, innovación y tecnología para transformar personas y organizaciones.'
@@ -61,13 +81,8 @@ async function generateSEOAssets() {
       },
       {
         path: 'contacto',
-        title: 'Contacto y ubicaciones | GōkuLab Naucalpan y Querétaro',
-        description: 'Visita GōkuLab en Santa Cruz Acatlán, Naucalpan, o en Ezequiel Montes, Querétaro. Solicita información y agenda una clase muestra o una reunión.'
-      },
-      {
-        path: 'cursos/empresas',
-        title: 'Desarrollo de capacidades y transformación para empresas | GōkuLab',
-        description: 'Impulsa las capacidades de tu organización con programas de inteligencia artificial, habilidades digitales, liderazgo, innovación y transformación humana.'
+        title: 'Contacto y Ubicaciones | GōkuLab Naucalpan y Ezequiel Montes',
+        description: 'Visítanos en Plaza San Mateo, Santa Cruz Acatlán, Naucalpan, o en Ezequiel Montes, Querétaro. Agenda una clase muestra gratuita.'
       },
       {
         path: 'membresias',
