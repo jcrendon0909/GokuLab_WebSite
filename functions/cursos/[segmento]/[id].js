@@ -26,12 +26,15 @@ export async function onRequest(context) {
       const response = await next();
       let html = await response.text();
 
-      const title = `${course.title} | GōkuLab`;
-      const description = `${course.subtitle || "Aprende creando desde el primer día."} Descubre nuestro curso en GōkuLab.`;
+      const courseTitle = course.title || course.nombreCurso || "Curso en GōkuLab";
+      const courseDescription = course.subtitle || course.descripcionCorta || "Aprende creando desde el primer día.";
+      const title = `${courseTitle} | GōkuLab`;
+      const description = `${courseDescription} Descubre nuestro programa en GōkuLab.`;
       
       // LA MAGIA: Usamos course.imgKey TAL CUAL, porque ya incluye el .jpg
-      const imageUrl = (course.imgKey && course.imgKey !== "") 
-            ? `https://media.gokulab.mx/Galery/${course.imgKey}` 
+      const imageKey = course.imgKey || course.imagen_key;
+      const imageUrl = imageKey
+            ? `https://media.gokulab.mx/Galery/${imageKey}`
             : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
 
       const audiences = course.targetAudience || course.audiencia || [];
