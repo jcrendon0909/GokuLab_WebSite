@@ -48,7 +48,7 @@ export function CursosAdultos() {
 
   return (
     <>
-      <SEO title="Cursos de Tecnología e IA para Adultos y Profesionales | GōkuLab" description="Actualízate profesionalmente. Aprende Inteligencia Artificial, domina el entorno digital o mejora tus habilidades de liderazgo." url="https://gokulab.mx/cursos/adultos" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para adultos en GōkuLab", "description": "Programas de reconversión profesional y habilidades digitales para adultos." }} />
+      <SEO title="Cursos de Tecnología e IA para Adultos y Profesionales | GōkuLab" description="Cursos de tecnología para adultos y profesionales: inteligencia artificial, programación, habilidades digitales y herramientas para impulsar proyectos y actualizar tu perfil." url="https://gokulab.mx/cursos/adultos" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para adultos en GōkuLab", "description": "Programas de reconversión profesional y habilidades digitales para adultos." }} />
       <div className="min-h-screen transition-colors duration-500" style={{ background: theme === "dark" ? "linear-gradient(180deg, #050A14 0%, #0A1E2E 50%, #050A14 100%)" : "linear-gradient(180deg, #f0fdf4 0%, #e0f2fe 50%, #f0fdf4 100%)" }}>
         <div className="pt-20"><AudienceTabs active="adultos" /></div>
         <section className="pt-16 pb-16 px-4 relative overflow-hidden">
@@ -108,6 +108,20 @@ export function CursosAdultos() {
                 </AnimatedSection>
               ))}
             </div>
+          </div>
+        </section>
+        <section className="px-4 pb-16">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-gray-900 dark:text-white text-2xl md:text-3xl font-black mb-4 text-center">Cursos de tecnología para adultos y profesionales</h2>
+            <p className="text-gray-700 dark:text-white/80 text-base md:text-lg leading-relaxed mb-4">
+              Aprender tecnología no tiene una edad ni un único punto de partida. En GōkuLab, las personas adultas pueden actualizar sus habilidades, explorar nuevas herramientas y convertir sus ideas en proyectos, con experiencias de aprendizaje enfocadas en la práctica.
+            </p>
+            <p className="text-gray-600 dark:text-white/70 leading-relaxed mb-4">
+              Explora programas de inteligencia artificial, programación, habilidades digitales, negocios y liderazgo. Elige el área que responde a tus objetivos: mejorar tu desempeño profesional, incorporar herramientas digitales a tu actividad o desarrollar una iniciativa propia.
+            </p>
+            <p className="text-gray-600 dark:text-white/70 leading-relaxed">
+              No necesitas asumir que todos parten del mismo nivel. Conoce los programas disponibles y conversa con nuestro equipo para identificar una ruta de aprendizaje acorde con tu experiencia y tus metas.
+            </p>
           </div>
         </section>
       </div>
