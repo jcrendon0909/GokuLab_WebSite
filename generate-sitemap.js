@@ -170,8 +170,19 @@ async function generateSEOAssets() {
 
       const imgKey = curso.imgKey || curso.imagen_key;
       const imgUrl = imgKey ? `https://media.gokulab.mx/Galery/${imgKey}` : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
-      const courseTitle = curso.title || curso.nombreCurso || "Curso en GōkuLab";
-      const courseDesc = curso.subtitle || curso.descripcionCorta || "Descubre nuestros programas de creatividad y tecnología.";
+      const governanceSeoOverrides = {
+        "programa-gobernanza-ia-ciberseguridad-12-semanas": {
+          title: "Gobernanza de IA y Ciberseguridad: Programa 12 semanas",
+          description: "Programa de 12 semanas para desarrollar criterios de gobernanza de IA y ciberseguridad en organizaciones. Conoce el alcance y el temario."
+        },
+        "taller-gobernanza-ia-ciberseguridad-60-min": {
+          title: "Taller de Gobernanza de IA y Ciberseguridad",
+          description: "Taller ejecutivo de 60 minutos para introducir la gobernanza de IA y ciberseguridad en organizaciones. Conoce el enfoque y sus objetivos."
+        }
+      };
+      const seoOverride = governanceSeoOverrides[courseId];
+      const courseTitle = seoOverride?.title || curso.title || curso.nombreCurso || "Curso en GōkuLab";
+      const courseDesc = seoOverride?.description || curso.subtitle || curso.descripcionCorta || "Descubre nuestros programas de creatividad y tecnología.";
 
       let courseHtml = baseHtml;
       courseHtml = courseHtml.replace(/<title>.*?<\/title>/, `<title>${courseTitle} | GōkuLab</title>`);
