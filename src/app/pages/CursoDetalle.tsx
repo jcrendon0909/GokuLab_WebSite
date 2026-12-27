@@ -245,6 +245,23 @@ export function CursoDetalle() {
         )}
       </section>
 
+      {course.id === "robotica-principiantes" && (
+        <section className="px-4 py-16 border-t border-white/5">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl md:text-3xl font-black mb-5 text-center">Curso de robótica para niños y adolescentes de 8 a 16 años</h2>
+            <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-4">
+              En este programa presencial, niñas, niños y adolescentes exploran cómo funcionan los robots y aprenden a construir y programar sus propios proyectos. La experiencia conecta mecánica, electrónica y pensamiento computacional mediante retos prácticos.
+            </p>
+            <p className="text-gray-400 leading-relaxed mb-4">
+              El recorrido comienza con mecánica básica, sensores, actuadores y la construcción de un vehículo autónomo. Después incorpora programación por bloques, lógica condicional y desafíos como resolver un laberinto o diseñar un robot de Sumo.
+            </p>
+            <p className="text-gray-400 leading-relaxed">
+              En una etapa posterior, los participantes se acercan a Python, transmisiones mecánicas y una misión de rescate con robot. Cada reto impulsa la creatividad tecnológica, el trabajo en equipo y la resolución de problemas.
+            </p>
+          </div>
+        </section>
+      )}
+
       <section className="py-32 px-4 text-center relative overflow-hidden bg-[#0A0F1E]">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent pointer-events-none" />
         <AnimatedSection className="relative z-10 max-w-3xl mx-auto">
