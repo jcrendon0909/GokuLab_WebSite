@@ -155,6 +155,15 @@ async function generateSEOAssets() {
         return;
       }
 
+      // ReStart now has four canonical audience/level routes under /restart.
+      // Retire the two legacy course records from public SEO output without deleting
+      // or modifying their source records in the course catalog or MongoDB.
+      const legacyReStartIds = new Set(["gokulab-restart", "gokulab-restart-adultos"]);
+      if (legacyReStartIds.has(courseId)) {
+        console.log(`Ficha legacy de ReStart excluida del sitemap: ${courseId}`);
+        return;
+      }
+
       const audience = (curso.targetAudience || curso.audiencia || []).map(value => String(value).toLowerCase());
       const primaryAudience = String(curso.audiencia_principal || "").toLowerCase();
       const rawSegment = primaryAudience || AUDIENCIA_POR_ID[courseId] || "";
