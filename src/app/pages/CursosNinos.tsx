@@ -31,7 +31,7 @@ export function CursosNinos() {
 
   return (
     <>
-      <SEO title="Cursos de Tecnología y Robótica para Niños (5-11 años) | GōkuLab" description="Despierta la lógica y creatividad de tus hijos con nuestros cursos de programación, robótica y diseño. Clases divertidas en Naucalpan y Ezequiel Montes." url="https://gokulab.mx/cursos/ninos" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para niños en GōkuLab", "description": "Lista de cursos de tecnología para niños de 5 a 11 años." }} />
+      <SEO title="Cursos de Programación y Robótica para Niños en Naucalpan | GōkuLab" description="Cursos para niñas y niños: programación, robótica, videojuegos y diseño. Aprendizaje creativo y práctico en GōkuLab Naucalpan y Ezequiel Montes, Querétaro." url="https://gokulab.mx/cursos/ninos" schema={{ "@context": "https://schema.org", "@type": "ItemList", "name": "Cursos para niños en GōkuLab", "description": "Lista de cursos de tecnología para niños de 5 a 11 años." }} />
       <div className="bg-[#050A14] text-white min-h-screen selection:bg-[#00C9FF] selection:text-black">
         <div className="pt-20"><AudienceTabs active="ninos" /></div>
         <section className="pt-16 pb-16 px-4 relative overflow-hidden">
@@ -39,6 +39,15 @@ export function CursosNinos() {
             <AnimatedSection>
               <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tighter">¡Aprende <span className="text-[#FF6B35]">Creando!</span></h1>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">Convierte su imaginación en realidad con programación, robótica y diseño. ¡Diversión garantizada! 🎮🤖🎨</p>
+            </AnimatedSection>
+          </div>
+        </section>
+        <section className="py-10 px-4 border-y border-white/10 bg-white/[0.03]">
+          <div className="max-w-5xl mx-auto">
+            <AnimatedSection>
+              <h2 className="text-2xl md:text-3xl font-black mb-4 text-white">Cursos de programación y robótica para niños en Naucalpan</h2>
+              <p className="text-white/70 leading-relaxed mb-3">En GōkuLab, las niñas y los niños aprenden creando: exploran la programación, construyen proyectos de robótica, diseñan y descubren cómo convertir sus ideas en soluciones. La tecnología es el medio para desarrollar creatividad, pensamiento lógico y habilidades para resolver problemas.</p>
+              <p className="text-white/70 leading-relaxed">Nuestra sede principal está en Naucalpan, Estado de México, y también contamos con presencia en Ezequiel Montes, Querétaro. Consulta el catálogo para encontrar el programa, la edad y la modalidad adecuados; cada ficha presenta sus características y detalles.</p>
             </AnimatedSection>
           </div>
         </section>
