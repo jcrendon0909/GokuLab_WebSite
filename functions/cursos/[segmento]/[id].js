@@ -18,7 +18,9 @@ export async function onRequest(context) {
     if (!apiRes.ok) throw new Error("Render no responde");
     
     const courses = await apiRes.json();
-    const course = courses.find(c => c.id === courseId || c.slug === courseId);
+    const course = courses.find(c =>
+      String(c.id || c.slug || "").trim().toLowerCase() === String(courseId).trim().toLowerCase()
+    );
 
     if (course) {
       const response = await next();
@@ -32,7 +34,15 @@ export async function onRequest(context) {
             ? `https://media.gokulab.mx/Galery/${course.imgKey}` 
             : "https://media.gokulab.mx/Galery/pagina-principal1.jpg";
 
-      const currentUrl = `https://gokulab.mx/cursos/${params.segmento}/${courseId}`;
+      const audiences = course.targetAudience || course.audiencia || [];
+      const primaryAudience = String(course.audiencia_principal || "").toLowerCase();
+      const canonicalSegment = primaryAudience === "kids" || audiences.includes("kids") ? "ninos"
+        : primaryAudience === "teens" || audiences.includes("teens") ? "adolescentes"
+        : primaryAudience === "adults" || audiences.includes("adults") ? "adultos"
+        : primaryAudience === "company" || audiences.includes("company") ? "empresas"
+        : String(params.segmento).toLowerCase() === "kids" ? "ninos" : String(params.segmento).toLowerCase();
+      const canonicalCourseId = String(course.id || course.slug || courseId).trim().toLowerCase();
+      const currentUrl = `https://gokulab.mx/cursos/${canonicalSegment}/${canonicalCourseId}/`;
 
       html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
       html = html.replace(/<meta property="og:title" content=".*?" \/>/g, `<meta property="og:title" content="${title}" />`);
