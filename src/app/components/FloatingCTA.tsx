@@ -190,7 +190,6 @@ export function FloatingCTA() {
   const [expanded, setExpanded] = useState(false); // modo expandido
   const [chatStatus, setChatStatus] = useState<ChatStatus>("idle");
   const [iframeKey, setIframeKey] = useState(0); // para forzar reload
-  const [unread, setUnread] = useState(false);
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -238,7 +237,6 @@ export function FloatingCTA() {
   const openChat = useCallback(() => {
     setChatOpen(true);
     setOpen(false);
-    setUnread(false);
     trackEvent("open_chatbot");
 
     if (chatStatus === "idle" || chatStatus === "error") {
@@ -259,14 +257,6 @@ export function FloatingCTA() {
 
   // ─── Limpiar timers al desmontar ──────────────────────────────────────────
   useEffect(() => () => clearTimers(), [clearTimers]);
-
-  // ─── Badge de "nueva respuesta" al estar cerrado (simulado) ───────────────
-  useEffect(() => {
-    if (!chatOpen && chatStatus === "idle") {
-      const t = setTimeout(() => setUnread(true), 8000);
-      return () => clearTimeout(t);
-    }
-  }, [chatOpen, chatStatus]);
 
   // ─── Toggle principal ─────────────────────────────────────────────────────
   const handleToggle = () => {
@@ -374,33 +364,6 @@ export function FloatingCTA() {
 
         {/* Botón principal */}
         <div className="relative">
-          {/* Badge de no leído */}
-          {unread && !chatOpen && !open && (
-            <span
-              style={{
-                position: "absolute",
-                top: "-4px",
-                right: "-4px",
-                width: "16px",
-                height: "16px",
-                borderRadius: "50%",
-                background: "#ef4444",
-                border: "2px solid white",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "9px",
-                color: "white",
-                fontWeight: 700,
-                animation: "badgePop 2s ease-in-out infinite",
-                zIndex: 10,
-              }}
-              aria-label="Nuevo mensaje"
-            >
-              1
-            </span>
-          )}
-
           <button
             onClick={handleToggle}
             className="fcta-btn w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-white"
