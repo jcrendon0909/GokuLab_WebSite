@@ -159,7 +159,7 @@ async function generateSEOAssets() {
       // ReStart now has four canonical audience/level routes under /restart.
       // Retire the two legacy course records from public SEO output without deleting
       // or modifying their source records in the course catalog or MongoDB.
-      if (LEGACY_RESTART_IDS.has(courseId)) {
+      if (LEGACY_RESTART_IDS.has(String(courseId).toLowerCase())) {
         console.log(`Ficha legacy de ReStart excluida del sitemap: ${courseId}`);
         return;
       }
