@@ -21,7 +21,7 @@ El acompañamiento debe ser respetuoso, no infantilizante y compatible con respo
 ## A. ReStart Secundaria para adultos
 
 ### Propósito
-Acompañar a personas de 15 años en adelante que necesitan concluir secundaria, recuperar aprendizajes o prepararse para una alternativa oficial. La edad mínima es una regla de ReStart y coincide con el requisito de AprendeINEA consultado; el diagnóstico no sustituye la verificación de requisitos ni la inscripción oficial.
+Acompañar a personas adultas (18 años o más) que necesitan concluir secundaria, recuperar aprendizajes o prepararse para una alternativa oficial. La edad mínima general de 15 años para ReStart Secundaria también permite atender a adolescentes en su ruta diferenciada. La edad mínima es una regla de ReStart y coincide con el requisito de AprendeINEA consultado; el diagnóstico no sustituye la verificación de requisitos ni la inscripción oficial.
 
 ### Referente oficial
 AprendeINEA / Modelo Educación para la Vida (MEV) publica para secundaria siete módulos básicos: Lengua y comunicación 3 y 4; Pensamiento matemático 3, 4 y 5; Vida y comunidad 2 y 3; además de módulos diversificados según la oferta vigente. La institución oficial define qué módulos debe acreditar cada persona según sus antecedentes.
