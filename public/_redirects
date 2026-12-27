@@ -1,8 +1,8 @@
-# Legacy ReStart URLs now resolve to the canonical four-route program.
-# Source records remain untouched in the catalog; these redirects retire only old public URLs.
-/cursos/teens/gokulab-restart /restart/secundaria/adolescentes/ 301
-/cursos/teens/gokulab-restart/ /restart/secundaria/adolescentes/ 301
-/cursos/teens/gokuLab-restart-adultos /restart/preparatoria/adultos/ 301
-/cursos/teens/gokuLab-restart-adultos/ /restart/preparatoria/adultos/ 301
-/cursos/teens/gokulab-restart-adultos /restart/preparatoria/adultos/ 301
-/cursos/teens/gokulab-restart-adultos/ /restart/preparatoria/adultos/ 301
+# Legacy ReStart URLs now resolve to the canonical program hub.
+# The old source records are ambiguous pilot antecedents; preserve them and let families choose the correct route.
+/cursos/teens/gokulab-restart /restart/ 301
+/cursos/teens/gokulab-restart/ /restart/ 301
+/cursos/teens/gokuLab-restart-adultos /restart/ 301
+/cursos/teens/gokuLab-restart-adultos/ /restart/ 301
+/cursos/teens/gokulab-restart-adultos /restart/ 301
+/cursos/teens/gokulab-restart-adultos/ /restart/ 301
