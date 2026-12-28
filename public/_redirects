@@ -1,0 +1,8 @@
+# Legacy ReStart URLs mapped to their corresponding canonical adolescent routes.
+# The pilot durations are historical only; current plans are individual and are not fixed to 12 weeks.
+/cursos/teens/gokulab-restart /restart/secundaria/adolescentes/ 301
+/cursos/teens/gokulab-restart/ /restart/secundaria/adolescentes/ 301
+/cursos/teens/gokuLab-restart-adultos /restart/preparatoria/adolescentes/ 301
+/cursos/teens/gokuLab-restart-adultos/ /restart/preparatoria/adolescentes/ 301
+/cursos/teens/gokulab-restart-adultos /restart/preparatoria/adolescentes/ 301
+/cursos/teens/gokulab-restart-adultos/ /restart/preparatoria/adolescentes/ 301
