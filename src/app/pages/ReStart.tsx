@@ -16,10 +16,10 @@ export function ReStart() {
   return (
     <>
       <SEO
-        title="GōkuLab ReStart | Cuatro rutas para retomar tus estudios"
-        description="Conoce las rutas ReStart de GōkuLab para secundaria y preparatoria, dirigidas a adolescentes y adultos. Diagnóstico, plan individual y acompañamiento."
+        title="Retoma tus estudios | ReStart: secundaria y preparatoria | GōkuLab"
+        description="Retoma tus estudios de secundaria o preparatoria con ReStart de GōkuLab. Orientación y acompañamiento para adolescentes y adultos, con una ruta de acuerdo con tus antecedentes y objetivos."
         url="https://gokulab.mx/restart"
-        schema={{ "@context": "https://schema.org", "@type": "WebPage", "name": "GōkuLab ReStart", "description": "Orientación y acompañamiento educativo para adolescentes y adultos que desean retomar secundaria o preparatoria.", "publisher": { "@type": "Organization", "name": "GōkuLab", "url": "https://gokulab.mx" } }}
+        schema={{ "@context": "https://schema.org", "@type": "WebPage", "name": "Retoma tus estudios: ReStart secundaria y preparatoria", "description": "Orientación y acompañamiento educativo para adolescentes y adultos que desean retomar secundaria o preparatoria.", "publisher": { "@type": "Organization", "name": "GōkuLab", "url": "https://gokulab.mx" } }}
       />
       <main className="min-h-screen bg-[#050A14] text-white">
         <section className="relative overflow-hidden px-4 pb-20 pt-36 sm:px-6 lg:px-8">
