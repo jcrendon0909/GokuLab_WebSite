@@ -188,7 +188,7 @@ export function Home() {
           </div>
         </section>
 
-        {/* 4. RUTAS DE TRANSFORMACIÓN: MEMBRESÍAS, RESTART Y APOYO ACADÉMICO */}
+        {/* 4. RUTAS DE APRENDIZAJE: APRENDE, CREA, INNOVA; RESTART Y APOYO ACADÉMICO */}
         <section className="border-y border-white/5 bg-[#0A0F1E] px-4 py-24">
           <div className="mx-auto max-w-7xl">
             <AnimatedSection className="mb-12 max-w-3xl">
@@ -198,9 +198,9 @@ export function Home() {
             </AnimatedSection>
             <div className="grid gap-5 lg:grid-cols-3">
               {[
-                { title: "Membresías GōkuLab", eyebrow: "APRENDIZAJE CONTINUO", description: "Una relación de aprendizaje para seguir explorando, desarrollando capacidades y convirtiendo ideas en proyectos.", href: "/membresias", action: "Conocer membresías", Icon: Compass, accent: "#00C9FF" },
-                { title: "GōkuLab ReStart", eyebrow: "VOLVER A EMPEZAR", description: "Una ruta de orientación y acompañamiento para adolescentes y adultos que quieren retomar su trayectoria educativa.", href: "/restart", action: "Conocer ReStart", Icon: BookOpenCheck, accent: "#FFE134" },
-                { title: "Apoyo académico", eyebrow: "APRENDER CON CONFIANZA", description: "Ayudantías, asistencia para tareas y regularización para comprender, practicar y avanzar.", href: "/apoyo-academico", action: "Solicitar orientación", Icon: GraduationCap, accent: "#10B981" },
+                { title: "Aprende, crea, innova", eyebrow: "CURSOS Y EXPERIENCIAS DE APRENDIZAJE", description: "Cursos y experiencias para desarrollar habilidades, despertar la creatividad y convertir ideas en proyectos.", href: "/membresias", action: "Explorar cursos y experiencias", Icon: Compass, accent: "#00C9FF" }, 
+                { title: "Retoma tus estudios", eyebrow: "RESTART · SECUNDARIA Y PREPARATORIA", description: "Orientación y acompañamiento para adolescentes y adultos que desean retomar su trayectoria educativa.", href: "/restart", action: "Conocer ReStart", Icon: BookOpenCheck, accent: "#FFE134" }, 
+                { title: "Apoyo académico", eyebrow: "REGULARIZACIÓN Y ACOMPAÑAMIENTO ESCOLAR", description: "Regularización, asesorías y acompañamiento con tareas para fortalecer el aprendizaje y avanzar con confianza.", href: "/apoyo-academico", action: "Solicitar orientación", Icon: GraduationCap, accent: "#10B981" }, 
               ].map(({ title, eyebrow, description, href, action, Icon, accent }, i) => (
                 <AnimatedSection key={title} delay={i * 90}>
                   <Link to={href} className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.06]">
