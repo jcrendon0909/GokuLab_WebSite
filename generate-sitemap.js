@@ -87,13 +87,13 @@ async function generateSEOAssets() {
       },
       {
         path: 'membresias',
-        title: 'Aprendizaje continuo y membresías | GōkuLab',
-        description: 'Explora los programas y rutas de aprendizaje continuo de GōkuLab. Conoce los cursos disponibles y consulta con nuestro equipo las opciones vigentes.'
+        title: 'Cursos y experiencias de aprendizaje | Aprende, crea, innova | GōkuLab',
+        description: 'Explora cursos y experiencias de aprendizaje de GōkuLab para niños, adolescentes, adultos y organizaciones. Desarrolla habilidades, creatividad e innovación.'
       },
       {
         path: 'restart',
-        title: 'ReStart | Retoma tus estudios y construye tu siguiente etapa | GōkuLab',
-        description: '¿Interrumpiste tus estudios? GōkuLab ReStart es una ruta de orientación y acompañamiento para adolescentes y adultos que quieren volver a avanzar en su trayectoria educativa.'
+        title: 'Retoma tus estudios | ReStart: secundaria y preparatoria | GōkuLab',
+        description: 'Retoma tus estudios de secundaria o preparatoria con ReStart de GōkuLab. Orientación y acompañamiento para adolescentes y adultos, según sus antecedentes y objetivos.'
       },
       {
         path: 'apoyo-academico',
