@@ -26,7 +26,7 @@ export function ReStart() {
           <div className="pointer-events-none absolute -right-24 -top-20 h-96 w-96 rounded-full bg-[#7C3AED]/20 blur-3xl" />
           <div className="relative mx-auto max-w-7xl">
             <AnimatedSection className="max-w-4xl">
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00C9FF]/30 bg-[#00C9FF]/10 px-4 py-2 text-sm font-bold tracking-wide text-[#7DE4FF]"><BookOpenCheck size={16}/> TRANSFORMACIÓN HUMANA · CONTINUIDAD EDUCATIVA</span>
+              <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00C9FF]/30 bg-[#00C9FF]/10 px-4 py-2 text-sm font-bold tracking-wide text-[#7DE4FF]"><BookOpenCheck size={16}/> RETOMA TUS ESTUDIOS · RESTART: SECUNDARIA Y PREPARATORIA</span>
               <h1 className="mb-6 text-5xl font-black leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">No es tarde.<span className="block bg-gradient-to-r from-[#00C9FF] via-[#7C3AED] to-[#FFE134] bg-clip-text text-transparent">Es momento de volver a empezar.</span></h1>
               <p className="mb-6 max-w-3xl text-xl leading-relaxed text-white/80">ReStart acompaña a personas que interrumpieron su trayectoria educativa. No ofrecemos una fórmula idéntica para todos: escuchamos, diagnosticamos y construimos una ruta de acuerdo con el nivel, los antecedentes y el objetivo de cada persona.</p>
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-2xl bg-white px-7 py-4 font-extrabold text-[#050A14]"><MessageCircle size={20}/> Solicitar orientación inicial</a>
